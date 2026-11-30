@@ -1,0 +1,94 @@
+# 3-Week Plan (1 – 21 December 2026)
+
+**Team:** Boshra, Aya, Firas, Mohamed
+**Course:** Reinforcement Learning, University of Haifa (Prof. Teddy Lazebnik)
+**Final submission:** Sunday 21 December 2026 (report, code, presentation)
+
+This plan replaces the 7-week timeline in `PROJECT_PLAN.md` §6. Everything else in
+`PROJECT_PLAN.md` (goal, formal definition, methods, experiments) still applies.
+
+**Main target: the physics version. Backup: the grid version** (the lecturer
+approved the grid version, so it is always a safe result).
+
+---
+
+## Where we start (already done, 30 Nov – 1 Dec)
+
+| Task | What | Status |
+|---|---|---|
+| T01 | Grid version of the game, many copies at once on the GPU (`fbwg/grid.py`), 14 tests | ✅ done |
+| T02 | Game changes in both versions: held buttons (work only while a hero stands on them), boxes tip over edges and roll one tile, jump = 3.5 tiles, platforms move 3 tiles | ✅ done |
+| T03 | Level editor (in the game menu) and a solver that checks a level can be finished; **level 1 is now truly cooperative**: the solver shows neither hero can finish alone, and both together can (248 grid steps) | ✅ done |
+| T04 | First training code: shared PPO, IPPO and MAPPO on the grid version, with a live training window (`train.py`) | ✅ done |
+
+---
+
+## Week 1 (1 – 7 Dec): environments and first learning
+
+| Task | Owner | What | Done when |
+|---|---|---|---|
+| T05 | **Mohamed** | Physics RL environment: a wrapper around `fbwg/world.py` with the same interface as the grid game (`reset`, `step`, observations, team reward). Two action modes: small steps (keys held 8 ticks) and tile-sized macro-actions (walk one tile, jump). Several copies in parallel on the CPU | A random agent plays 1,000 physics episodes without errors; speed measured (steps per second) |
+| T06 | **Aya** | First real training on the grid: shared PPO on level 1 for about 1 hour; tune the reward shaping until the win rate goes above 0 | Learning curve goes up; first wins on the grid |
+| T07 | **Aya** | Experiment tools: config files (`experiments/configs/*.yaml`), a run script with fixed seeds, an evaluation script (100 greedy episodes: success rate, return, length, deaths) | One command trains and evaluates a config |
+| T08 | **Boshra** | Levels in the level editor: (a) a "solo" version of level 1 that each hero can finish alone (for E6); (b) one easier version of the cooperative level for the curriculum (for example heroes start near the doors). Check both with `python -m fbwg.solver` | 2 level files saved; solver confirms solo = one hero can finish, easy coop = solvable |
+| T09 | **Firas** | Plot script: turns `runs/*/log.csv` from several seeds into learning-curve figures (mean ± std) | `python plot.py runs/<names>` saves a figure |
+
+**End of week 1 check (Sun 7 Dec):** physics environment runs; at least one method wins sometimes on the grid.
+
+---
+
+## Week 2 (8 – 14 Dec): main experiments
+
+| Task | Owner | What | Done when |
+|---|---|---|---|
+| T10 | **Mohamed** | First physics training with the PPO code (macro-actions first, then small steps) on the easy level, then on level 1 | Win rate > 0 on the physics version **or** a clear explanation of why not |
+| T11 | **Aya** | **E1:** shared PPO vs IPPO vs MAPPO on cooperative level 1, 3 seeds each, same number of steps | E1 table and learning-curve plot |
+| T12 | **Aya** | **E6:** solo level vs cooperative level with all 3 methods; behaviour analysis (who presses which button, where heroes die) | E6 table and short analysis |
+| T13 | **Mohamed** | **E3:** reward shaping and curriculum ablation (sparse vs shaped; with vs without the easy level first), best method from E1 | E3 table and plot |
+| T14 | **Firas** | Video recording: a script that saves an episode of a trained agent as a video (grid and physics) | Videos of the E1 agents saved |
+| T15 | **Boshra** | Heatmaps: from evaluation episodes, draw where each hero spends time and where it dies, on top of the level picture | One heatmap per method for E1 |
+
+**Decision on Thu 11 Dec (whole team, 15 minutes):** is the physics version learning?
+- **Yes:** E1 is repeated on physics in week 3 (main result), grid stays as comparison.
+- **No:** grid is the main result (approved by the lecturer); physics is reported in E4 as "harder, and why".
+
+---
+
+## Week 3 (15 – 21 Dec): comparison, tuning, report
+
+| Task | Owner | What | Done when |
+|---|---|---|---|
+| T16 | **Mohamed** | **E4:** physics vs grid on the same level with the best method (and, if time allows, a grid-trained agent playing the physics version through macro-actions) | E4 table and plot |
+| T17 | **Aya** | **E2:** small hyperparameter search (about 8 settings per method, short runs, 2 seeds), then the best setting with 3 seeds; same budget for every method | E2 table, sensitivity plot for learning rate and entropy |
+| T18 | **Firas** | Final figures for the report from the finished runs (with T09's script), saved in `report/figures/` | All figures listed in the report exist |
+| T19 | **Boshra** | Presentation slides (15 min) from the report outline, with the demo videos from T14 | Slides ready for the rehearsal |
+| T20 | **Everyone** | Report (8–20 pages): sections as below (15–19 Dec); Aya edits the whole text | Full draft on Fri 19 Dec |
+| T21 | **Everyone** | Rehearsal of the presentation on Sat 20 Dec | One rehearsal done |
+| T22 | **Mohamed + Aya** | Final check: tests pass, results reproducible from configs, models attached to a GitHub release; submit | Submitted on Sun 21 Dec |
+
+**Dropped because of the time limit:** E5 (generalisation to new levels). It goes into "future work" in the report.
+
+---
+
+## Report sections and owners
+
+| Section | Owner |
+|---|---|
+| Overview, methods (PPO, IPPO, shared PPO, MAPPO), E1, E2, E6, discussion, conclusion; final edit of the whole report | Aya |
+| Problem formulation (Markov game, observations, actions, reward), environments (physics and grid), E3, E4, reproducibility | Mohamed |
+| Real-world relevance, related work | Boshra |
+| Figure captions, the "experimental setup" table (steps, seeds, hardware) | Firas |
+
+---
+
+## Lecturer updates
+
+After each task is finished, a short email draft for Prof. Lazebnik is written to
+`emails/` (one file per task, named after the task, for example `emails/T05_physics_env.md`).
+**Drafts are never sent automatically.** A team member reads the draft, edits it, and
+sends it by hand if the team wants to. See `CLAUDE.md` for the rule agents follow.
+
+## Git
+
+Agents in this repository cannot commit, push or open pull requests (blocked in
+`.claude/settings.json`). People commit and push by hand, following `PROJECT_PLAN.md` §10.

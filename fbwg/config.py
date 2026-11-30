@@ -5,7 +5,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "res"
 LEVELS_DIR = ROOT / "levels"
-LEVEL_FILES = ["01.txt", "02.txt"]
 
 # Sizes (Game.java)
 TILES_DEFAULT_SIZE = 10

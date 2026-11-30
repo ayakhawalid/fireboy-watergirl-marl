@@ -41,13 +41,39 @@ Pink collects purple gems, Dude collects blue gems.
 
 - **Both heroes play at the same time** (the Java game lets you pick one).
   The level is won when both reached their doors, and lost if either dies.
-- Button timers count physics ticks instead of wall-clock time, so a run
-  with the same inputs always gives the same result.
 - Menus are in English, and the character/name selection screen was removed.
+- The level editor is in the main menu ("Level editor").
 
 The physics was checked against the original Java code: for over 100 random
-input sequences on both levels, the hero positions match the Java game
-exactly, tick by tick.
+input sequences on both levels, the hero positions matched the Java game
+exactly, tick by tick. Since then these things were changed on purpose (partly
+so that the physics version lines up with the grid version):
+
+- the jump is 3.5 tiles high instead of 3.66 (jump speed 3.52 instead of 3.6)
+- moving platforms travel 3 tiles (90 px) per unit instead of 100 px
+- buttons are held: a button works exactly while a hero stands on it (the
+  original moved its platform 4 s after a touch and back 8 s later)
+- a box tips over an edge once its centre is past it, then falls on a
+  45-degree line away from the edge (the grid version does the same, one
+  cell sideways per cell down); boxes ride platforms and cannot leave the screen
+
+## Grid version, level editor and training
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cu126   # GPU build (or plain `pip install torch`)
+python play_grid.py                # play the grid version (same keys); --solution plays a found solution
+python edit.py                     # level editor: paint tiles, F5/F6 test-play, F7 check solvable, Ctrl+S save
+python train.py                    # train shared PPO on level 1 and watch it live
+python train.py --algo ippo        # or: --algo mappo; --no-view for no window
+python train.py --watch checkpoints/<run>/latest.pt   # watch a trained policy
+python -m fbwg.solver --level 0    # check that a level can be finished in the grid version
+```
+
+The grid version (`fbwg/grid.py`) keeps many copies of a level in PyTorch
+tensors and steps them all at once on the GPU. One step is the time to walk
+one tile in the physics version (1/8 s). The rules are listed at the top of
+`fbwg/grid.py`. Training logs go to `runs/<run>/log.csv`, checkpoints to
+`checkpoints/<run>/latest.pt`.
 
 ## Code structure
 
@@ -60,9 +86,14 @@ fbwg/
   assets.py    images, fonts, sounds
   render.py    draws a World with pygame
   app.py       window, menus, main loop
-levels/        01.txt, 02.txt (from the original game)
+  grid.py      grid version, batched on the GPU (PyTorch)
+  gridrender.py, gridplay.py   block drawing and keyboard play of the grid version
+  solver.py    search that checks a grid level can be finished
+  editor.py    level editor
+marl/          PPO for the three methods (shared PPO, IPPO, MAPPO) and the live window
+levels/        01.txt, 02.txt (from the original game) and your own levels
 res/           graphics, font and sounds (from the original game)
-tests/         headless tests: python tests/test_world.py
+tests/         headless tests: python tests/test_world.py, python tests/test_grid.py
 ```
 
 ### Using the game logic directly

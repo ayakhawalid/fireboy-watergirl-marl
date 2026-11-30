@@ -8,8 +8,13 @@ Differences from the Java version:
 - Both heroes play at the same time (the Java game lets you pick one).
   The level is won when both heroes have reached their own door, and it is
   lost as soon as either hero dies.
-- The button (switch) timers are counted in ticks instead of wall-clock time
-  (4 s = 800 ticks, 8 s = 1600 ticks), so runs are fully deterministic.
+- Buttons are held: a button is pressed while a hero stands on it, and its
+  platforms move to their other position while it is pressed (the original
+  moved them 4 s after a touch and back 8 s later).
+- The jump is 3.5 tiles high and platforms travel 3 tiles, so the physics
+  version lines up with the grid version.
+- Boxes tip over an edge once their centre is past it, fall with gravity, roll
+  one tile further when they land, and cannot be pushed off the screen.
 - The swing tilt animation, which Java updated inside render(), is advanced
   at the same 120-per-second rate inside update().
 """
@@ -59,8 +64,10 @@ HERO_FRAMES = [8, 6, 6, 4, 4, 4, 8]
 FIRE_FRAMES = 8
 SWITCH_FRAMES = 4
 
-SWITCH_MOVE_TICKS = 4 * UPS  # 4 seconds
-SWITCH_RESET_TICKS = 8 * UPS  # 8 seconds
+
+# Changed from the original (100 px = 3.33 tiles) so platforms stop on tile lines,
+# which keeps the physics version and the grid version in step.
+PLATFORM_TRAVEL = 3 * T  # 90 px
 
 
 # --------------------------------------------------------------------------- entities
@@ -162,7 +169,9 @@ class Lever(Entity):
 
 
 class Switch(Entity):
-    """A floor button. Pressing it moves its platform after 4 s and back after 8 s."""
+    """A floor button. Changed from the original (which moved its platform 4 s
+    after being touched and back 8 s later): the button is pressed exactly
+    while a hero stands on it, and its platforms move while it is pressed."""
 
     def __init__(self, x, y, platform_id: int):
         super().__init__(x, y + T // 2, T, T)
@@ -181,14 +190,15 @@ class Switch(Entity):
             elif not self.is_on and self.ani_index > 0:
                 self.ani_index -= 1
 
-    def intersect(self, player) -> bool:
-        if super().intersect(player) and not self.is_on:
-            self.is_on = True
-            return True
-        return False
+    def pressed_by(self, player) -> bool:
+        return not player.death and self.hitbox.intersects_rect(player.hitbox)
 
 
 class Platform(Entity):
+    """A moving platform. It sits at its start ("home") position and moves to
+    its "away" position (3 tiles per unit) while it is switched away: a lever
+    toggles that, and a held button with the same id flips it as well."""
+
     def __init__(self, x, y, pid: int, status: int, direction: int, size: int):
         if size > 0 and direction == 1:
             w, h = T // 2, T * size
@@ -198,12 +208,21 @@ class Platform(Entity):
             w, h = T * 2, T // 3
         super().__init__(x, y, w, h)
         self.id = pid
-        x_sum = 100 if w == T * 2 else (w // (T * 2)) * 100
-        self.y_init = y if status == 0 else y + 100
-        self.x_init = x if status == 0 else x + x_sum
         self.vertical = direction == 1
-        self.climbing = status != 0
-        self.dropping = False
+        if self.vertical:
+            travel = PLATFORM_TRAVEL
+        else:
+            travel = PLATFORM_TRAVEL if w == T * 2 else (w // (T * 2)) * PLATFORM_TRAVEL
+        # Same directions as the original: status 1 moves down / right, status 0 up / left.
+        sign = 1 if status != 0 else -1
+        self.home = float(y if self.vertical else x)
+        self.away = self.home + sign * travel
+        self.lever_away = False
+        self.button_away = False
+
+    @property
+    def target(self) -> float:
+        return self.away if self.lever_away != self.button_away else self.home
 
     def _player_over(self, p: Player) -> bool:
         hb = self.hitbox
@@ -216,64 +235,169 @@ class Platform(Entity):
 
     def update_with(self, players) -> None:
         hb = self.hitbox
+        pos = hb.y if self.vertical else hb.x
+        target = self.target
+        if pos == target:
+            return
+        d = 0.5 if target > pos else -0.5
+        for p in players:
+            if self._player_over(p):
+                if self.vertical:
+                    p.hitbox.y += d
+                else:
+                    p.hitbox.x += d
         if self.vertical:
-            if self.climbing and self.y_init - 100 < hb.y:
-                for p in players:
-                    if self._player_over(p):
-                        p.hitbox.y -= 0.5
-                hb.y -= 0.5
-            elif self.dropping and hb.y < self.y_init:
-                for p in players:
-                    if self._player_over(p):
-                        p.hitbox.y += 0.5
-                hb.y += 0.5
+            hb.y += d
         else:
-            size = 100 if self.width == T * 2 else (self.width // (T * 2)) * 100
-            if self.climbing and self.x_init - size < hb.x:
-                for p in players:
-                    if self._player_over(p):
-                        p.hitbox.x -= 0.5
-                hb.x -= 0.5
-            elif self.dropping and hb.x < self.x_init:
-                for p in players:
-                    if self._player_over(p):
-                        p.hitbox.x += 0.5
-                hb.x += 0.5
+            hb.x += d
 
     def move(self) -> None:
-        if self.climbing:
-            self.climbing, self.dropping = False, True
-        else:
-            self.climbing, self.dropping = True, False
+        """Lever pulled: switch between home and away."""
+        self.lever_away = not self.lever_away
 
 
 class Box(Entity):
+    """A pushable box. Changed from the original: once its centre is past the
+    edge it stands on, it tips over that edge (rotating around the corner)
+    instead of hanging on by a pixel, falls with gravity, and when it lands it
+    rolls over once more in the same direction (turning around its bottom
+    corner), so it ends up one tile away from the wall it fell from. The grid
+    version does the same: one cell sideways after landing."""
+
+    GRAVITY = 0.06  # same as the heroes (0.02 * SCALE)
+    MAX_FALL = 6.0
+    TIP_START = 0.02  # radians per tick
+    TIP_ACCEL = 0.0015
+
     def __init__(self, x, y, world: World):
         super().__init__(x, y, T, T)
         self.world = world
+        self.angle = 0.0  # degrees, for drawing (positive = clockwise)
+        self.tip_dir = 0  # 0, +1 (turning right) or -1 (turning left)
+        self.tip_theta = 0.0
+        self.tip_omega = 0.0
+        self.tip_pivot = (0.0, 0.0)
+        self.tip_c0 = (0.0, 0.0)
+        self.rolling = False  # the current turn is the roll after landing
+        self.roll_dir = 0  # direction to roll when it lands (set by a tip)
+        self.vy = 0.0
 
     def intersect(self, player) -> bool:
         hb = player.hitbox
-        if player.action == A_RUN_LEFT:
-            if self.hitbox.intersects(hb.x + player.x_speed, hb.y, 1, 1):
-                if not self._intersect_floor(1):
-                    self.hitbox.x -= 1
-        elif player.action == A_RUN_RIGHT:
-            if self.hitbox.intersects(hb.x + hb.w + player.x_speed, hb.y, 1, self.hitbox.h):
-                if not self._intersect_floor(-1):
-                    self.hitbox.x += 1
+        if not self.tip_dir and self._supports():  # only a box that rests on something can be pushed
+            if player.action == A_RUN_LEFT:
+                if self.hitbox.intersects(hb.x + player.x_speed, hb.y, 1, 1):
+                    if not self._intersect_floor(1) and self.hitbox.x - 1 >= 0:
+                        self.hitbox.x -= 1
+            elif player.action == A_RUN_RIGHT:
+                if self.hitbox.intersects(hb.x + hb.w + player.x_speed, hb.y, 1, self.hitbox.h):
+                    if not self._intersect_floor(-1) and self.hitbox.x + T + 1 <= GAME_WIDTH:
+                        self.hitbox.x += 1
         return super().intersect(player)
 
     def _intersect_floor(self, dx: int) -> bool:
         b = self.hitbox
         return any(b.intersects(f.hitbox.x + dx, f.hitbox.y, T, T) for f in self.world.floors_near(b, 1))
 
+    def _supports(self):
+        """(x, width, top) of every floor tile or platform the box rests on."""
+        b = self.hitbox
+        out = [(f.hitbox.x, T, f.hitbox.y) for f in self.world.floors_near(b, 1)
+               if b.intersects(f.hitbox.x, f.hitbox.y - 1, T, 1)]
+        for pl in self.world.platforms:
+            h = pl.hitbox
+            if b.intersects(h.x, h.y - 1, h.w, 1):
+                out.append((h.x, h.w, h.y))
+        return out
+
+    def _blocked_at(self, x, y) -> bool:
+        if x < 0 or x + T > GAME_WIDTH or y + T > GAME_HEIGHT:
+            return True
+        probe = Rect(x, y, T, T)
+        return any(probe.intersects(f.hitbox.x, f.hitbox.y, T, T) for f in self.world.floors_near(probe, 1))
+
     def fall_if_unsupported(self) -> None:
         b = self.hitbox
-        for f in self.world.floors_near(b, 1):
-            if b.intersects(f.hitbox.x, f.hitbox.y - 1, T, 1):
+        if self.tip_dir:
+            self._turn()
+            return
+        sup = self._supports()
+        if sup:
+            self.vy = 0.0
+            left = min(x for x, _, _ in sup)
+            right = max(x + w for x, w, _ in sup)
+            cx = b.x + T / 2
+            if cx > right:
+                self._start_turn(1, right, roll=False)
+            elif cx < left:
+                self._start_turn(-1, left, roll=False)
+            return
+        # free fall, at most one pixel at a time so the box never skips through a floor
+        self.vy = min(self.MAX_FALL, self.vy + self.GRAVITY)
+        dist = self.vy
+        while dist > 0:
+            stepy = min(1.0, dist)
+            if b.y + T + stepy > GAME_HEIGHT:
+                b.y = GAME_HEIGHT - T
+                self._landed()
                 return
-        b.y += 1
+            b.y += stepy
+            dist -= stepy
+            sup = self._supports()
+            if sup:
+                b.y = min(top for _, _, top in sup) - T
+                self._landed()
+                return
+
+    def _landed(self) -> None:
+        self.vy = 0.0
+        if self.roll_dir:
+            d, self.roll_dir = self.roll_dir, 0
+            b = self.hitbox
+            # roll over the bottom corner on the side it is moving to
+            self._start_turn(d, b.x + T if d > 0 else b.x, roll=True)
+
+    def _start_turn(self, direction: int, edge_x: float, roll: bool) -> None:
+        """Turn the box by 90 degrees around the corner (edge_x, bottom)."""
+        b = self.hitbox
+        final_x = edge_x if direction > 0 else edge_x - T
+        if roll:
+            final_y = b.y
+        else:
+            overhang = abs(b.x + T / 2 - edge_x)  # centre distance past the edge
+            final_y = b.y + T / 2 + overhang  # where a 90-degree turn around the corner ends
+        if self._blocked_at(final_x, final_y):
+            return
+        self.tip_dir = direction
+        self.rolling = roll
+        self.tip_theta = 0.0
+        self.tip_omega = self.TIP_START
+        self.tip_pivot = (edge_x, b.y + T)
+        self.tip_c0 = (b.x + T / 2 - edge_x, -T / 2)
+
+    def _turn(self) -> None:
+        b = self.hitbox
+        self.tip_omega += self.TIP_ACCEL
+        self.tip_theta = min(math.pi / 2, self.tip_theta + self.tip_omega)
+        phi = self.tip_dir * self.tip_theta
+        c, s = math.cos(phi), math.sin(phi)
+        dx, dy = self.tip_c0
+        px, py = self.tip_pivot
+        cx, cy = px + dx * c - dy * s, py + dx * s + dy * c
+        b.x, b.y = cx - T / 2, cy - T / 2
+        self.angle = math.degrees(phi)
+        if self.tip_theta >= math.pi / 2:
+            # a square turned by 90 degrees looks the same: snap upright
+            b.x = px if self.tip_dir > 0 else px - T
+            if self.rolling:
+                b.y = py - T  # back on the ground, one tile further on
+                self.vy = 0.0
+            else:
+                self.roll_dir = self.tip_dir  # roll once more when it lands
+                self.vy = self.tip_omega * T / 2  # keep the speed it gained while tipping
+            self.tip_dir = 0
+            self.rolling = False
+            self.angle = 0.0
 
 
 class Swing(Entity):
@@ -332,7 +456,9 @@ class Player(Entity):
     ani_speed = 10
     running_speed = f32(1.2)
     gravity = f32(f32(0.02) * SCALE)
-    jumping_speed = f32(f32(-1.2) * SCALE)
+    # Changed from the original -1.2 * SCALE = -3.6 (a 3.66-tile jump): -3.52 gives a
+    # jump of exactly 3.5 tiles, half a tile clear of both 3- and 4-tile ledges.
+    jumping_speed = f32(-3.52)
     fall_speed = f32(f32(0.3) * SCALE)
 
     def __init__(self, hero: str, x: float, y: float, world: World):
@@ -444,7 +570,6 @@ class Player(Entity):
         if w.crystal_intersect(self):
             w.emit("gem", self.hero)
 
-        w.switch_intersect(self)
         w.lever_intersect(self)
 
     def _is_in_floor(self) -> bool:
@@ -484,7 +609,6 @@ class World:
         self.cols = len(self.grid[0])
         self.tick = 0
         self.events: list[tuple[str, str | None]] = []
-        self._scheduled: list[tuple[int, object]] = []
         self._visual_acc = 0.0
         self.game_over = False
         self.level_won = False
@@ -619,19 +743,17 @@ class World:
     def crystal_intersect(self, p: Player) -> bool:
         return any(c.intersect(p) for c in self.crystals[p.hero])
 
-    def switch_intersect(self, p: Player) -> bool:
+    def update_switches(self) -> None:
+        """A button is pressed while any living hero stands on it; a platform is
+        held away while any of its buttons is pressed."""
+        players = list(self.players.values())
+        held = set()
         for s in self.switches:
-            if s.intersect(p):
-                pid = s.platform_id
-                self.schedule(SWITCH_MOVE_TICKS, lambda pid=pid: self.move_platform(pid))
-
-                def reset(s=s, pid=pid):
-                    s.is_on = False
-                    self.move_platform(pid)
-
-                self.schedule(SWITCH_RESET_TICKS, reset)
-                return True
-        return False
+            s.is_on = any(s.pressed_by(p) for p in players)
+            if s.is_on:
+                held.add(s.platform_id)
+        for pl in self.platforms:
+            pl.button_away = pl.id in held
 
     def lever_intersect(self, p: Player) -> bool:
         return any(lv.intersect_lever(p, self) for lv in self.levers)
@@ -644,9 +766,6 @@ class World:
     # bookkeeping ---------------------------------------------------------
     def emit(self, name: str, hero: str | None) -> None:
         self.events.append((name, hero))
-
-    def schedule(self, delay_ticks: int, fn) -> None:
-        self._scheduled.append((self.tick + delay_ticks, fn))
 
     def time_seconds(self) -> int:
         return self.tick // UPS
@@ -672,11 +791,6 @@ class World:
             return self.events
         self.tick += 1
 
-        due = [fn for t, fn in self._scheduled if t <= self.tick]
-        self._scheduled = [(t, fn) for t, fn in self._scheduled if t > self.tick]
-        for fn in due:
-            fn()
-
         for fires in self.fires.values():
             for f in fires:
                 f.update()
@@ -684,7 +798,7 @@ class World:
             s.update()
         players = [self.players[h] for h in HEROES]
         for pl in self.platforms:
-            pl.update_with(players)
+            pl.update_with(players + self.boxes)  # boxes ride platforms too
         for b in self.boxes:
             b.update()
             b.fall_if_unsupported()
@@ -692,6 +806,7 @@ class World:
             sw.update()
         for p in players:
             p.update()
+        self.update_switches()
 
         self._visual_acc += FPS / UPS
         while self._visual_acc >= 1:

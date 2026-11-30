@@ -25,8 +25,8 @@ INSTRUCTIONS_TEXT = (
     "its own door, but be careful not to touch flames that are not your colour. If you touch "
     "a flame of the wrong colour, you lose.\n"
     "Collect the gems of your colour to raise your score. Gems of the other colour cannot be "
-    "collected. Some platforms are moved with levers and buttons. Platforms moved by buttons "
-    "go back after a while, so be quick.\n"
+    "collected. Some platforms are moved with levers and buttons. A button only works while "
+    "someone stands on it, so help each other.\n"
     "There are also swings that tilt, so be careful!"
 )
 
@@ -132,11 +132,15 @@ class App:
         d = Dialog(int(W / 1.9), int(W / 1.9))
         bx = d.x + d.w // 4
         self.menu_dialog = d
+        items = [
+            ("Play", lambda: self.start_level(self.level_index)),
+            ("Level editor", self.open_editor),
+            ("Instructions", lambda: self.go("instructions")),
+            ("Credits", lambda: self.go("credits")),
+            ("Quit", self.quit),
+        ]
         self.menu_buttons = [
-            Button(bx, d.y + int(d.h / 9), "Play", lambda: self.start_level(self.level_index)),
-            Button(bx, d.y + int(d.h / 3.2), "Instructions", lambda: self.go("instructions")),
-            Button(bx, d.y + int(d.h / 1.95), "Credits", lambda: self.go("credits")),
-            Button(bx, d.y + int(d.h / 1.4), "Quit", self.quit),
+            Button(bx, d.y + int(d.h * (0.07 + 0.165 * i)), text, fn) for i, (text, fn) in enumerate(items)
         ]
         self.small = Dialog()
         sx = self.small.x + int(self.small.w / 4.2)
@@ -166,6 +170,16 @@ class App:
 
     def quit(self):
         self.running = False
+
+    def open_editor(self):
+        """Run the level editor in this window, then come back to the menu."""
+        from .editor import Editor
+
+        self.sound.music(None)
+        Editor(self.level_index).run()
+        self.screen = pygame.display.set_mode((W, H))
+        pygame.display.set_caption("Fire and Water")
+        self.go("menu")
 
     def start_level(self, index):
         self.level_index = index

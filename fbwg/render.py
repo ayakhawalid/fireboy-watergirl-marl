@@ -58,7 +58,11 @@ class WorldRenderer:
             surf.blit(self.switch_frames[s.ani_index], (int(s.hitbox.x), int(s.hitbox.y)))
 
         for b in world.boxes:
-            surf.blit(self.box_img, (int(b.hitbox.x), int(b.hitbox.y)))
+            if b.angle:
+                rot = pygame.transform.rotate(self.box_img, -b.angle)  # positive angle = clockwise
+                surf.blit(rot, rot.get_rect(center=(int(b.hitbox.cx), int(b.hitbox.cy))))
+            else:
+                surf.blit(self.box_img, (int(b.hitbox.x), int(b.hitbox.y)))
 
         for sw in world.swings:
             hb = sw.hitbox

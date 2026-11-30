@@ -80,6 +80,78 @@ def test_speed():
     assert rate > UPS  # faster than real time
 
 
+def _level1_with_pink_at(r, c):
+    from fbwg.level import level_path, load_level
+
+    g = load_level(level_path(0))
+    for row in g:
+        for j, v in enumerate(row):
+            if v == 10:
+                row[j] = 0
+    g[r][c] = 10
+    return World(0, grid=g)
+
+
+def test_button_is_held():
+    # Pink walks onto the button for platform 2 (row 10, column 6) and stands there.
+    w = _level1_with_pink_at(10, 4)
+    pl = next(p for p in w.platforms if p.id == 2)
+    home = pl.hitbox.y
+    w.step({PINK: IDLE, DUDE: IDLE}, ticks=UPS // 2)
+    w.step({PINK: (False, True, False), DUDE: IDLE}, ticks=60)
+    w.step({PINK: IDLE, DUDE: IDLE}, ticks=2 * UPS)
+    assert any(s.is_on for s in w.switches)
+    assert pl.hitbox.y == home + 3 * TILES_SIZE  # moved down 3 tiles while held
+    w.step({PINK: (False, True, False), DUDE: IDLE}, ticks=UPS // 3)  # walk off the button
+    assert not any(s.is_on for s in w.switches)
+    w.step({PINK: IDLE, DUDE: IDLE}, ticks=2 * UPS)
+    assert pl.hitbox.y == home  # back as soon as it was released
+
+
+def test_box_tips_over_edge():
+    # Push the box left off its 1-tile block: it turns over the corner, lands on the
+    # floor (y = 180) and rolls one more tile: x = 420, one tile clear of the block (x 480).
+    w = _level1_with_pink_at(5, 20)
+    b = w.boxes[0]
+    angles = []
+    for _ in range(330):
+        w.step({PINK: (True, False, False), DUDE: IDLE})
+        angles.append(b.angle)
+    assert min(angles) < -45  # it rotated
+    assert (b.hitbox.x, b.hitbox.y) == (420, 180) and b.angle == 0
+
+
+def test_box_stays_on_screen():
+    w = _level1_with_pink_at(5, 16)
+    b = w.boxes[0]
+    for _ in range(1500):
+        w.step({PINK: (False, True, False), DUDE: IDLE})
+        assert 0 <= b.hitbox.x <= 870 - TILES_SIZE and b.hitbox.y <= 750 - TILES_SIZE
+
+
+DROP_ROWS = ["........................", "P.x.....................", "#####...................",
+             "........................", "........................", "........................",
+             "........................", "D......................p", "########################"]
+
+
+def _drop_grid():
+    code = {".": 0, "#": 1, "P": 10, "D": 11, "x": 7, "p": 8}
+    g = [[code[ch] for ch in r] + [0] * 5 for r in DROP_ROWS]
+    g += [[1] * 29 for _ in range(25 - len(g))]
+    g[0][28] = 9
+    return g
+
+
+def test_box_rolls_after_falling():
+    # Pushed off a ledge 5 tiles high, the box tips (ends in column 5, against the ledge),
+    # falls straight down and rolls one tile on landing: column 6, the same as the grid version.
+    w = World(0, grid=_drop_grid())
+    b = w.boxes[0]
+    for t in range(900):
+        w.step({PINK: (False, t < 150, False), DUDE: IDLE})
+    assert (b.hitbox.x, b.hitbox.y) == (6 * TILES_SIZE, 7 * TILES_SIZE)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

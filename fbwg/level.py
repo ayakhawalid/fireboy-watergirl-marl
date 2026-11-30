@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .config import LEVEL_FILES, LEVELS_DIR
+from .config import LEVELS_DIR
 
 
 def load_level(path: str | Path) -> list[list[int]]:
@@ -24,9 +24,24 @@ def load_level(path: str | Path) -> list[list[int]]:
     return grid
 
 
+def level_files() -> list[str]:
+    """All level files in levels/, in name order (01.txt, 02.txt, ...)."""
+    return sorted(p.name for p in LEVELS_DIR.glob("*.txt"))
+
+
 def level_path(index: int) -> Path:
-    return LEVELS_DIR / LEVEL_FILES[index]
+    return LEVELS_DIR / level_files()[index]
 
 
 def level_count() -> int:
-    return len(LEVEL_FILES)
+    return len(level_files())
+
+
+def save_level(path: str | Path, grid: list[list[int]]) -> None:
+    """Write a level in the same format load_level reads, with aligned columns."""
+    rows, cols = len(grid), len(grid[0])
+    widths = [max(len(str(grid[r][c])) for r in range(rows)) for c in range(cols)]
+    lines = [f"{rows} {cols}"]
+    for row in grid:
+        lines.append(" ".join(str(v).ljust(widths[c]) for c, v in enumerate(row)).rstrip())
+    Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
