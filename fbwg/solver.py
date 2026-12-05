@@ -23,10 +23,13 @@ from . import config as C
 from .grid import N_ACTIONS, GridGame, GridLevel
 
 JOINT_ACTIONS = [(0, 0)] + [(a, 0) for a in range(1, N_ACTIONS)] + [(0, a) for a in range(1, N_ACTIONS)]
+# Both heroes acting in the same step: 36 moves instead of 11, so the search is bigger, but its
+# step count is the real shortest game (the default one-hero-at-a-time search counts both walks).
+BOTH_ACTIONS = [(a, b) for a in range(N_ACTIONS) for b in range(N_ACTIONS)]
 OFF_SHIFT = 32  # platform offsets can be negative
 
 
-def _fields(game: GridGame):
+def _fields(game: GridGame, gems: bool = False):
     """(name, getter, setter, number of columns) for every part of the search state."""
     n = game.n
     P, B = len(game.plats), game.box.shape[1]
@@ -43,6 +46,16 @@ def _fields(game: GridGame):
         ("rise", lambda: game.rise, setter("rise", lambda x: x), 2),
         ("at_door", lambda: game.at_door.long(), setter("at_door", lambda x: x), 2),
     ]
+    if gems and game.level.crystals:
+        cr = torch.tensor([r for r, _, _ in game.level.crystals], device=game.dev)
+        cc = torch.tensor([c for _, c, _ in game.level.crystals], device=game.dev)
+
+        def set_gems(vals, cr=cr, cc=cc):
+            m = vals.shape[0]
+            g = game.gem[:m]
+            g[:, cr, cc] = vals.bool()
+
+        out.append(("gem", lambda: game.gem[:, cr, cc].long(), set_gems, len(game.level.crystals)))
     if L:
         out.append(("lv_on", lambda: game.lv_on[:, 1:].long(), setter("lv_on", lambda x: x[:, 1:]), L))
     if P:
@@ -59,9 +72,9 @@ def _fields(game: GridGame):
 
 
 class _Codec:
-    def __init__(self, game: GridGame):
+    def __init__(self, game: GridGame, gems: bool = False):
         self.game = game
-        self.fields = _fields(game)
+        self.fields = _fields(game, gems)
         self.width = sum(f[3] for f in self.fields)
         rng = random.Random(12345)
         mults = [rng.getrandbits(61) | 1 for _ in range(self.width)]
@@ -85,6 +98,8 @@ class _Codec:
                 g.pl_off[:m] = part - OFF_SHIFT
             elif name == "box_dir":
                 g.box_dir[:m] = part - 1
+            elif name == "gem":
+                set_(part)
             else:
                 full = getattr(g, name)
                 if name == "pos":
@@ -106,18 +121,23 @@ class _Codec:
 
 
 def solve(level: GridLevel, device: str | None = None, chunk: int = 8192, max_depth: int = 2000,
-          max_states: int = 60_000_000, log=print, goal_fn=None) -> dict:
+          max_states: int = 60_000_000, log=print, goal_fn=None, both: bool = False, gems: bool = False) -> dict:
     """Returns {"solvable": bool, "actions": [(pink, dude), ...] or None, "steps": int}."""
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     lv = copy.deepcopy(level)
-    lv.crystals = []  # gems do not change what is possible
-    A = len(JOINT_ACTIONS)
+    if not gems:
+        lv.crystals = []  # gems do not change what is possible
+    elif goal_fn is None:
+        def goal_fn(g):  # every gem collected and both heroes at their doors
+            return g.at_door.all(1) & ~g.gem.flatten(1).any(1)
+    moves = BOTH_ACTIONS if both else JOINT_ACTIONS
+    A = len(moves)
     game = GridGame(lv, chunk * A, device, max_steps=10**9, auto_reset=False)
-    codec = _Codec(game)
-    acts_all = torch.tensor(JOINT_ACTIONS, device=game.dev)
+    codec = _Codec(game, gems)
+    acts_all = torch.tensor(moves, device=game.dev)
 
     start = GridGame(lv, 1, device, max_steps=10**9, auto_reset=False)
-    c1 = _Codec(start)
+    c1 = _Codec(start, gems)
     frontier = c1.read(1)
     visited = codec.hash(frontier)
     layers = []  # per depth: (parent index into previous frontier, action index)
@@ -155,7 +175,7 @@ def solve(level: GridLevel, device: str | None = None, chunk: int = 8192, max_de
             i = int(goal.nonzero()[0])
             path = []
             for par, act in reversed(layers):
-                path.append(JOINT_ACTIONS[int(act[i])])
+                path.append(moves[int(act[i])])
                 i = int(par[i])
             path.reverse()
             if log:
@@ -170,7 +190,8 @@ def solve(level: GridLevel, device: str | None = None, chunk: int = 8192, max_de
                 f"{time.perf_counter() - t0:.0f}s")
         if visited.numel() > max_states:
             if log:
-                log("  search too big, giving up")
+                log(f"  search too big ({visited.numel():,} states > max_states={max_states:,}), giving up "
+                    "- this does NOT mean the level is unsolvable")
             return {"solvable": False, "actions": None, "steps": None, "gave_up": True}
     if log:
         log(f"  no solution ({visited.numel():,} states, {time.perf_counter() - t0:.0f}s)")

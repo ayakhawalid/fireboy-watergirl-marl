@@ -64,8 +64,12 @@ class MultiAgentPolicy(nn.Module):
         super().__init__()
         assert algo in ALGOS, algo
         self.algo = algo
-        self.register_buffer("static", static_obs)  # (2, C_static, H, W)
-        n_static, rows, cols = static_obs.shape[1:]
+        if static_obs.dim() == 4:
+            static_obs = static_obs[None]
+        # (L, 2, C_static, H, W): one layout per level trained on at once (rehearsal); level 0 is
+        # the main one, used whenever no level index is given
+        self.register_buffer("static", static_obs)
+        n_static, rows, cols = static_obs.shape[2:]
         in_ch = n_static + n_dyn
         if algo == "ippo":
             self.nets = nn.ModuleList([ActorCritic(in_ch, vec_dim, rows, cols, n_actions, hidden=hidden)
@@ -77,16 +81,17 @@ class MultiAgentPolicy(nn.Module):
                                                    critic_in_ch=in_ch + n_dyn, critic_vec=2 * vec_dim,
                                                    hidden=hidden)])
 
-    def _inputs(self, maps, vec, hero, pmaps, pvec):
-        x = torch.cat([self.static[hero], maps.float() / 255.0], 1)
+    def _inputs(self, maps, vec, hero, pmaps, pvec, lvl=None):
+        lvl = torch.zeros_like(hero) if lvl is None else lvl
+        x = torch.cat([self.static[lvl, hero], maps.float() / 255.0], 1)
         if self.algo == "mappo":
             cx = torch.cat([x, pmaps.float() / 255.0], 1)
             cv = torch.cat([vec, pvec], 1)
             return x, vec, cx, cv
         return x, vec, None, None
 
-    def forward(self, maps, vec, hero, pmaps=None, pvec=None):
-        x, v, cx, cv = self._inputs(maps, vec, hero, pmaps, pvec)
+    def forward(self, maps, vec, hero, pmaps=None, pvec=None, lvl=None):
+        x, v, cx, cv = self._inputs(maps, vec, hero, pmaps, pvec, lvl)
         if self.algo != "ippo":
             return self.nets[0](x, v, cx, cv)
         logits = torch.empty(x.shape[0], self.nets[0].pi.out_features, device=x.device)
@@ -99,7 +104,7 @@ class MultiAgentPolicy(nn.Module):
                 value[m] = vl.float()
         return logits, value
 
-    def act_env(self, maps, vec, greedy: bool = False):
+    def act_env(self, maps, vec, greedy: bool = False, lvl=None):
         """maps (n, 2, C, H, W), vec (n, 2, D) straight from GridGame.obs().
         Returns actions (n, 2), log-probs (n, 2), values (n, 2)."""
         n = maps.shape[0]
@@ -109,7 +114,7 @@ class MultiAgentPolicy(nn.Module):
         fvec = vec.reshape(n * 2, -1)
         pflat = maps[:, swap].reshape(n * 2, *maps.shape[2:])
         pfvec = vec[:, swap].reshape(n * 2, -1)
-        logits, value = self(flat, fvec, hero, pflat, pfvec)
+        logits, value = self(flat, fvec, hero, pflat, pfvec, None if lvl is None else lvl.repeat_interleave(2))
         dist = torch.distributions.Categorical(logits=logits.float())
         a = logits.argmax(-1) if greedy else dist.sample()
         return a.view(n, 2), dist.log_prob(a).view(n, 2), value.float().view(n, 2)

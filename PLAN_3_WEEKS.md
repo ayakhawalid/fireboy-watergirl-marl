@@ -30,7 +30,22 @@ approved the grid version, so it is always a safe result).
 | T05 | **Mohamed** | Physics RL environment: a wrapper around `fbwg/world.py` with the same interface as the grid game (`reset`, `step`, observations, team reward). Two action modes: small steps (keys held 8 ticks) and tile-sized macro-actions (walk one tile, jump). Several copies in parallel on the CPU | A random agent plays 1,000 physics episodes without errors; speed measured (steps per second) |
 | T06 | **Aya** | First real training on the grid: shared PPO on level 1 for about 1 hour; tune the reward shaping until the win rate goes above 0 | Learning curve goes up; first wins on the grid |
 | T07 | **Aya** | Experiment tools: config files (`experiments/configs/*.yaml`), a run script with fixed seeds, an evaluation script (100 greedy episodes: success rate, return, length, deaths) | One command trains and evaluates a config |
-| T08 | **Boshra** | Levels in the level editor: (a) a "solo" version of level 1 that each hero can finish alone (for E6); (b) one easier version of the cooperative level for the curriculum (for example heroes start near the doors). Check both with `python -m fbwg.solver` | 2 level files saved; solver confirms solo = one hero can finish, easy coop = solvable |
+| T08 | **Boshra** | Levels in the level editor: (a) a "solo" version of level 1 that each hero can finish alone (for E6); (b) **tutorial lessons**, one game skill each, same 25×29 size as level 1 (see the list below). Check every level with F7 in the editor or `python -m fbwg.solver` | Solo level + 6 lessons saved; solver confirms solo = one hero can finish, each lesson = solvable |
+
+**Tutorial lessons (T08 b).** Train them in order, each lesson starting from the previous lesson's network
+(`python train.py --level-file tut2_jumps.txt --init-from checkpoints/<lesson 1 run>/latest.pt`), then level 1:
+
+| File | Skill |
+|---|---|
+| `tut1_walk.txt` | Walk to your own door (flat floor, nothing else) |
+| `tut2_jumps.txt` | Jump over gaps and climb ledges of 1–3 tiles |
+| `tut3_fires.txt` | Walk through your own fire colour, jump over the other colour and over green |
+| `tut4_button.txt` | Hold a button so your partner can pass |
+| `tut5_lever.txt` | Pull a lever to move a platform |
+| `tut6_elevator.txt` | The elevator handoff: one holds the button, the other rides, then the other way round |
+
+This complements the reverse curriculum on level 1 (which teaches that level's route): the lessons teach
+skills that should carry over to new levels, which E6 and the report can test.
 | T09 | **Firas** | Plot script: turns `runs/*/log.csv` from several seeds into learning-curve figures (mean ± std) | `python plot.py runs/<names>` saves a figure |
 
 **End of week 1 check (Sun 7 Dec):** physics environment runs; at least one method wins sometimes on the grid.

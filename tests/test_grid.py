@@ -8,7 +8,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from fbwg import config as C  # noqa: E402
-from fbwg.grid import JUMP_ROWS, GridGame, GridLevel  # noqa: E402
+from fbwg.grid import JUMP_ROWS, GridGame, GridLevel, RewardConfig  # noqa: E402
 
 STAY, LEFT, RIGHT, JUMP, JUMP_LEFT, JUMP_RIGHT = range(6)
 
@@ -235,6 +235,40 @@ def test_box_rolls_after_falling():
     assert path[-1] == (7, 6)
 
 
+def test_start_bank_reverse_curriculum():
+    # Start games part-way along a solver solution; playing the rest of the solution wins.
+    from fbwg.solver import solve
+    from marl.curriculum import ReverseCurriculum, solution_states
+
+    lv = make([
+        "........",
+        "P..x...p",
+        "########",
+        "D......d",
+        "########",
+    ])
+    actions = solve(lv, device="cpu", log=None)["actions"]
+    bank = solution_states(lv, actions, "cpu")
+    assert bank["pos"].shape[0] == len(actions) + 1
+    g = GridGame(lv, 4, auto_reset=False)
+    k = len(actions) - 3
+    g.start_bank = bank
+    g.start_sampler = lambda m: torch.full((m,), k)
+    g.reset()
+    assert g.start_idx.tolist() == [k] * 4
+    assert torch.equal(g.pos[0], bank["pos"][k])
+    for a in actions[k:]:
+        _, d, info = g.step(torch.tensor([a] * 4))
+    assert bool(info["won"].all())
+    cur = ReverseCurriculum(len(actions) + 1, start_window=2, grow=2, threshold=0.5, p_full=0.0,
+                            patience=2, ema=1.0)
+    rows = cur.sample(1000)
+    assert int(rows.min()) >= len(actions) - 2 and int(rows.max()) < len(actions)
+    assert cur.update(0.9) is None  # one good update is not enough
+    assert cur.update(0.9) == "grow" and cur.window == 4
+    assert cur.update(0.0) is None and cur.update(0.0) == "shrink" and cur.window == 2
+
+
 def test_batch_matches_single_envs():
     lv = GridLevel.from_index(0)
     torch.manual_seed(1)
@@ -268,6 +302,182 @@ def test_cuda_matches_cpu():
     ma, va = a.obs()
     mb, vb = b.obs()
     assert torch.equal(ma, mb.cpu()) and torch.allclose(va, vb.cpu())
+
+
+def test_idle_and_turn_penalties():
+    lv = GridLevel.from_index(0)
+    rw = RewardConfig(step=0.0, shaping=0.0, idle=-1.0, reverse=-10.0, explore=0.0)
+    g = GridGame(lv, 1, reward=rw)
+    r, _, _ = g.step(torch.tensor([[0, 0]]))  # both stand still
+    assert r.item() == -2.0
+    rw = RewardConfig(step=0.0, shaping=0.0, reverse=-10.0, reverse_window=3, explore=0.0, first_use=0.0)
+    g = GridGame(lv, 1, reward=rw)
+    g.step(torch.tensor([[1, 2]]))
+    r, _, _ = g.step(torch.tensor([[2, 2]]))  # pink turns around, dude keeps going
+    assert r.item() == -10.0, r
+    g.reset()
+    g.step(torch.tensor([[1, 1]]))
+    g.step(torch.tensor([[0, 0]]))
+    g.step(torch.tensor([[0, 0]]))  # stops in between: still inside the 3-step window
+    r, _, _ = g.step(torch.tensor([[2, 1]]))
+    assert r.item() == -10.0, r
+    g.reset()
+    g.step(torch.tensor([[1, 1]]))
+    for _ in range(3):
+        g.step(torch.tensor([[0, 0]]))
+    r, _, _ = g.step(torch.tensor([[2, 1]]))  # 4 steps later: outside the window, no charge
+    assert r.item() == 0.0, r
+
+
+def test_dying_costs_the_rest_of_the_time():
+    # dying must never be cheaper than timing out while standing still
+    lv = GridLevel.from_index(0)
+    g = GridGame(lv, 1, max_steps=100, reward=RewardConfig(step=-0.01, idle=-0.01, shaping=0.0, death=-1.0))
+    g.t[:] = 10
+    g.alive[0, 0] = False  # stand-in for a hero that just died
+    r, d, _ = g.step(torch.tensor([[0, 0]]))
+    assert bool(d[0])
+    assert abs(r.item() - (-1.0 - 0.01 - 0.01 + 89 * (-0.03))) < 1e-4, r
+
+
+def test_jump_cost_only_when_a_jump_starts():
+    lv = GridLevel.from_index(0)
+    g = GridGame(lv, 1, reward=RewardConfig(step=0.0, shaping=0.0, explore=0.0, first_use=0.0, jump=-1.0))
+    r, _, _ = g.step(torch.tensor([[3, 0]]))  # pink jumps from the ground
+    assert r.item() == -1.0, r
+    r, _, _ = g.step(torch.tensor([[3, 0]]))  # still in the air: pressing jump again starts nothing
+    assert r.item() == 0.0, r
+
+
+def test_gem_features_and_gem_solver():
+    from fbwg.config import LEVELS_DIR
+    from fbwg.grid import LOOK_CELLS, LOOK_DOWN, LOOK_SIDE, N_BASE_VEC, N_LOOK_VEC
+    from fbwg.level import load_level
+    from fbwg.solver import solve
+    lv = GridLevel.from_grid(load_level(LEVELS_DIR / "tutg1_gems_path.txt"))
+    g = GridGame(lv, 1)
+    _, v = g.obs()
+    gv = v[0, 0, N_BASE_VEC + N_LOOK_VEC:]
+    assert gv[LOOK_CELLS + 2].item() == 1.0  # all of Pink's gems still there
+    assert gv[LOOK_CELLS + 1].item() > 0  # nearest one is to the right
+    g.pos[0, 0] = torch.tensor([23, 6])  # Pink two cells left of her gem at (23, 8)
+    _, v = g.obs()
+    look = v[0, 0, N_BASE_VEC + N_LOOK_VEC:N_BASE_VEC + N_LOOK_VEC + LOOK_CELLS].view(-1, 2 * LOOK_SIDE + 1)
+    assert look[-1 - LOOK_DOWN, LOOK_SIDE + 2].item() == 1.0
+    res = solve(lv, "cpu", log=None, gems=True)
+    assert res["solvable"]
+    g = GridGame(lv, 1, auto_reset=False)
+    for a in res["actions"]:
+        g.step(torch.tensor([a]))
+    assert bool(g.at_door.all()) and not bool(g.gem.any())
+
+
+def test_board_bonus_on_a_held_down_elevator():
+    from fbwg.config import LEVELS_DIR
+    from fbwg.level import load_level
+    from marl.curriculum import solution_for
+    lv = GridLevel.from_grid(load_level(LEVELS_DIR / "tut6a_board.txt"))
+    rw = RewardConfig(step=0.0, shaping=0.0, explore=0.0, first_use=0.0, door=0.0, win=0.0, ride=0.0, board=5.0)
+    g = GridGame(lv, 1, reward=rw, auto_reset=False)
+    total = 0.0
+    for a in solution_for(lv, log=lambda *a: None):  # the solution has Pink board the held-down elevator
+        r, _, _ = g.step(torch.tensor([a]))
+        total += r.item()
+    assert total == 5.0, total  # paid once, for Pink, not again while she stays on it
+
+
+def test_random_starts_stand_on_safe_ground():
+    from fbwg.config import LEVELS_DIR
+    from fbwg.level import load_level
+    lv = GridLevel.from_grid(load_level(LEVELS_DIR / "tut3_fires.txt"))
+    g = GridGame(lv, 500)
+    g.random_start = 0.5
+    g.reset()
+    rnd = g.start_idx == -2
+    assert 150 < int(rnd.sum()) < 350
+    assert bool((g.start_idx[~rnd] == -1).all())
+    a = torch.arange(500)[rnd]
+    for h in (0, 1):
+        r, c = g.pos[rnd, h, 0], g.pos[rnd, h, 1]
+        assert not g.solid_static[r, c].any() and g.solid_static[r + 1, c].all()
+        assert not g.deadly[h][r, c].any()
+    g.step(torch.zeros(500, 2, dtype=torch.long))
+    assert bool(g.alive[a].all())  # nobody starts in a spot that kills them
+
+
+def test_random_doors_are_per_game_and_seen():
+    from fbwg.config import LEVELS_DIR
+    from fbwg.grid import DYN_CHANNELS
+    from fbwg.level import load_level
+    lv = GridLevel.from_grid(load_level(LEVELS_DIR / "tut1_walk.txt"))
+    g = GridGame(lv, 400)
+    g.random_start, g.random_door = 1.0, 1.0
+    g.reset()
+    moved = (g.door != g.door0[None]).any(-1).any(-1)
+    assert int(moved.sum()) > 300
+    maps, _ = g.obs()
+    mine, partner = DYN_CHANNELS.index("my door"), DYN_CHANNELS.index("partner door")
+    for i in range(20):
+        for h in (0, 1):
+            r, c = g.door[i, h].tolist()
+            assert maps[i, h, mine, r, c] == 255 and int((maps[i, h, mine] > 0).sum()) == 1
+            r, c = g.door[i, 1 - h].tolist()
+            assert maps[i, h, partner, r, c] == 255
+    # walking onto a moved door counts, the level's own door no longer does
+    g2 = GridGame(lv, 1, auto_reset=False)
+    g2.door[0, 0] = torch.tensor([23, 2])  # Pink starts at (23, 1)
+    g2.step(torch.tensor([[2, 0]]))
+    assert bool(g2.at_door[0, 0])
+    g2.reset()
+    assert g2.door[0].tolist() == g2.door0.tolist()  # a new game gets the level's doors back
+
+
+def test_walking_reward_pulls_only_where_the_hero_can_walk():
+    from fbwg.config import LEVELS_DIR
+    from fbwg.level import load_level
+    lv = GridLevel.from_grid(load_level(LEVELS_DIR / "tut0a_doors_middle.txt"))  # Pink: start (23, 27), door (23, 10)
+    rw = RewardConfig(step=0.0, explore=0.0, first_use=0.0, door=0.0, win=0.0, shaping=1.0, gamma=1.0)
+    g = GridGame(lv, 1, reward=rw, auto_reset=False)
+    r_left, _, _ = g.step(torch.tensor([[1, 0]]))  # Pink one step towards her door
+    r_right, _, _ = g.step(torch.tensor([[2, 0]]))  # and back
+    assert r_left.item() == 1.0 and r_right.item() == -1.0  # nothing gained by going back and forth
+    r_jump, _, _ = g.step(torch.tensor([[3, 0]]))  # jumping in place earns nothing (the jump cost then makes it a loss)
+    assert r_jump.item() <= 0
+    lv6 = GridLevel.from_grid(load_level(LEVELS_DIR / "tut6_elevator.txt"))  # Pink downstairs needs Dude
+    g6 = GridGame(lv6, 1, reward=rw, auto_reset=False)
+    for a in (1, 2, 2):
+        r, _, _ = g6.step(torch.tensor([[a, 0]]))
+        assert r.item() == 0.0  # no pull towards a door she cannot reach alone
+
+
+def test_only_one_hero_holds_a_button_for_free():
+    from fbwg.config import LEVELS_DIR
+    from fbwg.level import load_level
+    lv = GridLevel.from_grid(load_level(LEVELS_DIR / "tut4_button.txt"))  # buttons at (23, 5) and (23, 23)
+    rw = RewardConfig(step=0.0, shaping=0.0, explore=0.0, first_use=0.0, idle=-1.0)
+    g = GridGame(lv, 1, reward=rw, auto_reset=False)
+    g.pos[0, 0] = torch.tensor([23, 5])
+    g.pos[0, 1] = torch.tensor([23, 4])
+    r, _, _ = g.step(torch.tensor([[0, 0]]))
+    assert r.item() == -1.0, r  # Pink holds for free, Dude next to her waits and pays
+    g.pos[0, 1] = torch.tensor([23, 5])
+    r, _, _ = g.step(torch.tensor([[0, 0]]))
+    assert r.item() == -2.0, r  # both on the same button: neither is exempt
+
+
+def test_box_shaping_pays_for_pushing_towards_the_target():
+    from fbwg.config import LEVELS_DIR
+    from fbwg.level import load_level
+    lv = GridLevel.from_grid(load_level(LEVELS_DIR / "tutb0_push_tunnel.txt"))  # box at (23, 8), Dude at (23, 3)
+    rw = RewardConfig(step=0.0, shaping=0.0, explore=0.0, first_use=0.0, box_shaping=1.0, gamma=1.0)
+    g = GridGame(lv, 1, reward=rw, auto_reset=False)
+    g.box_target = torch.tensor([[23, 12]])
+    g.pos[0, 1] = torch.tensor([23, 7])  # Dude right behind the box
+    r, _, _ = g.step(torch.tensor([[0, 2]]))  # Dude pushes it one cell right, towards the target
+    assert g.box[0, 0].tolist() == [23, 9] and r.item() == 1.0, (g.box[0].tolist(), r.item())
+    g.pos[0, 1] = torch.tensor([23, 10])
+    r, _, _ = g.step(torch.tensor([[0, 1]]))  # and back: the gain is given back
+    assert g.box[0, 0].tolist() == [23, 8] and r.item() == -1.0, (g.box[0].tolist(), r.item())
 
 
 if __name__ == "__main__":

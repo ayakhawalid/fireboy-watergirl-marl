@@ -60,10 +60,25 @@ CRYSTAL_OWNER = {C.T_CRYSTAL_PURPLE: PINK_I, C.T_CRYSTAL_BLUE: DUDE_I}
 UNREACHABLE = 999
 
 # Observation layout -------------------------------------------------------
-STATIC_CHANNELS = ["solid", "deadly fire", "safe fire", "my door", "partner door", "row", "col"]
+STATIC_CHANNELS = ["solid", "deadly fire", "safe fire", "row", "col"]
+# Doors are per game (random_door can move them), so they are part of the changing picture.
 DYN_CHANNELS = ["me", "partner", "my gems", "partner gems", "levers", "switches", "platforms",
-                "platform away", "boxes"]
-VEC_FEATURES = ["my rise", "partner rise", "me at door", "partner at door", "time", "is pink", "is dude"]
+                "platform away", "boxes", "my door", "partner door"]
+# Close-up view: the cells around each hero, from LOOK_UP rows above to LOOK_DOWN below and
+# LOOK_SIDE columns to each side. The whole-map input alone was not enough: lesson-2 networks gave
+# the same action mix everywhere (they did not notice a wall right in front of them).
+LOOK_UP, LOOK_DOWN, LOOK_SIDE = 4, 1, 3
+LOOK_CHANNELS = ["blocked", "deadly for me", "my door", "button", "lever"]
+LOOK_CELLS = (LOOK_UP + LOOK_DOWN + 1) * (2 * LOOK_SIDE + 1)
+VEC_FEATURES = (["my rise", "partner rise", "me at door", "partner at door", "time", "is pink", "is dude",
+                 "my row", "my col", "partner row", "partner col",
+                 "rows to my door", "cols to my door", "partner rows to door", "partner cols to door"]
+                + [f"look {ch} {k}" for ch in LOOK_CHANNELS for k in range(LOOK_CELLS)]
+                # gems (added after the rest, so networks trained before keep working: see load_weights)
+                + [f"look my gem {k}" for k in range(LOOK_CELLS)]
+                + ["rows to my nearest gem", "cols to my nearest gem", "share of my gems left"])
+N_BASE_VEC = 15
+N_LOOK_VEC = len(LOOK_CHANNELS) * LOOK_CELLS
 
 
 @dataclass
@@ -155,6 +170,76 @@ class GridLevel:
         return dist
 
 
+def walk_distances(level: "GridLevel", device) -> tuple[list, list]:
+    """For each hero and each cell a door can be on (its own door and every spot a random door can
+    take): the number of steps that hero needs, ALONE, to get from each cell to that door, using the
+    game's own moves (walking, jumping, falling; platforms at rest, partner out of the way).
+    A hero in the air counts from where it stands now, so a pointless jump is a step away.
+    Cells it cannot get to the door from alone count as one more than the farthest reachable cell.
+    Returns (idx_grid per hero: (H, W) long, door cell -> table row or -1,
+             tables per hero: (K, H, W) float)."""
+    import collections
+
+    H, W = level.rows, level.cols
+    states = [(r, c, k) for r in range(H) for c in range(W) if not level.solid[r][c] for k in range(JUMP_ROWS + 1)]
+    sid = {s: i for i, s in enumerate(states)}
+    S, A = len(states), N_ACTIONS
+    idx_grids, tables = [], []
+    for h in (0, 1):
+        g = GridGame(level, S * A, device, max_steps=10**9, reward=RewardConfig(), auto_reset=False)
+        o = 1 - h
+        pos = torch.tensor([[r, c] for r, c, _ in states], device=g.dev).repeat_interleave(A, 0)
+        rise = torch.tensor([k for _, _, k in states], device=g.dev).repeat_interleave(A, 0)
+        g.pos[:, h] = pos
+        g.rise[:, h] = rise
+        g.at_door[:, o] = True  # partner done: it does not move or block
+        g.door[:, h] = -1  # no door for the hero: we only want where each move takes it
+        acts = torch.zeros(S * A, 2, dtype=torch.long, device=g.dev)
+        acts[:, h] = torch.arange(A, device=g.dev).repeat(S)
+        g.occ = g._build_occ()
+        g.step(acts)
+        nr, nc, nk, ok = g.pos[:, h, 0].tolist(), g.pos[:, h, 1].tolist(), g.rise[:, h].tolist(), g.alive[:, h].tolist()
+        back = collections.defaultdict(list)  # state -> states that reach it in one move
+        for i in range(S * A):
+            if ok[i]:
+                j = sid.get((nr[i], nc[i], nk[i]))
+                if j is not None:
+                    back[j].append(i // A)
+        doors = [tuple(level.doors[h])] if level.doors[h][0] >= 0 else []
+        for r in range(H - 1):
+            for c in range(W):
+                if not level.solid[r][c] and level.solid[r + 1][c] and (r, c) not in doors:
+                    doors.append((r, c))
+        idx = torch.full((H, W), -1, dtype=torch.long)
+        tab = torch.zeros(len(doors), H, W)
+        for k, (dr, dc) in enumerate(doors):
+            idx[dr, dc] = k
+            dist = [None] * S
+            q = collections.deque()
+            for j, (r, c, _) in enumerate(states):
+                if (r, c) == (dr, dc):
+                    dist[j] = 0
+                    q.append(j)
+            while q:
+                j = q.popleft()
+                for p in back[j]:
+                    if dist[p] is None:
+                        dist[p] = dist[j] + 1
+                        q.append(p)
+            finite = [d for d in dist if d is not None]
+            far = (max(finite) + 1) if finite else 0
+            for j, (r, c, kk) in enumerate(states):
+                if kk == 0:
+                    tab[k, r, c] = far if dist[j] is None else dist[j]
+            for r in range(H):  # solid cells (never occupied) and the air above: keep finite
+                for c in range(W):
+                    if level.solid[r][c]:
+                        tab[k, r, c] = far
+        idx_grids.append(idx.to(device))
+        tables.append(tab.to(device))
+    return idx_grids, tables
+
+
 def platform_spec(i: int, j: int, v: int) -> PlatformSpec:
     """Tile code "<direction 1=vertical 2=horizontal><id><status><size>", same
     footprint and travel as world.Platform."""
@@ -181,8 +266,33 @@ class RewardConfig:
     death: float = -10.0
     gem: float = 0.5
     first_use: float = 1.0  # first time each lever / switch is used in an episode
+    ride: float = 0.0  # first time each moving platform carries each hero in an episode (a successful handoff)
+    # Exploration bonus (count-based): `explore` the first time a hero enters a tile in an episode,
+    # times 1/sqrt(1 + n/explore_scale) where n counts that hero's visits to the tile over all training,
+    # so it fades for well-known places. Standing still never earns it.
+    explore: float = 0.0
+    explore_scale: float = 1000.0
     step: float = -0.001
-    shaping: float = 0.05  # potential = -shaping * (path distance of both heroes to their doors)
+    # Anti-dawdling penalties (per hero per step). `idle`: the hero did not move, except while it
+    # stands on a button (holding a button is part of many solutions) or is at its door.
+    # `reverse`: the hero walks left within `reverse_window` steps of walking right, or the other way
+    # round (so left-left-stay-right-right-left is charged twice, not only immediate flips). Dying is charged the step and idle costs of every step left until the
+    # time limit, so jumping into fire is never a cheap way out of these penalties.
+    idle: float = 0.0
+    reverse: float = 0.0
+    reverse_window: int = 8
+    # First time each hero stands on each platform while it is moved out of its resting place
+    # (e.g. on an elevator a partner holds down): half of a handoff, paid even before the partner
+    # learns to let go. The other half is `ride` (the platform then carries the hero).
+    board: float = 0.0
+    # Potential for boxes: -box_shaping * (cells between each box and its target, see GridGame.box_target).
+    # Without it, pushing a box the wrong way (e.g. towards the doors instead of under a ceiling hole)
+    # cost nothing until the game was lost much later.
+    box_shaping: float = 0.0
+    jump: float = 0.0  # each jump a hero starts: jumps that do not help (e.g. next to the door) cost steps
+    # potential = -shaping * (walking distance of both heroes to their doors), see walk_distances().
+    # A hero that cannot reach its door on its own (it needs its partner) gets no pull there.
+    shaping: float = 0.0
     gamma: float = 0.99  # must match the learner's discount for potential-based shaping
 
 
@@ -221,7 +331,10 @@ class GridGame:
         fire = t(L.fire)
         self.deadly = torch.stack([(fire == DEADLY[h][0]) | (fire == DEADLY[h][1]) for h in (0, 1)])
         self.safe_fire = (fire > 0) & ~self.deadly
-        self.door = t(L.doors)  # (2, 2)
+        self._walk = None  # walking-distance tables, built on first use (see potential)
+        self.box_target = None  # (B, 2) long: where each box should end up (set by the trainer), or None
+        self.door0 = t(L.doors)  # (2, 2): the level's doors
+        self.door = self.door0[None].repeat(n_envs, 1, 1)  # (n, 2, 2): this game's doors
         self.start = t(L.starts)
         dist = torch.stack([t(L.door_distance(h)).float() for h in (0, 1)])
         finite = dist[dist < UNREACHABLE]
@@ -294,13 +407,42 @@ class GridGame:
         self.pl_lever = z(N, P, dt=torch.bool)  # flipped by levers
         self.pl_away = z(N, P, dt=torch.bool)  # where the platform is heading (lever xor held button)
         self.pl_clock = z(N, P)
+        self.rode = z(N, P, 2, dt=torch.bool)  # platform k has carried hero h this episode
+        self.boarded = z(N, P, 2, dt=torch.bool)  # hero h has stood on platform k while it was moved
+        self.visited = z(N, 2, H, W, dt=torch.bool)  # tiles each hero has been in this episode
+        self.visit_count = torch.zeros(2, H, W, device=d)  # visits over all training (both heroes, all games)
+        self.ep_explore = z(N, dt=torch.float32)  # exploration bonus collected this episode
         self.box = z(N, len(L.boxes), 2)
         self.box_dir = z(N, len(L.boxes))  # -1 / +1: direction it was last pushed, 0: none
         self.box_fall = z(N, len(L.boxes), dt=torch.bool)  # fell during the last step
         self.t = z(N)
+        self.jumped = z(N, 2, dt=torch.bool)  # the hero started a jump this step
+        self.last_walk = z(N, 2, 2)  # step at which each hero last chose [left, right] (-10**6 = never)
         self.ep_return = z(N, dt=torch.float32)  # without shaping
         self.ep_gems = z(N)
         self.used_prev = z(N)
+        # Optional start-state bank (reverse curriculum): a dict of state tensors with
+        # one row per start state, and a sampler(m) -> (m,) long tensor of bank rows
+        # (-1 = the level's normal start). start_idx remembers each game's start row.
+        self.start_bank: dict | None = None
+        self.start_sampler = None
+        self.start_idx = torch.full((N,), -1, dtype=torch.long, device=d)
+        # Random starts: this share of the games that would start from the level's own start put
+        # each hero on a random standing spot instead (start_idx -2). Networks trained only from
+        # fixed starts learned a fixed route per level ("Dude goes right") and ignored where their
+        # door was; random starts make reading the map the only way to win.
+        self.random_start = 0.0
+        self.random_door = 0.0  # share of the random-start games that also put each door on a random spot
+        self.rand_cells = []
+        for h in (0, 1):
+            ok = []
+            doors = {tuple(x) for x in L.doors}
+            for r in range(H - 1):
+                for c in range(W):
+                    if (not L.solid[r][c] and L.solid[r + 1][c] and not bool(self.deadly[h, r, c])
+                            and (r, c) not in doors):
+                        ok.append((r, c))
+            self.rand_cells.append(t(ok).reshape(-1, 2))
         self.ar = torch.arange(N, device=d)
         self.swap = t([1, 0])
         self.reset()
@@ -322,14 +464,61 @@ class GridGame:
         self.pl_off[mask] = 0
         self.pl_away[mask] = False
         self.pl_clock[mask] = 0
+        self.rode[mask] = False
+        self.boarded[mask] = False
+        self.ep_explore[mask] = 0
         if self.box.shape[1]:
             self.box[mask] = self.bx0
             self.box_dir[mask] = 0
             self.box_fall[mask] = False
         self.t[mask] = 0
+        self.door[mask] = self.door0
+        self.last_walk[mask] = -10**6
         self.ep_return[mask] = 0
         self.ep_gems[mask] = 0
         self.used_prev[mask] = 0
+        self.start_idx[mask] = -1
+        if self.start_bank is not None and self.start_sampler is not None:
+            envs = mask.nonzero().squeeze(1)
+            if envs.numel():
+                rows = self.start_sampler(envs.numel()).to(self.dev)
+                use = rows >= 0
+                envs, rows = envs[use], rows[use]
+                if envs.numel():
+                    for name, bank in self.start_bank.items():
+                        getattr(self, name)[envs] = bank[rows]
+                    self.start_idx[envs] = rows
+                    self.used_prev[envs] = self.lv_used[envs].sum(1) + self.sw_used[envs].sum(1)
+        if self.random_start > 0:
+            pick = mask & (self.start_idx == -1) & (torch.rand(self.n, device=self.dev) < self.random_start)
+            envs = pick.nonzero().squeeze(1)
+            if envs.numel():
+                for h in (0, 1):
+                    cells = self.rand_cells[h]
+                    k = torch.randint(0, cells.shape[0], (envs.numel(),), device=self.dev)
+                    self.pos[envs, h] = cells[k]
+                self.start_idx[envs] = -2
+                if self.random_door > 0:
+                    moved = envs[torch.rand(envs.numel(), device=self.dev) < self.random_door]
+                    for h in (0, 1):
+                        if moved.numel() and self.door0[h, 0] >= 0:
+                            cells = self.rand_cells[h]
+                            k = torch.randint(0, cells.shape[0], (moved.numel(),), device=self.dev)
+                            self.door[moved, h] = cells[k]
+                    # a door drawn on its own hero's spot: draw again (twice is plenty; the rare leftover
+                    # only means that hero is done as soon as it moves)
+                    for _ in range(2):
+                        for h in (0, 1):
+                            same = (self.door[moved, h] == self.pos[moved, h]).all(-1)
+                            if bool(same.any()) and self.door0[h, 0] >= 0:
+                                e = moved[same]
+                                cells = self.rand_cells[h]
+                                self.door[e, h] = cells[torch.randint(0, cells.shape[0], (e.numel(),), device=self.dev)]
+        # the start tiles count as visited
+        self.visited[mask] = False
+        a = self.ar[mask]
+        for h in (0, 1):
+            self.visited[a, h, self.pos[mask, h, 0], self.pos[mask, h, 1]] = True
         self._update_switches()
 
     # ---------------------------------------------------------------- queries
@@ -360,10 +549,24 @@ class GridGame:
         return (self.alive & (self.pos[..., 0] == r[:, None]) & (self.pos[..., 1] == c[:, None])).any(1)
 
     def potential(self) -> torch.Tensor:
+        phi = torch.zeros(self.n, device=self.dev)
+        if self.rw.box_shaping and self.box_target is not None and self.box.shape[1]:
+            gap = (self.box - self.box_target[None]).abs().sum(-1).sum(1)  # (n,) cells to go, all boxes
+            phi = phi - self.rw.box_shaping * gap.float()
+        if not self.rw.shaping:
+            return phi
+        if self._walk is None:
+            self._walk = walk_distances(self.level, self.dev)
+        idx_grid, tables = self._walk
         r, c = self.pos[..., 0], self.pos[..., 1]
-        d = torch.stack([self.dist[h][r[:, h], c[:, h]] for h in (0, 1)], 1)
-        d = torch.where(self.at_door, torch.zeros_like(d), d)
-        return -self.rw.shaping * d.sum(1)
+        d = []
+        for h in (0, 1):
+            k = idx_grid[h][self.door[:, h, 0].clamp(min=0), self.door[:, h, 1].clamp(min=0)]  # door -> table row
+            dh = tables[h][k.clamp(min=0), r[:, h], c[:, h]]
+            d.append(torch.where((k >= 0) & (self.door[:, h, 0] >= 0), dh, torch.zeros_like(dh)))
+        d = torch.stack(d, 1)
+        d = torch.where(self.at_door | ~self.alive, torch.zeros_like(d), d)
+        return phi - self.rw.shaping * d.sum(1)
 
     # ------------------------------------------------------------------- step
     def step(self, actions: torch.Tensor):
@@ -375,10 +578,14 @@ class GridGame:
         jump = self.act_jump[actions]
         phi0 = self.potential()
         self.t += 1
+        pos0 = self.pos.clone()
+        active0 = self.alive & ~self.at_door
 
         self._update_switches()
+        rides0 = self.rode.sum((1, 2))
         if self.plats:
             self._move_platforms()
+        new_rides = self.rode.sum((1, 2)) - rides0
 
         self.occ = self._build_occ()
         gems = torch.zeros(self.n, dtype=torch.long, device=self.dev)
@@ -403,9 +610,36 @@ class GridGame:
             + rw.death * died.float()
             + rw.gem * gems.float()
             + rw.first_use * (used - self.used_prev).float()
+            + rw.ride * new_rides.float()
         )
+        if rw.idle or rw.reverse:
+            moved = (self.pos != pos0).any(-1)
+            on_button = self.sw_idx[self.pos[..., 0], self.pos[..., 1]] > 0
+            # Holding a button is free, but only one hero is needed on a button: when both stand on
+            # the same one, neither is exempt. (Greedy play deadlocked with both heroes waiting there.)
+            shared = (self.pos[:, 0] == self.pos[:, 1]).all(-1) & self.alive.all(1)
+            on_button = on_button & ~shared[:, None]
+            idle = active0 & self.alive & ~self.at_door & ~moved & ~on_button
+            # last time this hero chose the OPPOSITE direction (left: index 0, right: index 1)
+            opposite = torch.where(dx < 0, self.last_walk[..., 1], self.last_walk[..., 0])
+            turned = active0 & (dx != 0) & (self.t[:, None] - opposite <= rw.reverse_window)
+            reward = reward + rw.idle * idle.sum(1).float() + rw.reverse * turned.sum(1).float()
+            for side, want in ((0, dx < 0), (1, dx > 0)):
+                self.last_walk[..., side] = torch.where(active0 & want, self.t[:, None], self.last_walk[..., side])
+        if rw.jump:
+            reward = reward + rw.jump * self.jumped.sum(1).float()
+        if rw.board and self.plats:
+            reward = reward + rw.board * self._new_boardings().float()
+        if rw.step or rw.idle:
+            left = (self.max_steps - self.t).clamp(min=0).float()
+            reward = reward + died.float() * left * (rw.step + 2 * rw.idle)
+        if rw.explore:
+            bonus = self._explore_bonus()
+            reward = reward + bonus  # the agents learn from it, but the reported return excludes it
+            self.ep_explore += bonus
+            self._last_bonus = bonus
         self.used_prev = used
-        self.ep_return += reward
+        self.ep_return += reward - (self._last_bonus if rw.explore else 0.0)
         self.ep_gems += gems
         phi1 = torch.where(done, torch.zeros_like(phi0), self.potential())
         shaped = reward + rw.gamma * phi1 - phi0
@@ -417,6 +651,7 @@ class GridGame:
             "ep_return": self.ep_return.clone(),
             "ep_len": self.t.clone(),
             "ep_gems": self.ep_gems.clone(),
+            "start_idx": self.start_idx.clone(),
             "reward": reward,
         }
         if self.auto_reset:
@@ -431,7 +666,7 @@ class GridGame:
         mask = mask & ~die
         gem = mask & self.gem[a, r, c] & (self.gem_owner[r, c] == h)
         self.gem[a, r, c] &= ~gem
-        door = mask & ~self.at_door[:, h] & (r == self.door[h, 0]) & (c == self.door[h, 1])
+        door = mask & ~self.at_door[:, h] & (r == self.door[:, h, 0]) & (c == self.door[:, h, 1])
         self.at_door[:, h] |= door
         return gem.long(), door.long()
 
@@ -443,6 +678,7 @@ class GridGame:
         rise = self.rise[:, h]
         grounded = occ[a, r + 2, c + 1]
         start = act & jump & grounded & (rise == 0)
+        self.jumped[:, h] = start
         rise = torch.where(start, torch.full_like(rise, JUMP_ROWS), rise)
         up = act & (rise > 0)
         up_free = ~occ[a, r, c + 1]
@@ -482,6 +718,37 @@ class GridGame:
         self.pos[:, h, 1] = c
         g2, d2 = self._touch(h, want & self.alive[:, h], r, c)
         return g1 + g2, d1 + d2
+
+    def _new_boardings(self) -> torch.Tensor:
+        """(n,) number of (hero, platform) pairs where the hero now stands on a platform that is
+        out of its resting place for the first time this episode (and marks them)."""
+        fr, fc = self.plat_cells()  # (n, F)
+        moved = (self.pl_off != 0)[:, self.fp_plat]  # (n, F)
+        new = torch.zeros(self.n, dtype=torch.long, device=self.dev)
+        for h in (0, 1):
+            r, c = self.pos[:, h, 0:1], self.pos[:, h, 1:2]
+            under = (fr == r + 1) & (fc == c) & moved & (self.alive[:, h] & ~self.at_door[:, h])[:, None]
+            on = torch.zeros(self.n, len(self.plats), dtype=torch.bool, device=self.dev)
+            on.index_put_((self.ar[:, None].expand_as(under)[under], self.fp_plat.expand_as(under)[under]),
+                          torch.ones(int(under.sum()), dtype=torch.bool, device=self.dev))
+            first = on & ~self.boarded[:, :, h]
+            self.boarded[:, :, h] |= on
+            new += first.sum(1)
+        return new
+
+    def _explore_bonus(self) -> torch.Tensor:
+        """Count-based exploration bonus for new tiles this episode (see RewardConfig.explore)."""
+        a = self.ar
+        bonus = torch.zeros(self.n, device=self.dev)
+        for h in (0, 1):
+            r, c = self.pos[:, h, 0], self.pos[:, h, 1]
+            new = self.alive[:, h] & ~self.visited[a, h, r, c]
+            self.visited[a, h, r, c] = True
+            n_seen = self.visit_count[h, r, c]
+            bonus += new.float() * self.rw.explore / torch.sqrt(1.0 + n_seen / self.rw.explore_scale)
+            self.visit_count[h].index_put_((r[new], c[new]), torch.ones_like(r[new], dtype=torch.float),
+                                           accumulate=True)
+        return bonus
 
     def _update_switches(self) -> None:
         """Buttons are pressed exactly while a living hero stands on them."""
@@ -570,6 +837,7 @@ class GridGame:
                 nr, nc = er + carry.long() * ddr, ec + carry.long() * ddc
                 if kind == "hero":
                     self.pos[:, idx, 0], self.pos[:, idx, 1] = nr, nc
+                    self.rode[:, k, idx] |= carry
                 else:
                     self.box[:, idx, 0], self.box[:, idx, 1] = nr, nc
 
@@ -585,12 +853,8 @@ class GridGame:
             out[h, 0] = self.solid_static.float()
             out[h, 1] = self.deadly[h].float()
             out[h, 2] = self.safe_fire[h].float()
-            for ch, who in ((3, h), (4, 1 - h)):
-                r, c = self.door[who].tolist()
-                if r >= 0:
-                    out[h, ch, r, c] = 1.0
-            out[h, 5] = rows
-            out[h, 6] = cols
+            out[h, 3] = rows
+            out[h, 4] = cols
         return out
 
     def obs(self):
@@ -630,6 +894,11 @@ class GridGame:
             bm = torch.zeros(N, H, W, dtype=u8, device=self.dev)
             bm[a2, self.box[..., 0], self.box[..., 1]] = 255
             maps[:, :, 8] = bm[:, None]
+        has = self.door[..., 0] >= 0  # (n, 2)
+        dr_, dc_ = self.door[..., 0].clamp(min=0), self.door[..., 1].clamp(min=0)
+        for ch, who in ((9, hh), (10, self.swap)):
+            v = has[:, who].to(u8) * 255  # (n, 2): seen by hero 0 / hero 1
+            maps[a2, hh, ch, dr_[:, who], dc_[:, who]] = v
         vec = torch.zeros(N, 2, len(VEC_FEATURES), device=self.dev)
         rise = self.rise.float() / JUMP_ROWS
         vec[..., 0] = rise
@@ -639,7 +908,79 @@ class GridGame:
         vec[..., 4] = (self.t.float() / self.max_steps)[:, None]
         vec[:, 0, 5] = 1.0
         vec[:, 1, 6] = 1.0
+        pos = self.pos.float()  # (n, 2 heroes, row/col)
+        scale = torch.tensor([H - 1, W - 1], dtype=torch.float32, device=self.dev)
+        me = pos / scale
+        vec[..., 7:9] = me
+        vec[..., 9:11] = me[:, self.swap]
+        to_door = (self.door.float() - pos) / scale  # each hero to its own door
+        vec[..., 11:13] = to_door
+        vec[..., 13:15] = to_door[:, self.swap]
+        g0 = N_BASE_VEC + N_LOOK_VEC
+        vec[..., N_BASE_VEC:g0] = self._look()
+        vec[..., g0:] = self._gem_features()
         return maps, vec
+
+    def _gem_features(self) -> torch.Tensor:
+        """(n, 2, LOOK_CELLS + 3): own gems in the close-up view, the way to the nearest
+        own gem (rows, cols, scaled like the door features) and the share of own gems left."""
+        N, H, W = self.n, self.H, self.W
+        out = torch.zeros(N, 2, LOOK_CELLS + 3, device=self.dev)
+        if not self.level.crystals:
+            return out
+        U, D, S = LOOK_UP, LOOK_DOWN, LOOK_SIDE
+        pad = max(U, D, S) + 1
+        grid = torch.zeros(N, 2, H + 2 * pad, W + 2 * pad, device=self.dev)
+        for h in (0, 1):
+            grid[:, h, pad:pad + H, pad:pad + W] = (self.gem & (self.gem_owner == h)).float()
+        dr = torch.arange(-U, D + 1, device=self.dev)
+        dc = torch.arange(-S, S + 1, device=self.dev)
+        rows = (self.pos[..., 0:1] + pad + dr)[..., :, None]
+        cols = (self.pos[..., 1:2] + pad + dc)[..., None, :]
+        a = self.ar[:, None, None, None]
+        hh = torch.arange(2, device=self.dev)[None, :, None, None]
+        out[..., :LOOK_CELLS] = grid[a, hh, rows, cols].reshape(N, 2, -1)
+        cr = torch.tensor([r for r, _, _ in self.level.crystals], device=self.dev)
+        cc = torch.tensor([c for _, c, _ in self.level.crystals], device=self.dev)
+        co = torch.tensor([o for _, _, o in self.level.crystals], device=self.dev)
+        left = self.gem[:, cr, cc]  # (n, gems)
+        for h in (0, 1):
+            mine = left & (co == h)
+            d_r = (cr[None] - self.pos[:, h, 0:1]).float()
+            d_c = (cc[None] - self.pos[:, h, 1:2]).float()
+            dist = torch.where(mine, d_r.abs() + d_c.abs(), torch.full_like(d_r, 1e9))
+            k = dist.argmin(1)
+            has = mine.any(1)
+            out[:, h, LOOK_CELLS] = torch.where(has, d_r[self.ar, k] / (H - 1), torch.zeros_like(has, dtype=torch.float))
+            out[:, h, LOOK_CELLS + 1] = torch.where(has, d_c[self.ar, k] / (W - 1), torch.zeros_like(has, dtype=torch.float))
+            total = (co == h).sum()
+            out[:, h, LOOK_CELLS + 2] = mine.sum(1).float() / total if int(total) else 0.0
+        return out
+
+    def _look(self) -> torch.Tensor:
+        """(n, 2, len(LOOK_CHANNELS) * LOOK_CELLS): the close-up view of each hero."""
+        N, H, W = self.n, self.H, self.W
+        U, D, S = LOOK_UP, LOOK_DOWN, LOOK_SIDE
+        pad = max(U, D, S) + 1
+        occ = self._build_occ()[:, 1:-1, 1:-1]  # walls, platforms, boxes
+        grids = torch.zeros(N, 2, len(LOOK_CHANNELS), H + 2 * pad, W + 2 * pad, device=self.dev)
+        grids[:, :, 0] = 1.0  # outside the level counts as blocked
+        inner = (slice(pad, pad + H), slice(pad, pad + W))
+        grids[:, :, 0, inner[0], inner[1]] = occ.float()[:, None]
+        for h in (0, 1):
+            grids[:, h, 1, inner[0], inner[1]] = self.deadly[h].float()
+            ok = self.door[:, h, 0] >= 0
+            grids[self.ar[ok], h, 2, pad + self.door[ok, h, 0], pad + self.door[ok, h, 1]] = 1.0
+        grids[:, :, 3, inner[0], inner[1]] = (self.sw_idx > 0).float()
+        grids[:, :, 4, inner[0], inner[1]] = (self.lv_idx[1:-1, 1:-1] > 0).float()
+        dr = torch.arange(-U, D + 1, device=self.dev)
+        dc = torch.arange(-S, S + 1, device=self.dev)
+        rows = (self.pos[..., 0:1] + pad + dr)[..., :, None]  # (n, 2, R, 1)
+        cols = (self.pos[..., 1:2] + pad + dc)[..., None, :]  # (n, 2, 1, Cc)
+        a = self.ar[:, None, None, None]
+        hh = torch.arange(2, device=self.dev)[None, :, None, None]
+        out = torch.stack([grids[a, hh, ch, rows, cols] for ch in range(len(LOOK_CHANNELS))], 2)
+        return out.reshape(N, 2, -1)
 
     # ---------------------------------------------------------------- helpers
     def snapshot(self, i: int = 0) -> dict:

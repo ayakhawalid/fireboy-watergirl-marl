@@ -1,0 +1,1724 @@
+[2026-12-03 09:03] autopilot started; waiting for course v19 to end
+--- Thu Dec  3 09:10:18 JST 2026 restarted with the 3-floor climbs before D3 mirrored
+[2026-12-03 09:10] autopilot started; waiting for course v19 to end
+[2026-12-03 09:16] autopilot started; waiting for course v19 to end
+[2026-12-03 09:16] course v19 has ended; taking over
+[2026-12-03 09:16] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 09:16] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 09:16] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+PREVIEW tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 100 steps, died 0%
+PREVIEW tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 83 steps, died 0%
+=== ap_f3_right (tutz2_three_floors_zigzag.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt ===
+rehearsal: 12 earlier lessons in 256 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt (trained on tutd3_down.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutz2_three_floors_zigzag: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_f3_right   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt
+it     1  steps      32,768      636/s  win  75.8% (real start   0.0%)  earlier lessons 74%  return    7.36  len   307  ent 0.82
+it     5  steps     163,840    1,468/s  win  98.3% (real start 100.0%)  earlier lessons 96%  return    8.91  len    74  ent 0.79
+TEST (256 games from the real start): win 100%, won games take 110 steps (shortest 63, limit 126), died 0%
+TEST random starts + moved doors (256 games): win 100% (need 80%), died 0%
+PASSED after 229,376 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 229,376 env steps in 200s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt
+[2026-12-03 09:19] ap_f3_right: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 20 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 17 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 37 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 38 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 42 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 37 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 46 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 98%, won games take 26 steps, died 2%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 25 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 36 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 39 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 32 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 59 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 100%, won games take 53 steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 53 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 79 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 73 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 107 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 91 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 42 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 38 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 34 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 32 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 38 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 47 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 27 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 26 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 71 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 66 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 70 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 59 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 108 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 100 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 51 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 65 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 62 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 53 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 78 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 64 steps, died 0%
+PREVIEW tutf3_zigzag_left.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutf3_zigzag_left.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_f3_left (tutf3_zigzag_left.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt ===
+rehearsal: 13 earlier lessons in 256 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt (trained on tutz2_three_floors_zigzag.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutf3_zigzag_left: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_f3_left   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt
+it     1  steps      32,768      597/s  win  55.0% (real start   0.0%)  earlier lessons 66%  return    5.23  len   314  ent 0.92
+it     5  steps     163,840    1,420/s  win  76.7% (real start   0.0%)  earlier lessons 98%  return    6.85  len   156  ent 1.04
+it    10  steps     327,680    1,419/s  win  75.8% (real start   0.0%)  earlier lessons 98%  return    5.54  len   158  ent 1.10
+it    15  steps     491,520    1,419/s  win  75.0% (real start   0.0%)  earlier lessons 98%  return    4.19  len   161  ent 1.12
+it    20  steps     655,360    1,419/s  win  63.7% (real start   0.0%)  earlier lessons 93%  return    2.05  len   212  ent 1.11
+it    25  steps     819,200    1,416/s  win  73.1% (real start   0.0%)  earlier lessons 96%  return    4.42  len   168  ent 1.10
+it    30  steps     983,040    1,412/s  win  79.4% (real start   0.0%)  earlier lessons 96%  return    5.62  len   150  ent 1.08
+it    35  steps   1,146,880    1,410/s  win  73.6% (real start   0.0%)  earlier lessons 90%  return    4.66  len   166  ent 1.06
+it    40  steps   1,310,720    1,418/s  win  79.3% (real start   0.0%)  earlier lessons 95%  return    5.50  len   156  ent 1.06
+it    45  steps   1,474,560    1,409/s  win  73.9% (real start   0.0%)  earlier lessons 95%  return    4.94  len   169  ent 1.05
+it    50  steps   1,638,400    1,413/s  win  68.0% (real start   0.0%)  earlier lessons 94%  return    3.58  len   193  ent 1.04
+it    55  steps   1,802,240    1,417/s  win  77.2% (real start   0.0%)  earlier lessons 94%  return    5.64  len   146  ent 1.08
+it    60  steps   1,966,080    1,406/s  win  71.1% (real start   0.0%)  earlier lessons 95%  return    4.58  len   185  ent 1.06
+it    65  steps   2,129,920      954/s  win  71.5% (real start   0.0%)  earlier lessons 96%  return    4.42  len   179  ent 1.02
+[2026-12-03 09:52] autopilot started; waiting for course v19 to end
+[2026-12-03 09:52] course v19 has ended; taking over
+[2026-12-03 09:52] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 09:52] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 09:52] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 09:52] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+PREVIEW tutf3_same_side.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutf3_same_side.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_f3_same (tutf3_same_side.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt ===
+rehearsal: 13 earlier lessons in 256 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt (trained on tutz2_three_floors_zigzag.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutf3_same_side: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_f3_same   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt
+it     1  steps      32,768      595/s  win  60.4% (real start   0.0%)  earlier lessons 71%  return    5.87  len   323  ent 0.89
+it     5  steps     163,840    1,417/s  win  78.2% (real start   0.0%)  earlier lessons 97%  return    7.18  len   146  ent 1.03
+it    10  steps     327,680    1,419/s  win  78.0% (real start   0.0%)  earlier lessons 97%  return    5.99  len   152  ent 1.11
+it    15  steps     491,520    1,421/s  win  78.5% (real start   0.0%)  earlier lessons 97%  return    4.58  len   160  ent 1.13
+it    20  steps     655,360    1,419/s  win  78.8% (real start  28.0%)  earlier lessons 98%  return    4.26  len   172  ent 0.98
+it    25  steps     819,200    1,421/s  win  96.4% (real start  98.2%)  earlier lessons 98%  return    7.95  len    97  ent 0.94
+TEST (256 games from the real start): win 100%, won games take 93 steps (shortest 51, limit 102), died 0%
+TEST random starts + moved doors (256 games): win 89% (need 80%), died 0%
+PASSED after 884,736 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 884,736 env steps in 679s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt
+[2026-12-03 10:04] ap_f3_same: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 21 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 19 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 38 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 41 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 57 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 57 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 98%, won games take 27 steps, died 2%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 26 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 46 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 44 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 47 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 65 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 100%, won games take 47 steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 47 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 43 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 80 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 73 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 104 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 98 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 44 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 46 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 35 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 34 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 38 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 49 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 27 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 27 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 79 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 69 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 91%, won games take 203 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 170 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 132 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 113 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 55 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 55 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 63 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 59 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 87 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 70 steps, died 0%
+PREVIEW tutf3_same_side_left.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutf3_same_side_left.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_f3_same_left (tutf3_same_side_left.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt ===
+rehearsal: 13 earlier lessons in 256 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt (trained on tutf3_same_side.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutf3_same_side_left: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_f3_same_left   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt
+it     1  steps      32,768      588/s  win  51.9% (real start   0.0%)  earlier lessons 71%  return    5.04  len   364  ent 0.91
+it     5  steps     163,840    1,415/s  win  78.4% (real start   0.0%)  earlier lessons 96%  return    6.98  len   155  ent 0.93
+it    10  steps     327,680    1,420/s  win  76.1% (real start  23.1%)  earlier lessons 96%  return    5.43  len   161  ent 0.97
+it    15  steps     491,520    1,425/s  win  90.9% (real start 100.0%)  earlier lessons 97%  return    5.47  len   155  ent 0.93
+TEST (256 games from the real start): win 100%, won games take 95 steps (shortest 51, limit 102), died 0%
+TEST random starts + moved doors (256 games): win 82% (need 80%), died 0%
+PASSED after 589,824 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 589,824 env steps in 476s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt
+[2026-12-03 10:17] ap_f3_same_left: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 26 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 20 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 38 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 38 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 36 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 33 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 27 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 26 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 45 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 45 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 49 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 89%, won games take 80 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 100%, won games take 59 steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 50 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 44 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 79 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 73 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 102 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 98 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 36 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 42 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 35 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 34 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 40 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 49 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 27 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 27 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 86%, won games take 67 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 0%, won games take nan steps, died 0%
+[2026-12-03 10:21] autopilot started; waiting for course v19 to end
+[2026-12-03 10:21] course v19 has ended; taking over
+[2026-12-03 10:21] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 10:21] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 10:21] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 10:21] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 10:21] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 10:21] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 10:21] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+PREVIEW tutd3_down_left.txt:   sampled: win 95%, won games take 274 steps, died 0%
+PREVIEW tutd3_down_left.txt:   greedy : win 100%, won games take 99 steps, died 0%
+=== ap_d3_down_left (tutd3_down_left.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt ===
+rehearsal: 18 earlier lessons in 256 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt (trained on tutf3_zigzag_left.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutd3_down_left: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_d3_down_left   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt
+it     1  steps      32,768      426/s  win  47.4% (real start   0.0%)  earlier lessons 41%  return    4.47  len   349  ent 0.98
+it     5  steps     163,840    1,093/s  win  77.4% (real start  52.4%)  earlier lessons 92%  return    6.81  len   176  ent 1.00
+it    10  steps     327,680    1,081/s  win  87.0% (real start 100.0%)  earlier lessons 94%  return    6.92  len   138  ent 1.03
+TEST (256 games from the real start): win 100%, won games take 106 steps (shortest 48, limit 96), died 0%
+it    15  steps     491,520    1,156/s  win  85.1% (real start 100.0%)  earlier lessons 95%  return    6.42  len   142  ent 1.03
+TEST (256 games from the real start): win 100%, won games take 97 steps (shortest 48, limit 96), died 0%
+it    20  steps     655,360    1,158/s  win  78.9% (real start 100.0%)  earlier lessons 94%  return    5.08  len   166  ent 1.03
+TEST (256 games from the real start): win 100%, won games take 96 steps (shortest 48, limit 96), died 0%
+it    25  steps     819,200    1,095/s  win  76.8% (real start 100.0%)  earlier lessons 93%  return    5.01  len   166  ent 0.99
+TEST (256 games from the real start): win 100%, won games take 90 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 57% (need 80%), died 0%
+it    30  steps     983,040    1,150/s  win  84.9% (real start 100.0%)  earlier lessons 95%  return    6.44  len   131  ent 0.98
+TEST (256 games from the real start): win 100%, won games take 87 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 61% (need 80%), died 0%
+it    35  steps   1,146,880    1,157/s  win  84.6% (real start 100.0%)  earlier lessons 98%  return    6.45  len   129  ent 0.98
+TEST (256 games from the real start): win 100%, won games take 84 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 57% (need 80%), died 0%
+it    40  steps   1,310,720    1,140/s  win  77.5% (real start 100.0%)  earlier lessons 94%  return    4.93  len   169  ent 0.99
+TEST (256 games from the real start): win 100%, won games take 86 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 60% (need 80%), died 0%
+it    45  steps   1,474,560    1,153/s  win  88.0% (real start 100.0%)  earlier lessons 98%  return    7.17  len   108  ent 0.99
+TEST (256 games from the real start): win 100%, won games take 81 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 66% (need 80%), died 0%
+it    50  steps   1,638,400    1,156/s  win  82.9% (real start 100.0%)  earlier lessons 95%  return    6.25  len   125  ent 0.99
+TEST (256 games from the real start): win 100%, won games take 77 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 57% (need 80%), died 0%
+it    55  steps   1,802,240    1,156/s  win  82.3% (real start 100.0%)  earlier lessons 95%  return    6.13  len   135  ent 0.98
+TEST (256 games from the real start): win 100%, won games take 76 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 61% (need 80%), died 0%
+it    60  steps   1,966,080    1,160/s  win  85.3% (real start 100.0%)  earlier lessons 97%  return    6.78  len   121  ent 0.98
+TEST (256 games from the real start): win 100%, won games take 76 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 63% (need 80%), died 0%
+it    65  steps   2,129,920    1,164/s  win  86.3% (real start 100.0%)  earlier lessons 98%  return    6.82  len   121  ent 0.98
+TEST (256 games from the real start): win 100%, won games take 72 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 74% (need 80%), died 0%
+it    70  steps   2,293,760    1,160/s  win  83.2% (real start 100.0%)  earlier lessons 95%  return    6.21  len   136  ent 0.96
+TEST (256 games from the real start): win 100%, won games take 70 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 75% (need 80%), died 0%
+it    75  steps   2,457,600    1,154/s  win  86.4% (real start 100.0%)  earlier lessons 95%  return    6.51  len   128  ent 0.92
+TEST (256 games from the real start): win 100%, won games take 70 steps (shortest 48, limit 96), died 0%
+TEST random starts + moved doors (256 games): win 84% (need 80%), died 0%
+PASSED after 2,457,600 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 2,457,600 env steps in 2489s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt
+[2026-12-03 11:03] ap_d3_down_left: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 24 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 20 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 38 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 40 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 35 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 32 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 67 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 61 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 28 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 28 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 38 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 46 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 98%, won games take 91 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 100%, won games take 70 steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 51 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 47 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 81 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 75 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 105 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 96 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 39 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 43 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 40 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 37 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 37 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 33 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 49 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 44 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 98%, won games take 28 steps, died 2%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 27 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 69 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 68 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 71 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 64 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 126 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 100 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 64 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 59 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 53 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 53 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 80 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 72 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 100%, won games take 120 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 92 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 100%, won games take 99 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 100%, won games take 72 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 16%, won games take 324 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 0%, won games take nan steps, died 0%
+[2026-12-03 11:10] autopilot started; waiting for course v19 to end
+[2026-12-03 11:10] course v19 has ended; taking over
+[2026-12-03 11:10] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 11:10] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 11:10] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 11:10] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 11:10] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 11:10] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 11:10] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 11:10] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+PREVIEW tutf3_zigzag_left.txt:   sampled: win 22%, won games take 376 steps, died 0%
+PREVIEW tutf3_zigzag_left.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_f3_left_refresh (tutf3_zigzag_left.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt ===
+rehearsal: 18 earlier lessons in 256 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutd3_down_left.txt
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt (trained on tutd3_down_left.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutf3_zigzag_left: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_f3_left_refresh   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt
+it     1  steps      32,768      457/s  win  64.0% (real start   0.0%)  earlier lessons 52%  return    6.06  len   316  ent 0.81
+it     5  steps     163,840    1,165/s  win  91.9% (real start   9.1%)  earlier lessons 97%  return    8.19  len   105  ent 0.80
+it    10  steps     327,680    1,171/s  win  94.0% (real start  63.6%)  earlier lessons 96%  return    7.63  len   118  ent 0.79
+it    15  steps     491,520    1,166/s  win  99.0% (real start  97.7%)  earlier lessons 99%  return    7.78  len   115  ent 0.76
+TEST (256 games from the real start): win 100%, won games take 129 steps (shortest 63, limit 126), died 0%
+it    20  steps     655,360    1,153/s  win  98.7% (real start  98.8%)  earlier lessons 96%  return    8.43  len    79  ent 0.72
+TEST (256 games from the real start): win 100%, won games take 120 steps (shortest 63, limit 126), died 0%
+TEST random starts + moved doors (256 games): win 100% (need 80%), died 0%
+PASSED after 655,360 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 655,360 env steps in 637s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt
+[2026-12-03 11:21] ap_f3_left_refresh: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 27 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 29 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 38 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 44 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 44 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 96 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 67%, won games take 32 steps, died 33%
+RECHECK tut3_fires.txt:   greedy : win 0%, won games take nan steps, died 100%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 52 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 36 steps, died 0%
+[2026-12-03 11:22] autopilot started; waiting for course v19 to end
+[2026-12-03 11:22] course v19 has ended; taking over
+[2026-12-03 11:22] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 11:22] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 11:22] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 11:22] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 11:22] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 11:22] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 11:22] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 11:22] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+[2026-12-03 11:22] f3_left_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt)
+PREVIEW tut3_fires.txt:   sampled: win 75%, won games take 32 steps, died 25%
+PREVIEW tut3_fires.txt:   greedy : win 0%, won games take nan steps, died 100%
+=== ap_fires_refresh (tut3_fires.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt ===
+rehearsal: 18 earlier lessons in 256 of 1024 games: tut0b_two_floors.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt
+reverse curriculum: solution of 48 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt (trained on tutf3_zigzag_left.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tut3_fires: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_fires_refresh   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt
+it     1  steps      32,768      455/s  win  91.8% (real start  16.5%)  curriculum  21%  earlier lessons 51%  return    8.65  len    82  ent 0.60
+curriculum back: games now start up to 20 steps before the end (42% of the solution)
+it     5  steps     163,840    1,163/s  win  93.9% (real start  99.6%)  curriculum  42%  earlier lessons 96%  return    8.73  len    19  ent 0.63
+curriculum back: games now start up to 30 steps before the end (62% of the solution)
+TEST (256 games from the real start): win 100%, won games take 29 steps (shortest 24, limit 48), died 0%
+PASSED after 196,608 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 196,608 env steps in 216s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt
+[2026-12-03 11:26] ap_fires_refresh: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 34 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 32 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 37 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 30 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 42 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 76 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 56 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 98%, won games take 29 steps, died 2%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 29 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 51 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 73 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 71 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 31%, won games take 65 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 59 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 58 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 99 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 88 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 113 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 107 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 98%, won games take 63 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 44 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 49 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 43 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 40 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 33 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 47 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 47 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 51 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 29 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 28 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 76 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 69 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 81 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 68 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 9%, won games take 297 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 71 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 68 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 68 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 64 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 89 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 84 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 91%, won games take 158 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 98 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 12%, won games take 242 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 100%, won games take 134 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 0%, won games take nan steps, died 0%
+[2026-12-03 11:33] autopilot started; waiting for course v19 to end
+[2026-12-03 11:33] course v19 has ended; taking over
+[2026-12-03 11:33] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 11:33] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 11:33] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 11:33] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 11:33] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 11:33] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 11:33] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 11:33] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+[2026-12-03 11:33] f3_left_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt)
+[2026-12-03 11:33] fires_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt)
+=== ap_consolidate_mid_consolidate (tutz2_three_floors_zigzag.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt ===
+rehearsal: 26 earlier lessons in 768 of 1024 games: tut0a_doors_middle.txt, tut0b_two_floors.txt, tut1_walk.txt, tut2_jumps.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a0_walk_on.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg1_gems_path.txt, tutg2_gems_jump.txt, tutg3a_gem_one_back.txt, tutg3b_gem_three_back.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt
+reverse curriculum: solution of 122 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt (trained on tut3_fires.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutz2_three_floors_zigzag: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_consolidate_mid_consolidate   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt
+it     1  steps      32,768      360/s  win  89.0% (real start   0.0%)  curriculum   8%  earlier lessons 65%  return    8.80  len   199  ent 0.67
+curriculum back: games now start up to 20 steps before the end (16% of the solution)
+it     5  steps     163,840      871/s  win  98.2% (real start  83.3%)  curriculum  16%  earlier lessons 98%  return    9.57  len    72  ent 0.66
+curriculum back: games now start up to 30 steps before the end (25% of the solution)
+curriculum back: games now start up to 40 steps before the end (33% of the solution)
+it    10  steps     327,680      874/s  win  99.0% (real start  93.5%)  curriculum  33%  earlier lessons 99%  return    9.48  len    64  ent 0.68
+curriculum back: games now start up to 50 steps before the end (41% of the solution)
+curriculum back: games now start up to 60 steps before the end (49% of the solution)
+it    15  steps     491,520      873/s  win  98.3% (real start 100.0%)  curriculum  49%  earlier lessons 98%  return    9.40  len    60  ent 0.67
+curriculum back: games now start up to 70 steps before the end (57% of the solution)
+it    20  steps     655,360      832/s  win  98.4% (real start 100.0%)  curriculum  57%  earlier lessons 98%  return    9.54  len    58  ent 0.64
+curriculum back: games now start up to 80 steps before the end (66% of the solution)
+curriculum back: games now start up to 90 steps before the end (74% of the solution)
+it    25  steps     819,200      856/s  win  97.4% (real start 100.0%)  curriculum  74%  earlier lessons 98%  return    9.33  len    61  ent 0.61
+curriculum back: games now start up to 100 steps before the end (82% of the solution)
+curriculum back: games now start up to 110 steps before the end (90% of the solution)
+it    30  steps     983,040      872/s  win  98.7% (real start 100.0%)  curriculum  90%  earlier lessons 98%  return    9.60  len    58  ent 0.62
+curriculum back: games now start up to 120 steps before the end (98% of the solution)
+it    35  steps   1,146,880      873/s  win  98.0% (real start 100.0%)  curriculum  98%  earlier lessons 98%  return    9.41  len    63  ent 0.62
+curriculum back: games now start up to 122 steps before the end (100% of the solution)
+it    40  steps   1,310,720      875/s  win  98.0% (real start 100.0%)  curriculum 100%  earlier lessons 98%  return    9.35  len    64  ent 0.62
+it    45  steps   1,474,560      870/s  win  97.5% (real start 100.0%)  curriculum 100%  earlier lessons 97%  return    9.31  len    65  ent 0.60
+it    50  steps   1,638,400      873/s  win  98.3% (real start 100.0%)  curriculum 100%  earlier lessons 98%  return    9.42  len    62  ent 0.61
+it    55  steps   1,802,240      874/s  win  98.0% (real start 100.0%)  curriculum 100%  earlier lessons 98%  return    9.42  len    60  ent 0.61
+it    60  steps   1,966,080      872/s  win  97.7% (real start 100.0%)  curriculum 100%  earlier lessons 98%  return    9.54  len    59  ent 0.61
+it    65  steps   2,129,920      872/s  win  98.7% (real start 100.0%)  curriculum 100%  earlier lessons 98%  return    9.51  len    61  ent 0.62
+it    70  steps   2,293,760      869/s  win  98.1% (real start 100.0%)  curriculum 100%  earlier lessons 98%  return    9.44  len    61  ent 0.61
+it    75  steps   2,457,600      873/s  win  98.8% (real start 100.0%)  curriculum 100%  earlier lessons 99%  return    9.61  len    57  ent 0.60
+it    80  steps   2,621,440      874/s  win  98.1% (real start 100.0%)  curriculum 100%  earlier lessons 98%  return    9.46  len    61  ent 0.58
+it    85  steps   2,785,280      873/s  win  97.8% (real start 100.0%)  curriculum 100%  earlier lessons 97%  return    9.48  len    59  ent 0.58
+it    90  steps   2,949,120      871/s  win  98.1% (real start 100.0%)  curriculum 100%  earlier lessons 98%  return    9.42  len    62  ent 0.59
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 3,014,656 env steps in 3520s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt
+[2026-12-03 12:32] consolidation mid_consolidate done (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt)
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 21 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 21 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 36 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 40 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 41 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 46 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 43 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 30 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 30 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 39 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 36 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 59 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 100%, won games take 60 steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 54 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 61 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 82 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 89 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 106 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 105 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 42 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 34 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 37 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 36 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 46 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 98%, won games take 29 steps, died 2%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 29 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 79 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 82 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 63 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 62 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 97 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 89 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 68 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 69 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 63 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 55 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 82 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 78 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 100%, won games take 92 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 89 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 100%, won games take 69 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 100%, won games take 65 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 100%, won games take 105 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 100%, won games take 97 steps, died 0%
+RECHECK tutd3_down_left.txt:   sampled: win 100%, won games take 89 steps, died 0%
+RECHECK tutd3_down_left.txt:   greedy : win 100%, won games take 82 steps, died 0%
+PREVIEW tutf4_mixed.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutf4_mixed.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_f4_mixed (tutf4_mixed.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt ===
+rehearsal: 19 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt (trained on tutz2_three_floors_zigzag.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutf4_mixed: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_f4_mixed   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt
+it     1  steps      32,768      414/s  win  51.5% (real start   0.0%)  earlier lessons 61%  return    4.90  len   340  ent 0.67
+it     5  steps     163,840    1,108/s  win  87.7% (real start   0.0%)  earlier lessons 98%  return    7.99  len   129  ent 0.73
+it    10  steps     327,680    1,109/s  win  90.6% (real start   0.0%)  earlier lessons 97%  return    7.79  len   117  ent 0.76
+it    15  steps     491,520    1,110/s  win  91.9% (real start   0.0%)  earlier lessons 99%  return    7.57  len   114  ent 0.78
+it    20  steps     655,360    1,106/s  win  88.0% (real start   0.0%)  earlier lessons 96%  return    7.13  len   123  ent 0.78
+it    25  steps     819,200    1,107/s  win  87.3% (real start   0.0%)  earlier lessons 97%  return    6.82  len   121  ent 0.74
+it    30  steps     983,040    1,111/s  win  88.7% (real start   0.0%)  earlier lessons 96%  return    7.09  len   115  ent 0.75
+it    35  steps   1,146,880    1,107/s  win  88.0% (real start   0.0%)  earlier lessons 96%  return    7.02  len   122  ent 0.78
+it    40  steps   1,310,720    1,111/s  win  88.6% (real start   0.0%)  earlier lessons 97%  return    7.22  len   119  ent 0.78
+it    45  steps   1,474,560    1,113/s  win  87.3% (real start   0.0%)  earlier lessons 93%  return    7.04  len   111  ent 0.76
+it    50  steps   1,638,400    1,107/s  win  88.8% (real start   0.0%)  earlier lessons 98%  return    7.43  len   113  ent 0.78
+it    55  steps   1,802,240    1,105/s  win  89.1% (real start   0.0%)  earlier lessons 98%  return    7.39  len   116  ent 0.78
+it    60  steps   1,966,080    1,110/s  win  85.8% (real start   0.0%)  earlier lessons 96%  return    6.78  len   127  ent 0.75
+it    65  steps   2,129,920    1,111/s  win  92.3% (real start   0.0%)  earlier lessons 98%  return    8.00  len    99  ent 0.75
+it    70  steps   2,293,760    1,100/s  win  90.2% (real start   0.0%)  earlier lessons 96%  return    7.53  len   109  ent 0.75
+it    75  steps   2,457,600    1,110/s  win  89.7% (real start   0.0%)  earlier lessons 98%  return    7.47  len   108  ent 0.76
+it    80  steps   2,621,440    1,107/s  win  91.5% (real start   0.0%)  earlier lessons 98%  return    7.92  len   100  ent 0.74
+it    85  steps   2,785,280      761/s  win  90.0% (real start   0.0%)  earlier lessons 98%  return    7.54  len   105  ent 0.74
+[2026-12-03 13:23] autopilot started; waiting for course v19 to end
+[2026-12-03 13:23] course v19 has ended; taking over
+[2026-12-03 13:23] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 13:23] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 13:23] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 13:23] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 13:23] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 13:23] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 13:23] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 13:23] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+[2026-12-03 13:23] f3_left_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt)
+[2026-12-03 13:23] fires_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt)
+[2026-12-03 13:23] mid_consolidate: already done (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt)
+PREVIEW tutf4_mixed.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutf4_mixed.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_f4_mixed (tutf4_mixed.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt ===
+rehearsal: 19 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt (trained on tutz2_three_floors_zigzag.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutf4_mixed: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_f4_mixed   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt
+it     1  steps      32,768      425/s  win  51.5% (real start   0.0%)  earlier lessons 61%  return    4.90  len   340  ent 0.68
+it     5  steps     163,840    1,108/s  win  88.3% (real start   0.0%)  earlier lessons 98%  return    8.12  len   116  ent 0.74
+it    10  steps     327,680    1,109/s  win  90.8% (real start   0.0%)  earlier lessons 98%  return    8.21  len    96  ent 0.77
+it    15  steps     491,520    1,109/s  win  94.3% (real start   0.0%)  earlier lessons 99%  return    8.42  len    85  ent 0.78
+it    20  steps     655,360    1,017/s  win  91.0% (real start   0.0%)  earlier lessons 97%  return    7.71  len    92  ent 0.77
+it    25  steps     819,200    1,102/s  win  93.0% (real start   0.0%)  earlier lessons 97%  return    8.32  len    88  ent 0.79
+it    30  steps     983,040    1,103/s  win  92.1% (real start   0.0%)  earlier lessons 97%  return    8.21  len    89  ent 0.82
+it    35  steps   1,146,880    1,107/s  win  92.9% (real start  46.4%)  earlier lessons 98%  return    8.26  len    90  ent 0.76
+it    40  steps   1,310,720    1,108/s  win  93.6% (real start  59.3%)  earlier lessons 97%  return    8.44  len    82  ent 0.73
+it    45  steps   1,474,560    1,108/s  win  97.3% (real start  94.7%)  earlier lessons 98%  return    9.03  len    69  ent 0.68
+TEST (256 games from the real start): win 100%, won games take 123 steps (shortest 68, limit 136), died 0%
+TEST random starts + moved doors (256 games): win 99% (need 80%), died 0%
+PASSED after 1,474,560 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 1,474,560 env steps in 1413s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt
+[2026-12-03 13:47] ap_f4_mixed: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 19 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 18 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 23 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 22 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 26 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 26 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 35 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 34 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 27 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 27 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 37 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 28 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 24 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 182 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 36 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 34 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 62 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 59 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 81 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 77 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 30 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 31 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 27 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 28 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 20 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 17 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 22 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 22 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 32 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 32 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 26 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 26 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 51 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 47 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 47 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 78 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 73 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 41 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 40 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 42 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 41 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 60 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 58 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 100%, won games take 62 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 56 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 100%, won games take 57 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 100%, won games take 54 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 100%, won games take 76 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 100%, won games take 72 steps, died 0%
+RECHECK tutd3_down_left.txt:   sampled: win 100%, won games take 61 steps, died 0%
+RECHECK tutd3_down_left.txt:   greedy : win 100%, won games take 56 steps, died 0%
+PREVIEW tutf4_mixed_left.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutf4_mixed_left.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_f4_mixed_left (tutf4_mixed_left.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt ===
+rehearsal: 20 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt (trained on tutf4_mixed.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutf4_mixed_left: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_f4_mixed_left   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed_left\latest.pt
+it     1  steps      32,768      398/s  win  64.6% (real start   0.0%)  earlier lessons 73%  return    6.34  len   291  ent 0.65
+it     5  steps     163,840    1,072/s  win  89.7% (real start   0.0%)  earlier lessons 99%  return    8.69  len    97  ent 0.75
+it    10  steps     327,680    1,069/s  win  93.7% (real start   0.0%)  earlier lessons 100%  return    9.02  len    76  ent 0.77
+it    15  steps     491,520    1,074/s  win  92.6% (real start   0.0%)  earlier lessons 99%  return    8.38  len    84  ent 0.82
+it    20  steps     655,360    1,071/s  win  87.0% (real start   0.0%)  earlier lessons 97%  return    7.45  len   102  ent 0.82
+it    25  steps     819,200    1,065/s  win  93.0% (real start   0.0%)  earlier lessons 99%  return    8.58  len    74  ent 0.83
+it    30  steps     983,040    1,069/s  win  91.0% (real start   0.0%)  earlier lessons 98%  return    8.34  len    82  ent 0.83
+it    35  steps   1,146,880    1,074/s  win  89.0% (real start   0.0%)  earlier lessons 98%  return    7.94  len    92  ent 0.84
+it    40  steps   1,310,720    1,071/s  win  92.1% (real start   0.0%)  earlier lessons 97%  return    8.45  len    79  ent 0.82
+it    45  steps   1,474,560    1,071/s  win  87.6% (real start   0.0%)  earlier lessons 97%  return    7.81  len    96  ent 0.82
+it    50  steps   1,638,400    1,064/s  win  89.4% (real start   0.0%)  earlier lessons 99%  return    8.18  len    92  ent 0.78
+it    55  steps   1,802,240    1,067/s  win  94.1% (real start   0.0%)  earlier lessons 99%  return    8.85  len    68  ent 0.77
+it    60  steps   1,966,080    1,073/s  win  91.1% (real start   0.0%)  earlier lessons 99%  return    8.45  len    80  ent 0.80
+it    65  steps   2,129,920    1,070/s  win  88.3% (real start   0.0%)  earlier lessons 97%  return    7.94  len    91  ent 0.79
+it    70  steps   2,293,760    1,068/s  win  93.4% (real start   0.0%)  earlier lessons 99%  return    8.79  len    70  ent 0.77
+it    75  steps   2,457,600    1,068/s  win  90.6% (real start   0.0%)  earlier lessons 98%  return    8.39  len    80  ent 0.76
+it    80  steps   2,621,440      936/s  win  90.3% (real start   0.0%)  earlier lessons 98%  return    8.30  len    83  ent 0.77
+[2026-12-03 14:38] autopilot started; waiting for course v19 to end
+[2026-12-03 14:38] course v19 has ended; taking over
+[2026-12-03 14:38] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 14:38] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 14:38] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 14:38] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 14:38] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 14:38] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 14:38] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 14:38] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+[2026-12-03 14:38] f3_left_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt)
+[2026-12-03 14:38] fires_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt)
+[2026-12-03 14:38] mid_consolidate: already done (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt)
+[2026-12-03 14:38] f4_mixed: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt)
+PREVIEW tutz_zigzag_tower.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutz_zigzag_tower.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_f4_zigzag (tutz_zigzag_tower.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt ===
+rehearsal: 20 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt (trained on tutf4_mixed.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutz_zigzag_tower: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_f4_zigzag   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt
+it     1  steps      32,768      405/s  win  65.5% (real start   0.0%)  earlier lessons 71%  return    6.41  len   296  ent 0.67
+it     5  steps     163,840    1,072/s  win  90.8% (real start   0.0%)  earlier lessons 99%  return    8.82  len    90  ent 0.73
+it    10  steps     327,680    1,071/s  win  93.6% (real start   0.0%)  earlier lessons 100%  return    8.92  len    74  ent 0.81
+it    15  steps     491,520    1,077/s  win  92.2% (real start   0.0%)  earlier lessons 99%  return    8.35  len    79  ent 0.83
+it    20  steps     655,360    1,054/s  win  87.6% (real start   0.0%)  earlier lessons 97%  return    7.38  len   101  ent 0.80
+it    25  steps     819,200    1,078/s  win  90.2% (real start   0.0%)  earlier lessons 98%  return    8.06  len    90  ent 0.81
+it    30  steps     983,040    1,074/s  win  92.4% (real start   0.0%)  earlier lessons 97%  return    8.65  len    75  ent 0.79
+it    35  steps   1,146,880    1,073/s  win  90.3% (real start   0.0%)  earlier lessons 98%  return    8.21  len    87  ent 0.78
+it    40  steps   1,310,720    1,067/s  win  91.0% (real start   0.0%)  earlier lessons 99%  return    8.35  len    86  ent 0.74
+it    45  steps   1,474,560    1,072/s  win  92.0% (real start   0.0%)  earlier lessons 98%  return    8.42  len    80  ent 0.76
+it    50  steps   1,638,400    1,060/s  win  91.2% (real start   0.0%)  earlier lessons 98%  return    8.53  len    79  ent 0.76
+it    55  steps   1,802,240    1,061/s  win  89.1% (real start   0.0%)  earlier lessons 99%  return    8.07  len    93  ent 0.75
+it    60  steps   1,966,080    1,068/s  win  91.9% (real start   0.0%)  earlier lessons 99%  return    8.55  len    81  ent 0.74
+it    65  steps   2,129,920    1,065/s  win  94.5% (real start  52.4%)  earlier lessons 99%  return    8.87  len    74  ent 0.75
+it    70  steps   2,293,760    1,068/s  win  94.7% (real start  88.9%)  earlier lessons 98%  return    8.92  len    74  ent 0.71
+TEST (256 games from the real start): win 100%, won games take 132 steps (shortest 86, limit 172), died 0%
+TEST random starts + moved doors (256 games): win 86% (need 80%), died 0%
+PASSED after 2,424,832 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 2,424,832 env steps in 2342s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt
+[2026-12-03 15:17] ap_f4_zigzag: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 18 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 17 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 21 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 21 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 23 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 21 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 30 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 30 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 24 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 24 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 37 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 25 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 25 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 54 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 34 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 33 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 55 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 53 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 73 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 69 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 28 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 27 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 23 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 21 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 17 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 17 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 21 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 20 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 30 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 29 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 25 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 25 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 46 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 46 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 46 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 69 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 67 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 36 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 36 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 37 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 38 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 52 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 53 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 100%, won games take 55 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 54 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 100%, won games take 54 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 100%, won games take 52 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 100%, won games take 70 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 100%, won games take 67 steps, died 0%
+RECHECK tutd3_down_left.txt:   sampled: win 100%, won games take 55 steps, died 0%
+RECHECK tutd3_down_left.txt:   greedy : win 100%, won games take 54 steps, died 0%
+RECHECK tutf4_mixed.txt:   sampled: win 100%, won games take 85 steps, died 0%
+RECHECK tutf4_mixed.txt:   greedy : win 100%, won games take 72 steps, died 0%
+PREVIEW tutb1_box_step.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutb1_box_step.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_b1_box_step (tutb1_box_step.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt ===
+rehearsal: 21 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt
+finding a solution for the reverse curriculum (once per level, can take several minutes)...
+  depth 20: frontier 18,080, states seen 89,035, 1s
+  depth 40: frontier 9,378, states seen 360,876, 2s
+  solved: 44 steps (3s, 395,642 states)
+solution: 44 steps, cached in C:\Users\lovel\Desktop\fireboy-watergirl-marl\cache\solutions\1e6a56db539b.json
+reverse curriculum: solution of 44 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt (trained on tutz_zigzag_tower.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutb1_box_step: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_b1_box_step   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b1_box_step\latest.pt
+it     1  steps      32,768      387/s  win  97.8% (real start   0.0%)  curriculum  23%  earlier lessons 78%  return    9.76  len    83  ent 0.48
+curriculum back: games now start up to 20 steps before the end (45% of the solution)
+it     5  steps     163,840    1,027/s  win  96.4% (real start   0.0%)  curriculum  45%  earlier lessons 98%  return    9.76  len    57  ent 0.64
+it    10  steps     327,680    1,027/s  win  98.2% (real start   0.0%)  curriculum  45%  earlier lessons 100%  return    9.98  len    47  ent 0.74
+it    15  steps     491,520    1,032/s  win  97.7% (real start   0.0%)  curriculum  45%  earlier lessons 99%  return    9.72  len    49  ent 0.73
+curriculum back: games now start up to 30 steps before the end (68% of the solution)
+it    20  steps     655,360      993/s  win  95.7% (real start      -)  curriculum  68%  earlier lessons 97%  return    9.34  len    59  ent 0.78
+it    25  steps     819,200    1,029/s  win  96.8% (real start   0.0%)  curriculum  68%  earlier lessons 98%  return    9.49  len    55  ent 0.87
+it    30  steps     983,040    1,028/s  win  95.9% (real start   0.0%)  curriculum  68%  earlier lessons 97%  return    9.35  len    62  ent 0.86
+it    35  steps   1,146,880    1,024/s  win  91.2% (real start   0.0%)  curriculum  68%  earlier lessons 98%  return    8.04  len    86  ent 0.82
+curriculum back: games now start up to 40 steps before the end (91% of the solution)
+it    40  steps   1,310,720    1,040/s  win  96.5% (real start   0.0%)  curriculum  91%  earlier lessons 98%  return    9.10  len    67  ent 0.87
+it    45  steps   1,474,560    1,039/s  win  97.8% (real start      -)  curriculum  91%  earlier lessons 98%  return    9.42  len    59  ent 0.86
+it    50  steps   1,638,400    1,033/s  win  87.5% (real start   0.0%)  curriculum  91%  earlier lessons 99%  return    7.34  len   106  ent 0.85
+it    55  steps   1,802,240    1,038/s  win  94.1% (real start   0.0%)  curriculum  91%  earlier lessons 99%  return    8.57  len    81  ent 0.85
+it    60  steps   1,966,080    1,039/s  win  95.2% (real start      -)  curriculum  91%  earlier lessons 97%  return    9.16  len    74  ent 0.89
+it    65  steps   2,129,920    1,040/s  win  80.3% (real start   0.0%)  curriculum  91%  earlier lessons 98%  return    6.13  len   138  ent 0.82
+it    70  steps   2,293,760    1,037/s  win  90.9% (real start   0.0%)  curriculum  91%  earlier lessons 98%  return    8.13  len    96  ent 0.83
+it    75  steps   2,457,600    1,038/s  win  96.7% (real start   0.0%)  curriculum  91%  earlier lessons 99%  return    9.23  len    72  ent 0.84
+it    80  steps   2,621,440    1,037/s  win  69.5% (real start   0.0%)  curriculum  91%  earlier lessons 97%  return    4.03  len   186  ent 0.82
+it    85  steps   2,785,280    1,038/s  win  91.1% (real start   0.0%)  curriculum  91%  earlier lessons 99%  return    8.14  len    94  ent 0.79
+it    90  steps   2,949,120    1,037/s  win  96.1% (real start   0.0%)  curriculum  91%  earlier lessons 98%  return    9.21  len    70  ent 0.82
+it    95  steps   3,112,960    1,028/s  win  62.2% (real start   0.0%)  curriculum  91%  earlier lessons 98%  return    2.79  len   221  ent 0.78
+it   100  steps   3,276,800    1,039/s  win  91.0% (real start   0.0%)  curriculum  91%  earlier lessons 99%  return    8.12  len    94  ent 0.76
+it   105  steps   3,440,640      969/s  win  95.8% (real start      -)  curriculum  91%  earlier lessons 98%  return    9.15  len    79  ent 0.79
+[2026-12-03 16:23] autopilot started; waiting for course v19 to end
+[2026-12-03 16:23] course v19 has ended; taking over
+[2026-12-03 16:23] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 16:23] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 16:23] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 16:23] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 16:23] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 16:23] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 16:23] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 16:23] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+[2026-12-03 16:23] f3_left_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt)
+[2026-12-03 16:23] fires_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt)
+[2026-12-03 16:23] mid_consolidate: already done (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt)
+[2026-12-03 16:23] f4_mixed: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt)
+[2026-12-03 16:23] f4_zigzag: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt)
+PREVIEW tutb0_push_tunnel.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutb0_push_tunnel.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_b0_push_tunnel (tutb0_push_tunnel.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt ===
+rehearsal: 21 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt
+finding a solution for the reverse curriculum (once per level, can take several minutes)...
+  depth 20: frontier 594, states seen 2,300, 1s
+  depth 40: frontier 11,452, states seen 90,123, 2s
+  solved: 46 steps (2s, 166,098 states)
+solution: 46 steps, cached in C:\Users\lovel\Desktop\fireboy-watergirl-marl\cache\solutions\deb24a85e4ee.json
+reverse curriculum: solution of 46 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt (trained on tutz_zigzag_tower.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutb0_push_tunnel: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_b0_push_tunnel   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b0_push_tunnel\latest.pt
+it     1  steps      32,768      383/s  win  97.5% (real start   0.0%)  curriculum  22%  earlier lessons 77%  return    9.73  len    89  ent 0.55
+curriculum back: games now start up to 20 steps before the end (43% of the solution)
+it     5  steps     163,840    1,020/s  win  94.8% (real start   0.0%)  curriculum  43%  earlier lessons 97%  return    9.36  len    59  ent 0.77
+it    10  steps     327,680    1,026/s  win  97.7% (real start   0.0%)  curriculum  43%  earlier lessons 99%  return    9.62  len    49  ent 0.83
+it    15  steps     491,520    1,027/s  win  97.8% (real start   0.0%)  curriculum  43%  earlier lessons 99%  return    9.55  len    49  ent 0.75
+curriculum back: games now start up to 30 steps before the end (65% of the solution)
+it    20  steps     655,360    1,023/s  win  95.2% (real start 100.0%)  curriculum  65%  earlier lessons 97%  return    9.00  len    66  ent 0.82
+it    25  steps     819,200    1,023/s  win  96.5% (real start  80.0%)  curriculum  65%  earlier lessons 98%  return    9.15  len    60  ent 0.83
+it    30  steps     983,040    1,024/s  win  97.1% (real start  60.0%)  curriculum  65%  earlier lessons 98%  return    9.28  len    55  ent 0.83
+curriculum back: games now start up to 40 steps before the end (87% of the solution)
+it    35  steps   1,146,880    1,021/s  win  96.6% (real start  94.6%)  curriculum  87%  earlier lessons 99%  return    8.82  len    56  ent 0.75
+curriculum back: games now start up to 46 steps before the end (100% of the solution)
+TEST (256 games from the real start): win 100%, won games take 36 steps (shortest 27, limit 54), died 0%
+PASSED after 1,245,184 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 1,245,184 env steps in 1282s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b0_push_tunnel\latest.pt
+[2026-12-03 16:46] ap_b0_push_tunnel: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 20 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 17 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 32 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 28 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 30 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 30 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 34 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 33 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 26 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 24 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 36 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 34 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 32 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 44 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 68 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 67 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 91 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 86 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 29 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 23 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 33 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 32 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 22 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 20 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 26 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 24 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 36 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 34 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 26 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 25 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 65 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 66 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 50 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 50 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 80 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 78 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 53 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 48 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 44 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 61 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 57 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 100%, won games take 72 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 66 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 100%, won games take 62 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 100%, won games take 60 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 100%, won games take 83 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 100%, won games take 76 steps, died 0%
+RECHECK tutd3_down_left.txt:   sampled: win 100%, won games take 71 steps, died 0%
+RECHECK tutd3_down_left.txt:   greedy : win 100%, won games take 67 steps, died 0%
+RECHECK tutf4_mixed.txt:   sampled: win 100%, won games take 117 steps, died 0%
+RECHECK tutf4_mixed.txt:   greedy : win 100%, won games take 106 steps, died 0%
+RECHECK tutz_zigzag_tower.txt:   sampled: win 100%, won games take 146 steps, died 0%
+RECHECK tutz_zigzag_tower.txt:   greedy : win 100%, won games take 122 steps, died 0%
+PREVIEW tutb1_box_step.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutb1_box_step.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_b1_box_step_v2 (tutb1_box_step.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b0_push_tunnel\latest.pt ===
+rehearsal: 22 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt
+reverse curriculum: solution of 44 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b0_push_tunnel\latest.pt (trained on tutb0_push_tunnel.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutb1_box_step: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_b1_box_step_v2   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b1_box_step_v2\latest.pt
+it     1  steps      32,768      379/s  win  97.4% (real start   0.0%)  curriculum  23%  earlier lessons 70%  return    9.69  len    82  ent 0.69
+curriculum back: games now start up to 20 steps before the end (45% of the solution)
+it     5  steps     163,840      993/s  win  97.2% (real start   0.0%)  curriculum  45%  earlier lessons 98%  return    9.55  len    67  ent 0.89
+curriculum back: games now start up to 30 steps before the end (68% of the solution)
+it    10  steps     327,680      994/s  win  97.2% (real start   0.0%)  curriculum  68%  earlier lessons 98%  return    9.44  len    56  ent 0.89
+it    15  steps     491,520      994/s  win  98.4% (real start   0.0%)  curriculum  68%  earlier lessons 100%  return    9.48  len    60  ent 0.90
+curriculum back: games now start up to 40 steps before the end (91% of the solution)
+curriculum back: games now start up to 44 steps before the end (100% of the solution)
+it    20  steps     655,360      991/s  win  95.7% (real start   0.0%)  curriculum 100%  earlier lessons 96%  return    8.80  len    68  ent 0.86
+it    25  steps     819,200      992/s  win  95.8% (real start  93.3%)  curriculum 100%  earlier lessons 96%  return    7.84  len   102  ent 0.85
+TEST (256 games from the real start): win 100%, won games take 60 steps (shortest 26, limit 52), died 0%
+it    30  steps     983,040      981/s  win  98.7% (real start  99.2%)  curriculum 100%  earlier lessons 98%  return    8.92  len    71  ent 0.70
+TEST (256 games from the real start): win 100%, won games take 45 steps (shortest 26, limit 52), died 0%
+PASSED after 1,081,344 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 1,081,344 env steps in 1163s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b1_box_step_v2\latest.pt
+[2026-12-03 17:11] ap_b1_box_step_v2: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 23 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 19 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 33 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 34 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 44 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 43 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 52 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 26 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 24 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 50 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 44 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 67 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 100%, won games take 61 steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 49 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 73 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 70 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 94 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 88 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 35 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 44 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 32 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 36 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 49 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 46 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 27 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 26 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 67 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 64 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 64 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 62 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 90 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 87 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 54 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 51 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 66 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 62 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 72 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 61 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 100%, won games take 80 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 72 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 100%, won games take 75 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 100%, won games take 69 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 100%, won games take 99 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 100%, won games take 85 steps, died 0%
+RECHECK tutd3_down_left.txt:   sampled: win 100%, won games take 74 steps, died 0%
+RECHECK tutd3_down_left.txt:   greedy : win 100%, won games take 71 steps, died 0%
+RECHECK tutf4_mixed.txt:   sampled: win 100%, won games take 116 steps, died 0%
+RECHECK tutf4_mixed.txt:   greedy : win 100%, won games take 115 steps, died 0%
+RECHECK tutz_zigzag_tower.txt:   sampled: win 100%, won games take 143 steps, died 0%
+RECHECK tutz_zigzag_tower.txt:   greedy : win 100%, won games take 137 steps, died 0%
+RECHECK tutb0_push_tunnel.txt:   sampled: win 98%, won games take 41 steps, died 0%
+RECHECK tutb0_push_tunnel.txt:   greedy : win 100%, won games take 38 steps, died 0%
+PREVIEW tutb2_box_drop.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutb2_box_drop.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_b2_box_drop (tutb2_box_drop.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b1_box_step_v2\latest.pt ===
+rehearsal: 23 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt, tutb1_box_step.txt
+finding a solution for the reverse curriculum (once per level, can take several minutes)...
+  depth 20: frontier 30,247, states seen 216,541, 1s
+  depth 40: frontier 6,718, states seen 694,406, 4s
+  solved: 43 steps (4s, 706,067 states)
+solution: 43 steps, cached in C:\Users\lovel\Desktop\fireboy-watergirl-marl\cache\solutions\923e57dede3a.json
+reverse curriculum: solution of 43 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b1_box_step_v2\latest.pt (trained on tutb1_box_step.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutb2_box_drop: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_b2_box_drop   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt
+it     1  steps      32,768      369/s  win  69.8% (real start   0.0%)  curriculum  23%  earlier lessons 59%  return    6.76  len   308  ent 0.94
+curriculum back: games now start up to 20 steps before the end (47% of the solution)
+it     5  steps     163,840      951/s  win  89.3% (real start   0.0%)  curriculum  47%  earlier lessons 96%  return    8.24  len   120  ent 1.00
+curriculum back: games now start up to 30 steps before the end (70% of the solution)
+it    10  steps     327,680      949/s  win  95.3% (real start   0.0%)  curriculum  70%  earlier lessons 98%  return    7.55  len    96  ent 0.91
+curriculum back: games now start up to 40 steps before the end (93% of the solution)
+curriculum back: games now start up to 43 steps before the end (100% of the solution)
+it    15  steps     491,520      957/s  win  96.9% (real start  55.6%)  curriculum 100%  earlier lessons 100%  return    8.34  len    83  ent 0.96
+it    20  steps     655,360      953/s  win  93.8% (real start  94.2%)  curriculum 100%  earlier lessons 94%  return    8.08  len    82  ent 0.94
+TEST (256 games from the real start): win 100%, won games take 40 steps (shortest 27, limit 54), died 0%
+PASSED after 753,664 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 753,664 env steps in 877s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt
+[2026-12-03 17:33] ap_b2_box_drop: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 21 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 19 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 34 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 33 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 40 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 37 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 31 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 27 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 26 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 41 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 55 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 49 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 75 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 73 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 95 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 97 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 35 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 36 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 30 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 29 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 35 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 47 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 27 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 27 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 67 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 64 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 68 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 69 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 102 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 98 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 57 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 55 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 63 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 58 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 76 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 67 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 100%, won games take 83 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 87 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 100%, won games take 74 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 100%, won games take 71 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 100%, won games take 97 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 100%, won games take 90 steps, died 0%
+RECHECK tutd3_down_left.txt:   sampled: win 100%, won games take 78 steps, died 0%
+RECHECK tutd3_down_left.txt:   greedy : win 100%, won games take 76 steps, died 0%
+RECHECK tutf4_mixed.txt:   sampled: win 100%, won games take 113 steps, died 0%
+RECHECK tutf4_mixed.txt:   greedy : win 100%, won games take 103 steps, died 0%
+RECHECK tutz_zigzag_tower.txt:   sampled: win 100%, won games take 146 steps, died 0%
+RECHECK tutz_zigzag_tower.txt:   greedy : win 100%, won games take 135 steps, died 0%
+RECHECK tutb0_push_tunnel.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tutb0_push_tunnel.txt:   greedy : win 100%, won games take 66 steps, died 0%
+RECHECK tutb1_box_step.txt:   sampled: win 100%, won games take 52 steps, died 0%
+RECHECK tutb1_box_step.txt:   greedy : win 100%, won games take 45 steps, died 0%
+PREVIEW 01.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW 01.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_level1 (01.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt ===
+rehearsal: 24 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt, tutb1_box_step.txt, tutb2_box_drop.txt
+reverse curriculum: solution of 248 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt (trained on tutb2_box_drop.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on 01: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_level1   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_level1\latest.pt
+it     1  steps      32,768      346/s  win  72.2% (real start   0.0%)  curriculum   4%  earlier lessons 58%  return    6.98  len   223  ent 0.55
+curriculum back: games now start up to 20 steps before the end (8% of the solution)
+it     5  steps     163,840      907/s  win  93.5% (real start   0.0%)  curriculum   8%  earlier lessons 96%  return    9.07  len    75  ent 0.64
+curriculum back: games now start up to 30 steps before the end (12% of the solution)
+curriculum back: games now start up to 40 steps before the end (16% of the solution)
+it    10  steps     327,680      902/s  win  95.0% (real start   0.0%)  curriculum  16%  earlier lessons 99%  return    9.01  len    60  ent 0.77
+it    15  steps     491,520      909/s  win  95.2% (real start   0.0%)  curriculum  16%  earlier lessons 99%  return    8.81  len    77  ent 0.88
+curriculum back: games now start up to 50 steps before the end (20% of the solution)
+it    20  steps     655,360      893/s  win  79.7% (real start   0.0%)  curriculum  20%  earlier lessons 98%  return    6.07  len   143  ent 0.88
+curriculum back: games now start up to 60 steps before the end (24% of the solution)
+it    25  steps     819,200      906/s  win  82.9% (real start   0.0%)  curriculum  24%  earlier lessons 97%  return    6.57  len   134  ent 0.92
+it    30  steps     983,040      910/s  win  93.5% (real start   0.0%)  curriculum  24%  earlier lessons 97%  return    8.41  len    88  ent 0.89
+it    35  steps   1,146,880      916/s  win  69.9% (real start   0.0%)  curriculum  24%  earlier lessons 95%  return    4.29  len   182  ent 0.85
+curriculum back: games now start up to 70 steps before the end (28% of the solution)
+it    40  steps   1,310,720      912/s  win  90.1% (real start   0.0%)  curriculum  28%  earlier lessons 96%  return    7.55  len   107  ent 0.83
+curriculum back: games now start up to 80 steps before the end (32% of the solution)
+it    45  steps   1,474,560      915/s  win  92.7% (real start   0.0%)  curriculum  32%  earlier lessons 96%  return    8.27  len    86  ent 0.90
+curriculum back: games now start up to 90 steps before the end (36% of the solution)
+it    50  steps   1,638,400      908/s  win  81.2% (real start   0.0%)  curriculum  36%  earlier lessons 98%  return    6.44  len   142  ent 0.86
+it    55  steps   1,802,240      912/s  win  90.1% (real start   0.0%)  curriculum  36%  earlier lessons 96%  return    7.74  len   100  ent 0.88
+it    60  steps   1,966,080      906/s  win  86.7% (real start   0.0%)  curriculum  36%  earlier lessons 97%  return    7.21  len   114  ent 0.88
+it    65  steps   2,129,920      905/s  win  86.7% (real start   0.0%)  curriculum  36%  earlier lessons 98%  return    7.29  len   115  ent 0.88
+it    70  steps   2,293,760      908/s  win  90.5% (real start   0.0%)  curriculum  36%  earlier lessons 98%  return    8.13  len   103  ent 0.87
+it    75  steps   2,457,600      903/s  win  83.6% (real start   0.0%)  curriculum  36%  earlier lessons 97%  return    6.65  len   135  ent 0.84
+it    80  steps   2,621,440      907/s  win  90.0% (real start   0.0%)  curriculum  36%  earlier lessons 99%  return    7.77  len   105  ent 0.91
+it    85  steps   2,785,280      908/s  win  88.9% (real start   0.0%)  curriculum  36%  earlier lessons 97%  return    7.79  len   109  ent 0.90
+it    90  steps   2,949,120      908/s  win  79.4% (real start   0.0%)  curriculum  36%  earlier lessons 96%  return    6.00  len   150  ent 0.88
+it    95  steps   3,112,960      909/s  win  91.2% (real start   0.0%)  curriculum  36%  earlier lessons 98%  return    8.22  len   102  ent 0.91
+it   100  steps   3,276,800      905/s  win  88.1% (real start   0.0%)  curriculum  36%  earlier lessons 97%  return    7.85  len   113  ent 0.91
+it   105  steps   3,440,640      901/s  win  74.4% (real start   0.0%)  curriculum  36%  earlier lessons 97%  return    5.34  len   171  ent 0.88
+it   110  steps   3,604,480      902/s  win  91.6% (real start   0.0%)  curriculum  36%  earlier lessons 97%  return    8.07  len    96  ent 0.90
+it   115  steps   3,768,320      689/s  win  89.2% (real start   0.0%)  curriculum  36%  earlier lessons 99%  return    7.93  len   106  ent 0.92
+it   120  steps   3,932,160      634/s  win  81.0% (real start   0.0%)  curriculum  36%  earlier lessons 98%  return    6.42  len   145  ent 0.91
+[2026-12-03 18:59] autopilot started; waiting for course v19 to end
+[2026-12-03 18:59] course v19 has ended; taking over
+[2026-12-03 18:59] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 18:59] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 18:59] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 18:59] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 18:59] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 18:59] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 18:59] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 18:59] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+[2026-12-03 18:59] f3_left_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt)
+[2026-12-03 18:59] fires_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt)
+[2026-12-03 18:59] mid_consolidate: already done (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt)
+[2026-12-03 18:59] f4_mixed: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt)
+[2026-12-03 18:59] f4_zigzag: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt)
+[2026-12-03 18:59] b0_push_tunnel: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b0_push_tunnel\latest.pt)
+[2026-12-03 18:59] b1_box_step_v2: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b1_box_step_v2\latest.pt)
+[2026-12-03 18:59] b2_box_drop: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt)
+PREVIEW tutb3_box_to_hole.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tutb3_box_to_hole.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_b3_box_to_hole (tutb3_box_to_hole.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt ===
+rehearsal: 24 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt, tutb1_box_step.txt, tutb2_box_drop.txt
+finding a solution for the reverse curriculum (once per level, can take several minutes)...
+  depth 20: frontier 12,762, states seen 69,671, 1s
+  depth 40: frontier 18,713, states seen 473,125, 3s
+  depth 60: frontier 18,907, states seen 812,553, 4s
+  solved: 76 steps (6s, 1,093,288 states)
+solution: 76 steps, cached in C:\Users\lovel\Desktop\fireboy-watergirl-marl\cache\solutions\87442b8520a4.json
+reverse curriculum: solution of 76 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt (trained on tutb2_box_drop.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tutb3_box_to_hole: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_b3_box_to_hole   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b3_box_to_hole\latest.pt
+it     1  steps      32,768      355/s  win  49.6% (real start   0.0%)  curriculum  13%  earlier lessons 55%  return    4.65  len   328  ent 0.74
+it     5  steps     163,840      923/s  win  85.2% (real start   0.0%)  curriculum  13%  earlier lessons 96%  return    7.91  len   128  ent 0.88
+it    10  steps     327,680      925/s  win  87.4% (real start   0.0%)  curriculum  13%  earlier lessons 98%  return    7.85  len   112  ent 0.99
+it    15  steps     491,520      926/s  win  89.3% (real start   0.0%)  curriculum  13%  earlier lessons 100%  return    7.92  len   104  ent 1.00
+curriculum back: games now start up to 20 steps before the end (26% of the solution)
+it    20  steps     655,360      923/s  win  87.7% (real start   0.0%)  curriculum  26%  earlier lessons 97%  return    7.36  len   101  ent 0.93
+curriculum back: games now start up to 30 steps before the end (39% of the solution)
+it    25  steps     819,200      928/s  win  88.2% (real start   0.0%)  curriculum  39%  earlier lessons 97%  return    7.35  len   110  ent 0.88
+it    30  steps     983,040      926/s  win  90.9% (real start   0.0%)  curriculum  39%  earlier lessons 100%  return    7.90  len    93  ent 0.84
+curriculum back: games now start up to 40 steps before the end (53% of the solution)
+curriculum back: games now start up to 50 steps before the end (66% of the solution)
+it    35  steps   1,146,880      921/s  win  88.4% (real start   0.0%)  curriculum  66%  earlier lessons 97%  return    7.13  len   106  ent 0.84
+it    40  steps   1,310,720      928/s  win  86.7% (real start   0.0%)  curriculum  66%  earlier lessons 98%  return    6.98  len   115  ent 0.86
+it    45  steps   1,474,560      931/s  win  89.6% (real start   0.0%)  curriculum  66%  earlier lessons 99%  return    7.75  len   103  ent 0.84
+it    50  steps   1,638,400      902/s  win  84.8% (real start   0.0%)  curriculum  66%  earlier lessons 97%  return    6.65  len   127  ent 0.84
+it    55  steps   1,802,240      931/s  win  79.6% (real start   0.0%)  curriculum  66%  earlier lessons 97%  return    5.65  len   146  ent 0.84
+it    60  steps   1,966,080      929/s  win  87.7% (real start   0.0%)  curriculum  66%  earlier lessons 97%  return    7.32  len   110  ent 0.82
+it    65  steps   2,129,920      933/s  win  84.6% (real start   0.0%)  curriculum  66%  earlier lessons 98%  return    6.67  len   125  ent 0.79
+it    70  steps   2,293,760      931/s  win  85.4% (real start   0.0%)  curriculum  66%  earlier lessons 97%  return    7.05  len   124  ent 0.79
+it    75  steps   2,457,600      928/s  win  84.6% (real start   0.0%)  curriculum  66%  earlier lessons 96%  return    6.81  len   124  ent 0.80
+it    80  steps   2,621,440      929/s  win  81.9% (real start   0.0%)  curriculum  66%  earlier lessons 96%  return    6.20  len   139  ent 0.79
+it    85  steps   2,785,280      933/s  win  85.6% (real start   0.0%)  curriculum  66%  earlier lessons 98%  return    6.92  len   120  ent 0.79
+it    90  steps   2,949,120      929/s  win  86.2% (real start   0.0%)  curriculum  66%  earlier lessons 96%  return    7.25  len   118  ent 0.78
+it    95  steps   3,112,960      929/s  win  85.8% (real start   0.0%)  curriculum  66%  earlier lessons 97%  return    7.18  len   119  ent 0.78
+it   100  steps   3,276,800      928/s  win  85.1% (real start   0.0%)  curriculum  66%  earlier lessons 97%  return    6.82  len   125  ent 0.79
+[2026-12-03 20:05] autopilot started; waiting for course v19 to end
+[2026-12-03 20:05] course v19 has ended; taking over
+[2026-12-03 20:05] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 20:05] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 20:05] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 20:05] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 20:05] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 20:05] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 20:05] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 20:05] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+[2026-12-03 20:05] f3_left_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt)
+[2026-12-03 20:05] fires_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt)
+[2026-12-03 20:05] mid_consolidate: already done (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt)
+[2026-12-03 20:05] f4_mixed: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt)
+[2026-12-03 20:05] f4_zigzag: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt)
+[2026-12-03 20:05] b0_push_tunnel: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b0_push_tunnel\latest.pt)
+[2026-12-03 20:05] b1_box_step_v2: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b1_box_step_v2\latest.pt)
+[2026-12-03 20:05] b2_box_drop: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt)
+PREVIEW tuth1_hole_climb.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tuth1_hole_climb.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_h1_hole_climb (tuth1_hole_climb.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt ===
+rehearsal: 24 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt, tutb1_box_step.txt, tutb2_box_drop.txt
+finding a solution for the reverse curriculum (once per level, can take several minutes)...
+  depth 20: frontier 22,947, states seen 145,709, 1s
+  depth 40: frontier 52,538, states seen 1,030,313, 5s
+  solved: 48 steps (6s, 1,305,436 states)
+solution: 48 steps, cached in C:\Users\lovel\Desktop\fireboy-watergirl-marl\cache\solutions\5f73c9015399.json
+reverse curriculum: solution of 48 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt (trained on tutb2_box_drop.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tuth1_hole_climb: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_h1_hole_climb   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h1_hole_climb\latest.pt
+it     1  steps      32,768      356/s  win  49.6% (real start   0.0%)  curriculum  21%  earlier lessons 55%  return    4.65  len   328  ent 0.72
+it     5  steps     163,840      918/s  win  84.6% (real start   0.0%)  curriculum  21%  earlier lessons 95%  return    7.88  len   126  ent 0.84
+it    10  steps     327,680      920/s  win  86.5% (real start   0.0%)  curriculum  21%  earlier lessons 98%  return    7.67  len   120  ent 0.95
+it    15  steps     491,520      919/s  win  87.9% (real start   0.0%)  curriculum  21%  earlier lessons 98%  return    7.71  len   108  ent 0.99
+curriculum back: games now start up to 20 steps before the end (42% of the solution)
+it    20  steps     655,360      908/s  win  88.5% (real start   0.0%)  curriculum  42%  earlier lessons 98%  return    7.57  len   103  ent 0.91
+curriculum back: games now start up to 30 steps before the end (62% of the solution)
+curriculum back: games now start up to 40 steps before the end (83% of the solution)
+it    25  steps     819,200      914/s  win  90.0% (real start   0.0%)  curriculum  83%  earlier lessons 97%  return    7.71  len    96  ent 0.85
+curriculum back: games now start up to 48 steps before the end (100% of the solution)
+it    30  steps     983,040      922/s  win  88.0% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    7.41  len   110  ent 0.86
+it    35  steps   1,146,880      920/s  win  85.5% (real start   0.0%)  curriculum 100%  earlier lessons 99%  return    6.63  len   124  ent 0.87
+it    40  steps   1,310,720      917/s  win  91.6% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    8.02  len    96  ent 0.82
+it    45  steps   1,474,560      922/s  win  85.3% (real start   0.0%)  curriculum 100%  earlier lessons 97%  return    6.76  len   123  ent 0.81
+it    50  steps   1,638,400      923/s  win  86.6% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    6.96  len   118  ent 0.85
+it    55  steps   1,802,240      924/s  win  91.8% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    8.17  len    94  ent 0.86
+it    60  steps   1,966,080      925/s  win  82.6% (real start   0.0%)  curriculum 100%  earlier lessons 96%  return    6.11  len   138  ent 0.83
+it    65  steps   2,129,920      877/s  win  89.1% (real start   0.0%)  curriculum 100%  earlier lessons 99%  return    7.49  len   108  ent 0.85
+it    70  steps   2,293,760      924/s  win  82.1% (real start   0.0%)  curriculum 100%  earlier lessons 96%  return    5.99  len   140  ent 0.83
+it    75  steps   2,457,600      705/s  win  87.1% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    7.04  len   113  ent 0.85
+it    80  steps   2,621,440      923/s  win  89.0% (real start   0.0%)  curriculum 100%  earlier lessons 99%  return    7.55  len   111  ent 0.89
+it    85  steps   2,785,280      924/s  win  86.6% (real start   0.0%)  curriculum 100%  earlier lessons 99%  return    7.14  len   119  ent 0.86
+it    90  steps   2,949,120      923/s  win  80.1% (real start   0.0%)  curriculum 100%  earlier lessons 93%  return    5.90  len   142  ent 0.84
+it    95  steps   3,112,960      924/s  win  90.1% (real start   0.0%)  curriculum 100%  earlier lessons 97%  return    7.84  len   104  ent 0.86
+[2026-12-03 21:09] autopilot started; waiting for course v19 to end
+[2026-12-03 21:09] course v19 has ended; taking over
+[2026-12-03 21:09] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 21:09] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 21:09] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 21:09] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 21:09] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 21:09] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 21:09] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 21:09] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+[2026-12-03 21:09] f3_left_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt)
+[2026-12-03 21:09] fires_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt)
+[2026-12-03 21:09] mid_consolidate: already done (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt)
+[2026-12-03 21:09] f4_mixed: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt)
+[2026-12-03 21:09] f4_zigzag: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt)
+[2026-12-03 21:09] b0_push_tunnel: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b0_push_tunnel\latest.pt)
+[2026-12-03 21:09] b1_box_step_v2: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b1_box_step_v2\latest.pt)
+[2026-12-03 21:09] b2_box_drop: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt)
+PREVIEW tuth1_hole_climb.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tuth1_hole_climb.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_h1_hole_climb_v2 (tuth1_hole_climb.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt ===
+rehearsal: 24 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt, tutb1_box_step.txt, tutb2_box_drop.txt
+reverse curriculum: solution of 48 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt (trained on tutb2_box_drop.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tuth1_hole_climb: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_h1_hole_climb_v2   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h1_hole_climb_v2\latest.pt
+it     1  steps      32,768      360/s  win  49.6% (real start   0.0%)  curriculum  21%  earlier lessons 55%  return    4.65  len   328  ent 0.72
+it     5  steps     163,840      921/s  win  85.2% (real start   0.0%)  curriculum  21%  earlier lessons 96%  return    7.97  len   127  ent 0.86
+it    10  steps     327,680      927/s  win  87.0% (real start   0.0%)  curriculum  21%  earlier lessons 98%  return    7.84  len   117  ent 0.99
+it    15  steps     491,520      927/s  win  87.5% (real start   0.0%)  curriculum  21%  earlier lessons 99%  return    7.54  len   109  ent 1.03
+it    20  steps     655,360      926/s  win  85.5% (real start   0.0%)  curriculum  21%  earlier lessons 99%  return    6.91  len   120  ent 0.96
+it    25  steps     819,200      926/s  win  84.8% (real start   0.0%)  curriculum  21%  earlier lessons 94%  return    6.93  len   125  ent 0.90
+curriculum back: games now start up to 20 steps before the end (42% of the solution)
+it    30  steps     983,040      923/s  win  89.9% (real start   0.0%)  curriculum  42%  earlier lessons 99%  return    7.84  len    89  ent 0.86
+curriculum back: games now start up to 30 steps before the end (62% of the solution)
+it    35  steps   1,146,880      926/s  win  85.8% (real start   0.0%)  curriculum  62%  earlier lessons 97%  return    6.85  len   116  ent 0.86
+it    40  steps   1,310,720      921/s  win  89.8% (real start   0.0%)  curriculum  62%  earlier lessons 98%  return    7.94  len    98  ent 0.87
+it    45  steps   1,474,560      928/s  win  86.8% (real start   0.0%)  curriculum  62%  earlier lessons 96%  return    7.11  len   118  ent 0.87
+it    50  steps   1,638,400      928/s  win  79.8% (real start   0.0%)  curriculum  62%  earlier lessons 96%  return    5.68  len   140  ent 0.87
+it    55  steps   1,802,240      919/s  win  86.5% (real start   0.0%)  curriculum  62%  earlier lessons 97%  return    7.11  len   118  ent 0.86
+it    60  steps   1,966,080      923/s  win  89.3% (real start   0.0%)  curriculum  62%  earlier lessons 96%  return    7.69  len    95  ent 0.87
+curriculum back: games now start up to 40 steps before the end (83% of the solution)
+curriculum back: games now start up to 48 steps before the end (100% of the solution)
+it    65  steps   2,129,920      914/s  win  83.0% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    6.30  len   136  ent 0.89
+it    70  steps   2,293,760      920/s  win  81.2% (real start   0.0%)  curriculum 100%  earlier lessons 97%  return    5.89  len   145  ent 0.89
+it    75  steps   2,457,600      829/s  win  89.5% (real start  25.0%)  curriculum 100%  earlier lessons 97%  return    7.60  len   106  ent 0.88
+[2026-12-03 21:58] autopilot started; waiting for course v19 to end
+[2026-12-03 21:58] course v19 has ended; taking over
+[2026-12-03 21:58] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 21:58] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 21:58] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 21:58] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 21:58] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 21:58] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 21:58] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 21:58] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+[2026-12-03 21:58] f3_left_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt)
+[2026-12-03 21:58] fires_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt)
+[2026-12-03 21:58] mid_consolidate: already done (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt)
+[2026-12-03 21:58] f4_mixed: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt)
+[2026-12-03 21:58] f4_zigzag: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt)
+[2026-12-03 21:58] b0_push_tunnel: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b0_push_tunnel\latest.pt)
+[2026-12-03 21:58] b1_box_step_v2: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b1_box_step_v2\latest.pt)
+[2026-12-03 21:58] b2_box_drop: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt)
+PREVIEW tuth0_hole_drill.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tuth0_hole_drill.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_h0_hole_drill (tuth0_hole_drill.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt ===
+rehearsal: 24 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt, tutb1_box_step.txt, tutb2_box_drop.txt
+finding a solution for the reverse curriculum (once per level, can take several minutes)...
+  depth 20: frontier 2,943, states seen 28,881, 1s
+  depth 40: frontier 1,226, states seen 67,725, 1s
+  solved: 48 steps (1s, 72,313 states)
+solution: 48 steps, cached in C:\Users\lovel\Desktop\fireboy-watergirl-marl\cache\solutions\94162d082a03.json
+reverse curriculum: solution of 48 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt (trained on tutb2_box_drop.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tuth0_hole_drill: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_h0_hole_drill   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill\latest.pt
+it     1  steps      32,768      344/s  win  48.5% (real start   0.0%)  curriculum  21%  earlier lessons 54%  return    4.57  len   342  ent 0.73
+it     5  steps     163,840      916/s  win  84.7% (real start   0.0%)  curriculum  21%  earlier lessons 96%  return    7.87  len   134  ent 0.87
+it    10  steps     327,680      909/s  win  85.9% (real start   0.0%)  curriculum  21%  earlier lessons 97%  return    7.58  len   119  ent 1.01
+it    15  steps     491,520      919/s  win  87.8% (real start   0.0%)  curriculum  21%  earlier lessons 99%  return    7.74  len   109  ent 0.99
+it    20  steps     655,360      914/s  win  82.6% (real start   0.0%)  curriculum  21%  earlier lessons 98%  return    6.14  len   137  ent 0.94
+it    25  steps     819,200      914/s  win  85.5% (real start   0.0%)  curriculum  21%  earlier lessons 95%  return    6.67  len   122  ent 0.96
+it    30  steps     983,040      917/s  win  85.4% (real start   0.0%)  curriculum  21%  earlier lessons 98%  return    6.29  len   122  ent 0.94
+it    35  steps   1,146,880      916/s  win  86.1% (real start   0.0%)  curriculum  21%  earlier lessons 97%  return    6.56  len   121  ent 0.91
+it    40  steps   1,310,720      918/s  win  89.6% (real start   0.0%)  curriculum  21%  earlier lessons 97%  return    7.35  len   109  ent 0.89
+it    45  steps   1,474,560      918/s  win  85.2% (real start   0.0%)  curriculum  21%  earlier lessons 97%  return    6.70  len   123  ent 0.89
+it    50  steps   1,638,400      920/s  win  84.9% (real start      -)  curriculum  21%  earlier lessons 98%  return    6.72  len   130  ent 0.87
+it    55  steps   1,802,240      917/s  win  86.7% (real start   0.0%)  curriculum  21%  earlier lessons 98%  return    7.19  len   117  ent 0.87
+it    60  steps   1,966,080      915/s  win  84.6% (real start   0.0%)  curriculum  21%  earlier lessons 98%  return    6.34  len   129  ent 0.90
+it    65  steps   2,129,920      915/s  win  83.3% (real start   0.0%)  curriculum  21%  earlier lessons 97%  return    6.41  len   131  ent 0.89
+it    70  steps   2,293,760      919/s  win  86.1% (real start   0.0%)  curriculum  21%  earlier lessons 98%  return    7.05  len   114  ent 0.85
+curriculum back: games now start up to 20 steps before the end (42% of the solution)
+it    75  steps   2,457,600      695/s  win  86.6% (real start   0.0%)  curriculum  42%  earlier lessons 97%  return    7.09  len   111  ent 0.84
+it    80  steps   2,621,440      677/s  win  86.3% (real start   0.0%)  curriculum  42%  earlier lessons 97%  return    6.97  len   114  ent 0.86
+curriculum back: games now start up to 30 steps before the end (62% of the solution)
+it    85  steps   2,785,280      820/s  win  86.4% (real start   0.0%)  curriculum  62%  earlier lessons 99%  return    7.02  len   120  ent 0.87
+it    90  steps   2,949,120      919/s  win  87.2% (real start   0.0%)  curriculum  62%  earlier lessons 99%  return    7.17  len   112  ent 0.84
+curriculum back: games now start up to 40 steps before the end (83% of the solution)
+it    95  steps   3,112,960      918/s  win  88.7% (real start   0.0%)  curriculum  83%  earlier lessons 95%  return    7.56  len    97  ent 0.84
+curriculum back: games now start up to 48 steps before the end (100% of the solution)
+it   100  steps   3,276,800      916/s  win  85.3% (real start   0.0%)  curriculum 100%  earlier lessons 97%  return    6.96  len   119  ent 0.85
+curriculum FORWARD again: games now start up to 38 steps before the end (79% of the solution)
+it   105  steps   3,440,640      910/s  win  89.7% (real start   0.0%)  curriculum  79%  earlier lessons 98%  return    7.91  len   100  ent 0.86
+curriculum back: games now start up to 48 steps before the end (100% of the solution)
+it   110  steps   3,604,480      917/s  win  80.0% (real start   0.0%)  curriculum 100%  earlier lessons 95%  return    5.87  len   148  ent 0.87
+it   115  steps   3,768,320      920/s  win  86.8% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    7.15  len   116  ent 0.85
+it   120  steps   3,932,160      919/s  win  86.2% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    7.14  len   117  ent 0.87
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 4,030,464 env steps in 4569s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill\latest.pt
+[2026-12-03 23:14] ap_h0_hole_drill: did not pass
+=== ap_h0_hole_drill_try2 (tuth0_hole_drill.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill\latest.pt ===
+rehearsal: 24 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt, tutb1_box_step.txt, tutb2_box_drop.txt
+reverse curriculum: solution of 48 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill\latest.pt (trained on tuth0_hole_drill.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tuth0_hole_drill: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_h0_hole_drill_try2   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill_try2\latest.pt
+it     1  steps      32,768      280/s  win  92.0% (real start   0.0%)  curriculum  21%  earlier lessons 49%  return    9.10  len    95  ent 0.78
+curriculum back: games now start up to 20 steps before the end (42% of the solution)
+it     5  steps     163,840      921/s  win  88.2% (real start   0.0%)  curriculum  42%  earlier lessons 93%  return    8.24  len   102  ent 0.85
+curriculum back: games now start up to 30 steps before the end (62% of the solution)
+curriculum back: games now start up to 40 steps before the end (83% of the solution)
+it    10  steps     327,680      912/s  win  93.2% (real start   0.0%)  curriculum  83%  earlier lessons 98%  return    8.63  len    81  ent 0.89
+it    15  steps     491,520      924/s  win  97.5% (real start   0.0%)  curriculum  83%  earlier lessons 100%  return    9.04  len    72  ent 0.98
+curriculum back: games now start up to 48 steps before the end (100% of the solution)
+it    20  steps     655,360      907/s  win  87.4% (real start   0.0%)  curriculum 100%  earlier lessons 96%  return    7.12  len   116  ent 0.87
+it    25  steps     819,200      923/s  win  86.8% (real start   0.0%)  curriculum 100%  earlier lessons 99%  return    6.94  len   123  ent 0.95
+it    30  steps     983,040      922/s  win  94.1% (real start   0.0%)  curriculum 100%  earlier lessons 97%  return    8.71  len    80  ent 0.99
+it    35  steps   1,146,880      926/s  win  84.5% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    6.39  len   128  ent 0.90
+it    40  steps   1,310,720      925/s  win  90.7% (real start   0.0%)  curriculum 100%  earlier lessons 97%  return    7.86  len   107  ent 0.94
+it    45  steps   1,474,560      925/s  win  94.7% (real start   0.0%)  curriculum 100%  earlier lessons 97%  return    8.81  len    85  ent 0.99
+[2026-12-03 23:46] autopilot started; waiting for course v19 to end
+[2026-12-03 23:46] course v19 has ended; taking over
+[2026-12-03 23:46] d2_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down\latest.pt)
+[2026-12-03 23:46] d2_down_left: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d2_down_left\latest.pt)
+[2026-12-03 23:46] d3_down: already passed in v19 (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\v19_d3_down\latest.pt)
+[2026-12-03 23:46] f3_right: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_right\latest.pt)
+[2026-12-03 23:46] f3_same: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same\latest.pt)
+[2026-12-03 23:46] f3_same_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_same_left\latest.pt)
+[2026-12-03 23:46] f3_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left\latest.pt)
+[2026-12-03 23:46] d3_down_left: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_d3_down_left\latest.pt)
+[2026-12-03 23:46] f3_left_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f3_left_refresh\latest.pt)
+[2026-12-03 23:46] fires_refresh: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_fires_refresh\latest.pt)
+[2026-12-03 23:46] mid_consolidate: already done (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_consolidate_mid_consolidate\latest.pt)
+[2026-12-03 23:46] f4_mixed: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_mixed\latest.pt)
+[2026-12-03 23:46] f4_zigzag: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_f4_zigzag\latest.pt)
+[2026-12-03 23:46] b0_push_tunnel: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b0_push_tunnel\latest.pt)
+[2026-12-03 23:46] b1_box_step_v2: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b1_box_step_v2\latest.pt)
+[2026-12-03 23:46] b2_box_drop: already passed by the autopilot (c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_b2_box_drop\latest.pt)
+PREVIEW tuth00_on_the_step.txt:   sampled: win 0%, won games take nan steps, died 0%
+PREVIEW tuth00_on_the_step.txt:   greedy : win 0%, won games take nan steps, died 0%
+=== ap_h00_on_the_step (tuth00_on_the_step.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill_try2\latest.pt ===
+rehearsal: 24 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt, tutb1_box_step.txt, tutb2_box_drop.txt
+finding a solution for the reverse curriculum (once per level, can take several minutes)...
+  depth 20: frontier 2,549, states seen 33,867, 1s
+  solved: 38 steps (1s, 68,985 states)
+solution: 38 steps, cached in C:\Users\lovel\Desktop\fireboy-watergirl-marl\cache\solutions\a8f589045510.json
+reverse curriculum: solution of 38 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill_try2\latest.pt (trained on tuth0_hole_drill.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tuth00_on_the_step: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_h00_on_the_step   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h00_on_the_step\latest.pt
+it     1  steps      32,768      354/s  win  93.8% (real start   0.0%)  curriculum  26%  earlier lessons 52%  return    9.29  len    88  ent 0.81
+curriculum back: games now start up to 20 steps before the end (53% of the solution)
+it     5  steps     163,840      928/s  win  89.8% (real start   0.0%)  curriculum  53%  earlier lessons 94%  return    8.46  len    98  ent 0.83
+curriculum back: games now start up to 30 steps before the end (79% of the solution)
+curriculum back: games now start up to 38 steps before the end (100% of the solution)
+it    10  steps     327,680      921/s  win  94.7% (real start   0.0%)  curriculum 100%  earlier lessons 99%  return    8.97  len    77  ent 0.89
+it    15  steps     491,520      929/s  win  96.1% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    8.89  len    79  ent 0.92
+it    20  steps     655,360      929/s  win  86.6% (real start   0.0%)  curriculum 100%  earlier lessons 95%  return    7.01  len   123  ent 0.83
+it    25  steps     819,200      931/s  win  86.2% (real start   0.0%)  curriculum 100%  earlier lessons 98%  return    6.91  len   126  ent 0.89
+it    30  steps     983,040      933/s  win  94.0% (real start   0.0%)  curriculum 100%  earlier lessons 97%  return    8.35  len    87  ent 0.95
+it    35  steps   1,146,880      931/s  win  87.6% (real start   0.0%)  curriculum 100%  earlier lessons 97%  return    7.23  len   110  ent 0.82
+it    40  steps   1,310,720      932/s  win  90.3% (real start  20.0%)  curriculum 100%  earlier lessons 96%  return    7.86  len   108  ent 0.88
+it    45  steps   1,474,560      928/s  win  94.6% (real start  88.9%)  curriculum 100%  earlier lessons 96%  return    8.28  len    94  ent 0.86
+it    50  steps   1,638,400      931/s  win  91.5% (real start  85.3%)  curriculum 100%  earlier lessons 97%  return    7.85  len    79  ent 0.59
+TEST (256 games from the real start): win 100%, won games take 26 steps (shortest 24, limit 48), died 0%
+PASSED after 1,736,704 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 1,736,704 env steps in 1933s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h00_on_the_step\latest.pt
+[2026-12-04 00:19] ap_h00_on_the_step: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 22 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 21 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 42 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 44 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 43 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 44 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 28 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 28 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 46 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 51 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 51 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 77 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 58 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 58 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 84 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 83 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 105 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 107 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 40 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 45 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 34 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 38 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 51 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 51 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 28 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 29 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 96 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 90 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 88 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 91 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 131 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 130 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 82 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 83 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 77 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 75 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 108 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 114 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 100%, won games take 107 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 104 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 100%, won games take 78 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 100%, won games take 72 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 100%, won games take 118 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 100%, won games take 115 steps, died 0%
+RECHECK tutd3_down_left.txt:   sampled: win 100%, won games take 101 steps, died 0%
+RECHECK tutd3_down_left.txt:   greedy : win 100%, won games take 101 steps, died 0%
+RECHECK tutf4_mixed.txt:   sampled: win 100%, won games take 148 steps, died 0%
+RECHECK tutf4_mixed.txt:   greedy : win 100%, won games take 142 steps, died 0%
+RECHECK tutz_zigzag_tower.txt:   sampled: win 100%, won games take 185 steps, died 0%
+RECHECK tutz_zigzag_tower.txt:   greedy : win 100%, won games take 186 steps, died 0%
+RECHECK tutb0_push_tunnel.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tutb0_push_tunnel.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutb1_box_step.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tutb1_box_step.txt:   greedy : win 100%, won games take 43 steps, died 0%
+RECHECK tutb2_box_drop.txt:   sampled: win 100%, won games take 38 steps, died 0%
+RECHECK tutb2_box_drop.txt:   greedy : win 0%, won games take nan steps, died 0%
+PREVIEW tuth0_hole_drill.txt:   sampled: win 100%, won games take 35 steps, died 0%
+PREVIEW tuth0_hole_drill.txt:   greedy : win 100%, won games take 35 steps, died 0%
+=== ap_h0_hole_drill_v2 (tuth0_hole_drill.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h00_on_the_step\latest.pt ===
+rehearsal: 24 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt, tutb1_box_step.txt, tutb2_box_drop.txt
+reverse curriculum: solution of 48 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h00_on_the_step\latest.pt (trained on tuth00_on_the_step.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tuth0_hole_drill: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_h0_hole_drill_v2   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill_v2\latest.pt
+it     1  steps      32,768      345/s  win  96.8% (real start  76.9%)  curriculum  21%  earlier lessons 52%  return    9.62  len    90  ent 0.60
+curriculum back: games now start up to 20 steps before the end (42% of the solution)
+it     5  steps     163,840      914/s  win  99.0% (real start  98.8%)  curriculum  42%  earlier lessons 98%  return    9.55  len    40  ent 0.65
+TEST (256 games from the real start): win 100%, won games take 36 steps (shortest 27, limit 54), died 0%
+PASSED after 163,840 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 163,840 env steps in 243s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill_v2\latest.pt
+[2026-12-04 00:31] ap_h0_hole_drill_v2: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 22 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 19 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 44 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 43 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 46 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 0%, won games take nan steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 28 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 28 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 46 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 43 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 50 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 48 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 73 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 100%, won games take 74 steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 56 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 57 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 83 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 83 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 103 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 99 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 39 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 45 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 44 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 34 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 35 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 40 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 52 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 51 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 28 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 29 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 96 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 89 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 87 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 86 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 129 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 129 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 74 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 80 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 78 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 83 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 102 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 101 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 100%, won games take 107 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 104 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 100%, won games take 78 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 100%, won games take 71 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 100%, won games take 115 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 100%, won games take 111 steps, died 0%
+RECHECK tutd3_down_left.txt:   sampled: win 100%, won games take 92 steps, died 0%
+RECHECK tutd3_down_left.txt:   greedy : win 100%, won games take 92 steps, died 0%
+RECHECK tutf4_mixed.txt:   sampled: win 100%, won games take 146 steps, died 0%
+RECHECK tutf4_mixed.txt:   greedy : win 100%, won games take 135 steps, died 0%
+RECHECK tutz_zigzag_tower.txt:   sampled: win 100%, won games take 185 steps, died 0%
+RECHECK tutz_zigzag_tower.txt:   greedy : win 100%, won games take 187 steps, died 0%
+RECHECK tutb0_push_tunnel.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tutb0_push_tunnel.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tutb1_box_step.txt:   sampled: win 100%, won games take 53 steps, died 0%
+RECHECK tutb1_box_step.txt:   greedy : win 100%, won games take 48 steps, died 0%
+RECHECK tutb2_box_drop.txt:   sampled: win 98%, won games take 39 steps, died 0%
+RECHECK tutb2_box_drop.txt:   greedy : win 100%, won games take 38 steps, died 0%
+RECHECK tuth00_on_the_step.txt:   sampled: win 100%, won games take 31 steps, died 0%
+RECHECK tuth00_on_the_step.txt:   greedy : win 100%, won games take 28 steps, died 0%
+PREVIEW tuth1_hole_climb.txt:   sampled: win 100%, won games take 41 steps, died 0%
+PREVIEW tuth1_hole_climb.txt:   greedy : win 100%, won games take 29 steps, died 0%
+=== ap_h1_hole_climb_v3 (tuth1_hole_climb.txt) from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill_v2\latest.pt ===
+rehearsal: 24 earlier lessons in 512 of 1024 games: tut0b_two_floors.txt, tut3_fires.txt, tut4_button.txt, tut5_lever.txt, tut6a_board.txt, tut6b_hold.txt, tut6_elevator.txt, tutg3_gems_behind.txt, tutg4_gems_fire.txt, tutz1_two_floors_zigzag.txt, tutf2_zigzag_left.txt, tutz2_three_floors_zigzag.txt, tutd2_down.txt, tutd2_down_left.txt, tutd3_down.txt, tutf3_same_side.txt, tutf3_same_side_left.txt, tutf3_zigzag_left.txt, tutd3_down_left.txt, tutf4_mixed.txt, tutz_zigzag_tower.txt, tutb0_push_tunnel.txt, tutb1_box_step.txt, tutb2_box_drop.txt
+reverse curriculum: solution of 48 steps; games start up to 10 steps before the end
+network initialised from c:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h0_hole_drill_v2\latest.pt (trained on tuth0_hole_drill.txt)
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+training shared on tuth1_hole_climb: 1024 envs x 32 steps per update, device cuda, 611,927 parameters
+logs: C:\Users\lovel\Desktop\fireboy-watergirl-marl\runs\ap_h1_hole_climb_v3   checkpoint: C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h1_hole_climb_v3\latest.pt
+it     1  steps      32,768      346/s  win  95.6% (real start  25.0%)  curriculum  21%  earlier lessons 56%  return    9.45  len   108  ent 0.70
+curriculum back: games now start up to 20 steps before the end (42% of the solution)
+it     5  steps     163,840      913/s  win  98.6% (real start  94.2%)  curriculum  42%  earlier lessons 97%  return    9.38  len    39  ent 0.63
+curriculum back: games now start up to 30 steps before the end (62% of the solution)
+TEST (256 games from the real start): win 100%, won games take 45 steps (shortest 27, limit 54), died 0%
+PASSED after 196,608 steps
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+done: 196,608 env steps in 294s; checkpoint C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\ap_h1_hole_climb_v3\latest.pt
+[2026-12-04 00:43] ap_h1_hole_climb_v3: PASSED
+RECHECK tut0a_doors_middle.txt:   sampled: win 100%, won games take 23 steps, died 0%
+RECHECK tut0a_doors_middle.txt:   greedy : win 100%, won games take 19 steps, died 0%
+RECHECK tut0b_two_floors.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tut0b_two_floors.txt:   greedy : win 100%, won games take 39 steps, died 0%
+RECHECK tut1_walk.txt:   sampled: win 100%, won games take 44 steps, died 0%
+RECHECK tut1_walk.txt:   greedy : win 100%, won games take 44 steps, died 0%
+RECHECK tut2_jumps.txt:   sampled: win 100%, won games take 42 steps, died 0%
+RECHECK tut2_jumps.txt:   greedy : win 100%, won games take 48 steps, died 0%
+RECHECK tut3_fires.txt:   sampled: win 100%, won games take 29 steps, died 0%
+RECHECK tut3_fires.txt:   greedy : win 100%, won games take 28 steps, died 0%
+RECHECK tut4_button.txt:   sampled: win 100%, won games take 53 steps, died 0%
+RECHECK tut4_button.txt:   greedy : win 100%, won games take 48 steps, died 0%
+RECHECK tut5_lever.txt:   sampled: win 100%, won games take 51 steps, died 0%
+RECHECK tut5_lever.txt:   greedy : win 100%, won games take 50 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   sampled: win 100%, won games take 81 steps, died 0%
+RECHECK tut6a0_walk_on.txt:   greedy : win 100%, won games take 266 steps, died 0%
+RECHECK tut6a_board.txt:   sampled: win 100%, won games take 58 steps, died 0%
+RECHECK tut6a_board.txt:   greedy : win 100%, won games take 58 steps, died 0%
+RECHECK tut6b_hold.txt:   sampled: win 100%, won games take 84 steps, died 0%
+RECHECK tut6b_hold.txt:   greedy : win 100%, won games take 84 steps, died 0%
+RECHECK tut6_elevator.txt:   sampled: win 100%, won games take 105 steps, died 0%
+RECHECK tut6_elevator.txt:   greedy : win 100%, won games take 106 steps, died 0%
+RECHECK tutg1_gems_path.txt:   sampled: win 100%, won games take 43 steps, died 0%
+RECHECK tutg1_gems_path.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   sampled: win 100%, won games take 48 steps, died 0%
+RECHECK tutg2_gems_jump.txt:   greedy : win 100%, won games take 45 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   sampled: win 100%, won games take 36 steps, died 0%
+RECHECK tutg3a_gem_one_back.txt:   greedy : win 100%, won games take 33 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   sampled: win 100%, won games take 40 steps, died 0%
+RECHECK tutg3b_gem_three_back.txt:   greedy : win 100%, won games take 42 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   sampled: win 100%, won games take 52 steps, died 0%
+RECHECK tutg3_gems_behind.txt:   greedy : win 100%, won games take 51 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   sampled: win 100%, won games take 29 steps, died 0%
+RECHECK tutg4_gems_fire.txt:   greedy : win 100%, won games take 29 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   sampled: win 100%, won games take 100 steps, died 0%
+RECHECK tutz1_two_floors_zigzag.txt:   greedy : win 100%, won games take 89 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   sampled: win 100%, won games take 97 steps, died 0%
+RECHECK tutf2_zigzag_left.txt:   greedy : win 100%, won games take 92 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   sampled: win 100%, won games take 130 steps, died 0%
+RECHECK tutz2_three_floors_zigzag.txt:   greedy : win 100%, won games take 126 steps, died 0%
+RECHECK tutd2_down.txt:   sampled: win 100%, won games take 80 steps, died 0%
+RECHECK tutd2_down.txt:   greedy : win 100%, won games take 82 steps, died 0%
+RECHECK tutd2_down_left.txt:   sampled: win 100%, won games take 79 steps, died 0%
+RECHECK tutd2_down_left.txt:   greedy : win 100%, won games take 84 steps, died 0%
+RECHECK tutd3_down.txt:   sampled: win 100%, won games take 112 steps, died 0%
+RECHECK tutd3_down.txt:   greedy : win 100%, won games take 111 steps, died 0%
+RECHECK tutf3_same_side.txt:   sampled: win 100%, won games take 110 steps, died 0%
+RECHECK tutf3_same_side.txt:   greedy : win 100%, won games take 111 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   sampled: win 100%, won games take 80 steps, died 0%
+RECHECK tutf3_same_side_left.txt:   greedy : win 100%, won games take 72 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   sampled: win 100%, won games take 119 steps, died 0%
+RECHECK tutf3_zigzag_left.txt:   greedy : win 100%, won games take 118 steps, died 0%
+RECHECK tutd3_down_left.txt:   sampled: win 100%, won games take 101 steps, died 0%
+RECHECK tutd3_down_left.txt:   greedy : win 100%, won games take 101 steps, died 0%
+RECHECK tutf4_mixed.txt:   sampled: win 100%, won games take 157 steps, died 0%
+RECHECK tutf4_mixed.txt:   greedy : win 100%, won games take 147 steps, died 0%
