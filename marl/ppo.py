@@ -173,7 +173,9 @@ def build(cfg: PPOConfig, device: torch.device, n_envs: int):
     extra = [_load_level(f) for f in rehearsal_files(cfg)]
     if extra and n_envs >= 4 * (len(extra) + 1):
         n_main = max(1, round(n_envs * (1 - cfg.rehearse_share)))
-        sizes = [n_main] + [len(c) for c in torch.arange(n_envs - n_main).chunk(len(extra))]
+        # tensor_split gives exactly len(extra) parts (chunk() can give fewer and silently drop the last
+        # lessons: 512 games over 28 lessons came out as 27 groups)
+        sizes = [n_main] + [len(c) for c in torch.arange(n_envs - n_main).tensor_split(len(extra))]
         games = [GridGame(lv, n, device, cfg.max_steps, rw) for lv, n in zip([level] + extra, sizes)]
         games[0].random_start, games[0].random_door = cfg.random_start, cfg.random_door
         for g in games[1:]:

@@ -79,6 +79,18 @@ def test_rehearsal_games_use_their_own_level_layout():
     assert not torch.allclose(lg0, lg2)
 
 
+def test_every_rehearsed_lesson_gets_games():
+    """512 games over 28 lessons: chunk() made 27 groups and dropped the last lesson; the live window
+    (which builds all 28) then crashed on the size mismatch."""
+    files = sorted(p.name for p in (Path(__file__).resolve().parent.parent / "levels").glob("tut*.txt"))
+    files = [f for f in files if f != "tut2_jumps.txt"][:28]
+    cfg = PPOConfig(level_file="tut2_jumps.txt", rehearse=",".join(files), rehearse_share=0.5)
+    _, env, pol = build(cfg, torch.device("cpu"), 1024)
+    _, _, viewer_pol = build(cfg, torch.device("cpu"), 1)
+    assert len(env.games) == 29 and all(g.n > 0 for g in env.games) and env.n == 1024
+    assert pol.static.shape == viewer_pol.static.shape
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

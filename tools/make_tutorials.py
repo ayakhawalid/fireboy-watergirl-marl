@@ -322,6 +322,69 @@ def tuth1_hole_climb():
     return g
 
 
+def _hole_room(ceil, hole, step, starts, doors, solid_below=True):
+    """The H0 drill anywhere on the map: a ceiling on row `ceil` with a 2-wide hole at columns
+    hole, hole+1, the floor 4 rows lower (heroes stand on row ceil+3) and a fixed step at column `step`
+    next to the hole. Doors on top of the ceiling (row ceil-1)."""
+    g = [[0] * COLS for _ in range(ROWS)]
+    for c in range(COLS):
+        if c not in (hole, hole + 1):
+            g[ceil][c] = F
+        g[ceil + 4][c] = F
+    if solid_below:
+        for r in range(ceil + 5, ROWS):
+            g[r] = [F] * COLS
+    g[ceil + 3][step] = F
+    (g[ceil + 3][starts[0]], g[ceil + 3][starts[1]]) = PS, DS
+    (g[ceil - 1][doors[0]], g[ceil - 1][doors[1]]) = PD, DD
+    return g
+
+
+# H00/H0/H1 always have the hole at columns 3-4 (step at 5). The same climb with the hole elsewhere
+# (other columns, other rows, mirrored), so the climb is tied to seeing a hole, not to one spot.
+def tuth2_hole_right():
+    return _mirror(tuth0_hole_drill())  # hole at 24-25, step at 23: jump-right, then left at the top
+
+
+def tuth2_hole_middle():
+    return _hole_room(3, 13, 15, (21, 23), (4, 6))
+
+
+def tuth2_hole_low():
+    return _hole_room(20, 3, 5, (10, 12), (20, 22), solid_below=False)  # open map above, bottom rows
+
+
+def tuth2_hole_low_right():
+    return _hole_room(20, 20, 19, (6, 8), (5, 7), solid_below=False)  # step LEFT of the hole
+
+
+def _level1_until(pink, dude):
+    """Level 1 exactly, but the doors stand where the solver's route has the heroes at some step, so the
+    lesson is level 1's first part. Level 1's own training starts games along the route from the end
+    backwards and never got past the box section (60 steps before the end), so the first 190 steps
+    of the 248 were never practised: from the real start the heroes hopped in place."""
+    from fbwg.level import load_level
+    g = [list(row) for row in load_level(C.LEVELS_DIR / "01.txt")]
+    for row in g:
+        for c, v in enumerate(row):
+            if v in (PD, DD):
+                row[c] = 0
+    (g[pink[0]][pink[1]], g[dude[0]][dude[1]]) = PD, DD
+    return g
+
+
+def tutl1a_bottom():
+    return _level1_until((17, 24), (17, 21))  # route step 63: along the bottom, over the fires, up the stairs
+
+
+def tutl1b_lever():
+    return _level1_until((16, 10), (15, 6))  # step 93: back left on the second floor, the lever
+
+
+def tutl1c_platforms():
+    return _level1_until((6, 23), (11, 25))  # step 162: the platforms and the button, before the box
+
+
 def tutb1_box_step():
     """The doors are on a ledge 4 tiles up; a jump reaches only 3. Push the box against the ledge,
     stand on it, jump up. (Level 1 needs a box as a step.)"""
@@ -480,6 +543,13 @@ LESSONS = {
     "tuth0_hole_drill.txt": (tuth0_hole_drill, False),
     "tuth1_hole_climb.txt": (tuth1_hole_climb, False),
     "tutb3_box_to_hole.txt": (tutb3_box_to_hole, False),
+    "tuth2_hole_right.txt": (tuth2_hole_right, False),
+    "tuth2_hole_middle.txt": (tuth2_hole_middle, False),
+    "tuth2_hole_low.txt": (tuth2_hole_low, False),
+    "tuth2_hole_low_right.txt": (tuth2_hole_low_right, False),
+    "tutl1a_bottom.txt": (tutl1a_bottom, False),
+    "tutl1b_lever.txt": (tutl1b_lever, False),
+    "tutl1c_platforms.txt": (tutl1c_platforms, False),
     "tutg1_gems_path.txt": (tutg1_gems_path, False),
     "tutg2_gems_jump.txt": (tutg2_gems_jump, False),
     "tutg3a_gem_one_back.txt": (tutg3a_gem_one_back, False),
