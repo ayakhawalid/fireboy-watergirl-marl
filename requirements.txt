@@ -1,2 +1,3 @@
 pygame>=2.5  # on Python 3.14, use pygame-ce instead if pygame does not install
 torch>=2.2  # for the grid version and training; GPU build: see README
+numpy  # torch warns at start-up without it

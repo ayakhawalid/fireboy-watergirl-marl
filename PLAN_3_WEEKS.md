@@ -2,13 +2,64 @@
 
 **Team:** Boshra, Aya, Firas, Mohamed
 **Course:** Reinforcement Learning, University of Haifa (Prof. Teddy Lazebnik)
-**Final submission:** Sunday 21 December 2026 (report, code, presentation)
+**Final submission:** Thursday 31 December 2026 (report, code, presentation). Decided on 8 Dec; the
+dates in the week tables below were planned for 21 December and are now early targets.
 
 This plan replaces the 7-week timeline in `PROJECT_PLAN.md` §6. Everything else in
 `PROJECT_PLAN.md` (goal, formal definition, methods, experiments) still applies.
 
 **Main target: the physics version. Backup: the grid version** (the lecturer
 approved the grid version, so it is always a safe result).
+
+---
+
+## Decision (8 Dec): how we train the 3 methods for E1
+
+**All training runs on JCS's PC, the same way shared PPO was trained.** That means the
+same lessons, rehearsal, recheck and repair (90% rule), reverse curriculum on the big
+levels, and level 1 in pieces.
+
+**Why on one PC:** it is the only team computer with an NVIDIA GPU. On Aya's laptop
+(Intel graphics only) a test run reached about 180 steps per second on the CPU, against
+about 4,200 on the GPU. That is about 23 times slower: a 2-day run would take about 6 weeks.
+
+**Fair comparison rule:** all three methods go through **the same final course, with the
+same code (same git commit) and the same settings**. Only `--algo` differs. This includes the
+lesson order, step limits, number of repair rounds and reward settings. No method gets extra
+tuning or extra repairs. If a method still fails, that is a result for the report.
+
+The existing shared PPO run does **not** count as the same course. It changed while it
+ran: lessons were added, bugs were fixed, and platforms were allowed to move through walls
+for level 2.
+
+| Task | Owner | What | Done when | Target |
+|---|---|---|---|---|
+| T23 | **JCS** | **One course script** for the whole course, from lesson 1 to level 2, starting from an untrained network (no start checkpoint). It takes `--algo shared/ippo/mappo`, has no hard-coded folder path (now `c:/Users/lovel/...` in `tools/autopilot_backup/autopilot.py`), keeps the recheck/repair rules, and writes the git commit and all settings at the top of its log. It also **counts training steps for sample efficiency** (see below) | A short trial run starts correctly for all three methods | 9 Dec |
+| T24 | **JCS** | **IPPO**: the full course with the T23 script | Final test done (see below) | 9–11 Dec |
+| T25 | **JCS** | **MAPPO**: the full course with the T23 script | Final test done | 11–13 Dec |
+| T26 | **JCS** | **Shared PPO again**, with the T23 script. It runs **last**: if time runs out, we use the existing run and write in the report that it was trained with an earlier version of the course | Final test done | 13–15 Dec |
+
+IPPO and MAPPO have two networks, so they may be slower. Expect the dates to slip by 1–2 days.
+
+**For every method:**
+- **Final test:** `python train.py --test <checkpoint> --level-file 01.txt --eval-games 256`, and
+  the same for `02.txt`. Games start from the real start; report sampled and greedy win rate,
+  steps per won game and death rate.
+- **Sample efficiency** (a metric promised to the lecturer: how much training a method needs). The T23
+  script keeps a running total of training steps over **every** run of the course, including repairs
+  and consolidations. In one summary file per method (for example `runs/course_<algo>_summary.csv`), it
+  writes one line per lesson or level: name, steps used for it (repairs included), running total
+  so far, and whether it passed. The key numbers for the report are **total steps until level 1 is
+  passed** and **total steps until level 2 is passed**.
+- **Keep** `runs/*/log.csv` of every lesson (for the learning curves) and the final checkpoints.
+- **Share** the final checkpoints with the team (zip or GitHub release), for the demo videos.
+
+**Keep the old shared PPO run** (`BEST_level1_consolidated`, `BEST_level2_consolidated`). With T26
+it gives two shared PPO runs, which shows how much results vary between runs. Each method is
+otherwise trained once (one seed); that goes into the report's limitations.
+
+**Report (honesty):** the reverse curriculum starts training games at points along the solver's
+route. The report must say this, and that every final test starts from the real start with no help.
 
 ---
 

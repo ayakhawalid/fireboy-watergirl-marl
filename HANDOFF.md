@@ -1,5 +1,10 @@
 # Handoff: continue training the grid agents
 
+> **Update 2026-12-08 (team decision, from Aya):** levels 1 and 2 are beaten with shared PPO. The next
+> training work is the 3-method comparison, all on this PC: tasks **T23–T26** in the section
+> "Decision (8 Dec)" of `PLAN_3_WEEKS.md`. Read that section first. Order: course script, then IPPO, then
+> MAPPO, then shared PPO again, all with the same course and settings. Submission is now 31 Dec 2026.
+
 **To the next agent:** the user wants you to **continue the training**. It was paused by the user on
 2026-12-07 at 21:18. Read this file, then `CLAUDE.md`, then resume with the command in "How to resume".
 Report what you see to the user before changing the plan.
