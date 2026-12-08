@@ -28,7 +28,7 @@ approved the grid version, so it is always a safe result).
 | Task | Owner | What | Done when |
 |---|---|---|---|
 | T05 | **Mohamed** | Physics RL environment: a wrapper around `fbwg/world.py` with the same interface as the grid game (`reset`, `step`, observations, team reward). Two action modes: small steps (keys held 8 ticks) and tile-sized macro-actions (walk one tile, jump). Several copies in parallel on the CPU | A random agent plays 1,000 physics episodes without errors; speed measured (steps per second) |
-| T06 | **Aya** | First real training on the grid: shared PPO on level 1 for about 1 hour; tune the reward shaping until the win rate goes above 0 | Learning curve goes up; first wins on the grid |
+| T06 ✅ done | **Aya** | First real training on the grid: shared PPO on level 1 for about 1 hour; tune the reward shaping until the win rate goes above 0 | Learning curve goes up; first wins on the grid |
 | T07 | **Aya** | Experiment tools: config files (`experiments/configs/*.yaml`), a run script with fixed seeds, an evaluation script (100 greedy episodes: success rate, return, length, deaths) | One command trains and evaluates a config |
 | T08 | **Boshra** | Levels in the level editor: (a) a "solo" version of level 1 that each hero can finish alone (for E6); (b) **tutorial lessons**, one game skill each, same 25×29 size as level 1 (see the list below). Check every level with F7 in the editor or `python -m fbwg.solver` | Solo level + 6 lessons saved; solver confirms solo = one hero can finish, each lesson = solvable |
 

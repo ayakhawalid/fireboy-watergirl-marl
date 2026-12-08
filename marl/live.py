@@ -401,19 +401,22 @@ class LiveView:
 
 def frame_from_env(env: GridGame, k: int = MOSAIC_MAX) -> dict:
     """Small, picklable snapshot of the training games for one frame: hero
-    positions of all games (swarm), details of the first k games (mosaic) and
-    the full state of game 0."""
-    k = min(k, env.n)
-    if env.fp_plat.numel():
+    positions of all games of the lesson (swarm; rehearsed lessons are not shown), details of the
+    first k games (mosaic) and the full state of game 0."""
+    n0 = env.counts[0]  # the lesson's own games come first
+    lv = env.level
+    k = min(k, n0)
+    if lv.platforms:
         fr, fc = env.plat_cells()
-        plats = [list(zip(a, b)) for a, b in zip(fr[:k].tolist(), fc[:k].tolist())]
+        F0 = int(env.fp_valid[0].sum())
+        plats = [list(zip(a, b)) for a, b in zip(fr[:k, :F0].tolist(), fc[:k, :F0].tolist())]
     else:
         plats = [[] for _ in range(k)]
     return {
-        "n": env.n,
-        "pos": env.pos.tolist(),
-        "door": env.at_door.tolist(),
-        "box": env.box[:k].tolist(),
+        "n": n0,
+        "pos": env.pos[:n0].tolist(),
+        "door": env.at_door[:n0].tolist(),
+        "box": env.box[:k, :len(lv.boxes)].tolist(),
         "plats": plats,
         "gems": env.gem[:k].nonzero().tolist(),
         "owner": env.gem_owner.tolist(),

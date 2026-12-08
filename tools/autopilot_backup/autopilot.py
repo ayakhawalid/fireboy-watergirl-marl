@@ -118,6 +118,8 @@ def passed_in(log_path: Path, run_name: str) -> bool:
     for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines():
         if line.startswith(f"=== {run_name} ("):
             seen, ok = True, False
+        elif line.startswith("=== ") and " (" in line and " from " in line:
+            seen = False  # another run's section: its PASSED line is not ours (a failed try 1 looked passed)
         elif seen and line.startswith("PASSED"):
             ok = True
     return ok

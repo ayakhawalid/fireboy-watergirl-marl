@@ -65,10 +65,10 @@ def test_rehearsal_games_use_their_own_level_layout():
     dev = torch.device("cpu")
     cfg = PPOConfig(level_file="tut2_jumps.txt", rehearse="tut0a_doors_middle.txt,tut1_walk.txt", rehearse_share=0.5)
     level, env, pol = build(cfg, dev, 16)
-    assert isinstance(env, MultiGame) and env.n == 16 and env.games[0].n == 8
+    assert isinstance(env, MultiGame) and env.n == 16 and env.counts[0] == 8
     assert pol.static.shape[0] == 3  # lesson + 2 rehearsed levels
-    for k, g in enumerate(env.games):
-        assert torch.equal(pol.static[k], g.static_obs())
+    for k in range(env.n_levels):
+        assert torch.equal(pol.static[k], env.static_obs(k))
     maps, vec = env.obs()
     a, _, _ = pol.act_env(maps, vec, lvl=env.level_ids)
     r, d, info = env.step(a)
@@ -87,7 +87,7 @@ def test_every_rehearsed_lesson_gets_games():
     cfg = PPOConfig(level_file="tut2_jumps.txt", rehearse=",".join(files), rehearse_share=0.5)
     _, env, pol = build(cfg, torch.device("cpu"), 1024)
     _, _, viewer_pol = build(cfg, torch.device("cpu"), 1)
-    assert len(env.games) == 29 and all(g.n > 0 for g in env.games) and env.n == 1024
+    assert env.n_levels == 29 and all(c > 0 for c in env.counts) and env.n == 1024
     assert pol.static.shape == viewer_pol.static.shape
 
 

@@ -485,3 +485,15 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("ok", name)
+
+
+def test_platform_moves_through_walls_like_the_physics_version():
+    """Level 2's elevator rises into the floor above it while its button is held (the physics
+    platforms ignore tiles); the grid used to stop it there, which made level 2 unsolvable."""
+    lv = GridLevel.from_index(1)
+    g = GridGame(lv, 1, torch.device("cpu"), 1000, auto_reset=False)
+    k = [i for i, p in enumerate(lv.platforms) if p.vertical][0]
+    g.pos[0, 0] = torch.tensor([16, 17])  # pink on the button of the elevator (id 1)
+    for _ in range(20):
+        g.step(torch.zeros(1, 2, dtype=torch.long))
+    assert int(g.pl_off[0, k]) == lv.platforms[k].away == -3

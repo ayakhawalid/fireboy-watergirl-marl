@@ -125,40 +125,18 @@ def rehearsal_files(cfg: PPOConfig) -> list[str]:
     return [f for f in cfg.rehearse.split(",") if f and f != cfg.level_file]
 
 
-class MultiGame:
-    """Several GridGames (the lesson first, then the rehearsed ones) behind the GridGame interface
-    the training loop uses. level_ids says which level each game is (index into policy.static)."""
+class MultiGame(GridGame):
+    """The lesson first, then the rehearsed ones, as ONE batched GridGame (see GridGame: every level's
+    tables are stored per game). level_ids says which level each game is (index into policy.static).
+    Before, each lesson was its own GridGame and they were stepped one after another: one CPU core spent
+    its time sending 39 rounds of tiny GPU jobs per step and the GPU sat at ~13%."""
 
-    def __init__(self, games: list):
-        self.games = games
-        self.n = sum(g.n for g in games)
-        self.H, self.W = games[0].H, games[0].W
-        self.dev = games[0].dev
-        self.level_ids = torch.cat([torch.full((g.n,), k, dtype=torch.long, device=self.dev)
-                                    for k, g in enumerate(games)])
-        self.cuts = [g.n for g in games]
-
-    def static_obs(self):
-        return torch.stack([g.static_obs() for g in self.games])
-
-    def reset(self):
-        for g in self.games:
-            g.reset()
+    @property
+    def level_ids(self) -> torch.Tensor:
+        return self.lvl
 
     def desync(self, max_steps: int):
-        for g in self.games:
-            g.t[:] = torch.randint(0, max_steps, (g.n,), device=self.dev)
-
-    def obs(self):
-        parts = [g.obs() for g in self.games]
-        return torch.cat([m for m, _ in parts]), torch.cat([v for _, v in parts])
-
-    def step(self, actions):
-        outs = [g.step(a) for g, a in zip(self.games, actions.split(self.cuts))]
-        info = {k: torch.cat([o[2][k] for o in outs]) for k in outs[0][2]}
-        info["start_idx"] = torch.where(self.level_ids > 0, torch.full_like(info["start_idx"], -3),
-                                        info["start_idx"])
-        return torch.cat([o[0] for o in outs]), torch.cat([o[1] for o in outs]), info
+        self.t[:] = torch.randint(0, max_steps, (self.n,), device=self.dev)
 
 
 def build(cfg: PPOConfig, device: torch.device, n_envs: int):
@@ -176,14 +154,13 @@ def build(cfg: PPOConfig, device: torch.device, n_envs: int):
         # tensor_split gives exactly len(extra) parts (chunk() can give fewer and silently drop the last
         # lessons: 512 games over 28 lessons came out as 27 groups)
         sizes = [n_main] + [len(c) for c in torch.arange(n_envs - n_main).tensor_split(len(extra))]
-        games = [GridGame(lv, n, device, cfg.max_steps, rw) for lv, n in zip([level] + extra, sizes)]
-        games[0].random_start, games[0].random_door = cfg.random_start, cfg.random_door
-        for g in games[1:]:
+        env = MultiGame([level] + extra, sizes, device, cfg.max_steps, rw)
+        env.set_random(0, cfg.random_start, cfg.random_door)
+        for k in range(1, env.n_levels):
             # rehearsed lessons keep the usual amount of random starts / moved doors: a lesson that
             # randomises heavily (e.g. the multi-floor ones) should not change the old lessons' task
-            g.random_start, g.random_door = min(cfg.random_start, 0.3), min(cfg.random_door, 0.5)
-        env = MultiGame(games)
-        static = env.static_obs()
+            env.set_random(k, min(cfg.random_start, 0.3), min(cfg.random_door, 0.5))
+        static = env.static_obs_all()
     else:
         env = GridGame(level, n_envs, device, cfg.max_steps, rw)
         env.random_start = cfg.random_start
@@ -191,21 +168,22 @@ def build(cfg: PPOConfig, device: torch.device, n_envs: int):
         static = torch.stack([env.static_obs()]
                              + [GridGame(lv, 1, device, cfg.max_steps).static_obs() for lv in extra])
     if cfg.box_shaping and n_envs > 1:
-        for g in (env.games if isinstance(env, MultiGame) else [env]):
-            set_box_target(g)
+        for k in range(env.n_levels):
+            set_box_target(env, k)
     policy = MultiAgentPolicy(cfg.algo, static, len(DYN_CHANNELS), len(VEC_FEATURES), N_ACTIONS,
                               cfg.hidden).to(device)
     return level, env, policy
 
 
-def set_box_target(game: GridGame) -> None:
-    """Box target = where the level's (cached) solver solution leaves each box."""
-    if not game.level.boxes:
+def set_box_target(game: GridGame, k: int = 0) -> None:
+    """Box target of levels[k] = where the level's (cached) solver solution leaves each box."""
+    level = game.levels[k]
+    if not level.boxes:
         return
     from .curriculum import solution_for, solution_states
 
-    acts = solution_for(game.level, log=lambda *a: None)
-    game.box_target = solution_states(game.level, acts, game.dev)["box"][-1].clone()
+    acts = solution_for(level, log=lambda *a: None)
+    game.set_box_target(k, solution_states(level, acts, game.dev)["box"][-1].clone())
 
 
 def save_checkpoint(path: Path, policy, opt, cfg: PPOConfig, it: int, env_steps: int, extra=None) -> None:
@@ -318,10 +296,10 @@ def train(cfg: PPOConfig, view: bool = True, resume: str | None = None, log=prin
     dev = pick_device(cfg.device)
     amp = cfg.amp and dev.type == "cuda"
     level, env, policy = build(cfg, dev, cfg.envs)
-    main = env.games[0] if isinstance(env, MultiGame) else env  # the lesson's own games
+    main = env  # the curriculum's start bank only applies to the lesson's own games (levels[0])
     lvl_ids = env.level_ids if isinstance(env, MultiGame) else None
     if lvl_ids is not None:
-        log(f"rehearsal: {len(env.games) - 1} earlier lessons in {env.n - main.n} of {env.n} games: "
+        log(f"rehearsal: {env.n_levels - 1} earlier lessons in {env.n - env.counts[0]} of {env.n} games: "
             + ", ".join(rehearsal_files(cfg)))
     opt = torch.optim.Adam(policy.parameters(), lr=cfg.lr, eps=1e-5)
     scaler = torch.amp.GradScaler("cuda", enabled=amp)

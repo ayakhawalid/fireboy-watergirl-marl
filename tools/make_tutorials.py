@@ -358,6 +358,64 @@ def tuth2_hole_low_right():
     return _hole_room(20, 20, 19, (6, 8), (5, 7), solid_below=False)  # step LEFT of the hole
 
 
+def tuth3_hole_too_high():
+    """Contrast to the H lessons: the heroes start on a block right under a 5-wide hole in the ceiling,
+    but the hole is 7 rows up (a jump rises 3), so jumping under it goes nowhere. The way up is to the
+    right: off the block, up three steps, onto the ceiling. Level 2 (2026-12-08): from the middle block
+    the heroes hopped under the unreachable hole in the top floor instead of jumping right onto the swing."""
+    g = [[0] * COLS for _ in range(ROWS)]
+    for c in range(COLS):
+        if not 11 <= c <= 15 and c <= 24:
+            g[10][c] = F  # ceiling, hole at 11-15, open at 25-28
+        g[20][c] = F
+    for r in range(21, ROWS):
+        g[r] = [F] * COLS
+    for c in range(11, 16):
+        g[18][c] = g[19][c] = F  # the block (heroes stand on row 17)
+    for r, cs in ((17, (19, 20)), (14, (22, 23)), (12, (25, 26))):
+        for c in cs:
+            g[r][c] = F  # steps up to the ceiling's right end
+    (g[17][12], g[17][14]) = PS, DS
+    (g[9][19], g[9][21]) = PD, DD
+    return g
+
+
+def tuth3_hole_too_high_left():
+    return _mirror(tuth3_hole_too_high())
+
+
+def _level_until(file, pink, dude):
+    """A real level exactly, but with the doors where the solver's route has the heroes at some step."""
+    from fbwg.level import load_level
+    g = [list(row) for row in load_level(C.LEVELS_DIR / file)]
+    for row in g:
+        for c, v in enumerate(row):
+            if v in (PD, DD):
+                row[c] = 0
+    (g[pink[0]][pink[1]], g[dude[0]][dude[1]]) = PD, DD
+    return g
+
+
+# Level 2 in pieces (2026-12-08), as level 1: its reverse curriculum swung between 29% and 63% and from the
+# middle block (route step 120) the heroes hopped under the top floor's unreachable hole. The walking-distance
+# shaping assumes each hero alone with platforms at rest, and alone neither can reach its door on level 2,
+# so in the middle of the level the shaping points nowhere; with doors moved along the route it does.
+def tutl2a_right():
+    return _level_until("02.txt", (16, 23), (16, 21))  # step 61: over the crossed fires, up the right side
+
+
+def tutl2b_gate():
+    return _level_until("02.txt", (16, 4), (16, 10))  # step 91: through the elevator gate (button 1)
+
+
+def tutl2c_block():
+    return _level_until("02.txt", (10, 12), (9, 5))  # step 120: up the left side, onto the block and swing
+
+
+def tutl2d_stairs():
+    return _level_until("02.txt", (4, 24), (3, 23))  # step 166: block -> right swing -> stairs to the top
+
+
 def _level1_until(pink, dude):
     """Level 1 exactly, but the doors stand where the solver's route has the heroes at some step, so the
     lesson is level 1's first part. Level 1's own training starts games along the route from the end
@@ -547,6 +605,12 @@ LESSONS = {
     "tuth2_hole_middle.txt": (tuth2_hole_middle, False),
     "tuth2_hole_low.txt": (tuth2_hole_low, False),
     "tuth2_hole_low_right.txt": (tuth2_hole_low_right, False),
+    "tuth3_hole_too_high.txt": (tuth3_hole_too_high, False),
+    "tuth3_hole_too_high_left.txt": (tuth3_hole_too_high_left, False),
+    "tutl2a_right.txt": (tutl2a_right, False),
+    "tutl2b_gate.txt": (tutl2b_gate, False),
+    "tutl2c_block.txt": (tutl2c_block, False),
+    "tutl2d_stairs.txt": (tutl2d_stairs, False),
     "tutl1a_bottom.txt": (tutl1a_bottom, False),
     "tutl1b_lever.txt": (tutl1b_lever, False),
     "tutl1c_platforms.txt": (tutl1c_platforms, False),

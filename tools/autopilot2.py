@@ -33,6 +33,16 @@ sys.path.insert(0, str(HERE / "autopilot_backup"))
 import autopilot as ap  # noqa: E402  (train / test / recheck / consolidate helpers)
 
 ap.LOG = HERE / "autopilot2.log"
+
+# Speed (2026-12-07): the GPU was ~13% busy, one CPU core at 99% (the game sends many tiny GPU jobs per
+# lesson). More games per job: 1024x32 -> 602 steps/s, 2048x16 -> 1120, 4096x8 -> 1736, 8192x8 -> 2200.
+# 4096 games x 8 steps keeps 32,768 steps per update (as before), so learning per step is unchanged.
+# Then (23:30) the batched engine (all lessons in ONE GridGame, fbwg/grid.py): 4096x8 -> ~4,200 steps/s.
+SPEED = ["--envs", "4096", "--rollout", "8"]
+_train = ap.train
+ap.train = lambda run, file, steps, flags, init, rehearse, extra=None: _train(run, file, steps, flags + SPEED, init,
+                                                                             rehearse, extra)
+ap.COMMON = ap.COMMON + SPEED  # consolidations
 LOG = ap.LOG
 PROJECT, ckpt, passed_in, MAX_TRIES = ap.PROJECT, ap.ckpt, ap.passed_in, ap.MAX_TRIES
 COMMON, FLOOR4 = ap.COMMON, ap.FLOOR4
@@ -80,6 +90,20 @@ def run_lesson(name: str, file: str, steps: int, flags: list[str], prev: Path, d
     for attempt in range(1, MAX_TRIES + 1):
         run = f"ap2_{name}" if attempt == 1 else f"ap2_{name}_try{attempt}"
         extra = [] if attempt == 1 else ["--ent-coef", "0.02"]
+        # carry on where the last run of this lesson got to (a failed try or a pause), instead of
+        # walking the reverse curriculum back from 10 steps again: L1c needed 10M steps to reach 74%
+        last = last_progress(name)
+        if last:
+            src, window = last
+            extra += ["--curriculum-start", str(max(10, window - 10))]
+            if src.stat().st_mtime > brain.stat().st_mtime:  # the given brain is older: use the newer one
+                keep = PROJECT / "checkpoints" / f"{src.parent.name}_resume" / "latest.pt"
+                keep.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, keep)
+                brain = keep
+                log(f"{run}: continuing from {src.parent.name} (curriculum had reached {window} steps)")
+            else:  # e.g. a fix lesson was trained on top of that run's brain: keep it, keep the curriculum
+                log(f"{run}: from {brain.parent.name}, curriculum from {window} steps (as {src.parent.name})")
         ok = ap.train(run, file, int(steps * (1 + 0.5 * (attempt - 1))), flags, brain, rehearse, extra)
         if ckpt(run).exists():
             brain = ckpt(run)
@@ -88,6 +112,21 @@ def run_lesson(name: str, file: str, steps: int, flags: list[str], prev: Path, d
     if not ok:
         log(f"!!! {name} did not pass after {MAX_TRIES} tries; continuing with its last brain {brain}")
     return brain, ok
+
+
+def last_progress(name: str) -> tuple[Path, int] | None:
+    """(checkpoint, curriculum window) of the latest run of this lesson that got anywhere, if any."""
+    best, cur_run, window = None, None, 0
+    for line in LOG.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.startswith("=== "):
+            run = line[4:].split(" (", 1)[0]
+            cur_run = run if run == f"ap2_{name}" or run.startswith(f"ap2_{name}_try") else None
+            window = 0
+        elif cur_run and "games now start up to " in line:
+            window = int(line.split("games now start up to ", 1)[1].split()[0])
+            if ckpt(cur_run).exists() and window > 10:
+                best = (ckpt(cur_run), window)
+    return best
 
 
 def flags_for(file: str) -> list[str]:
