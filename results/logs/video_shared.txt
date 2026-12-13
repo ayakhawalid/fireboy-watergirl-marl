@@ -1,0 +1,4 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+01: WON in 172 steps (greedy) -> C:\Users\lovel\Desktop\fireboy-watergirl-marl\videos\FINAL_c_shared\01.mp4
+02: WON in 141 steps (greedy) -> C:\Users\lovel\Desktop\fireboy-watergirl-marl\videos\FINAL_c_shared\02.mp4

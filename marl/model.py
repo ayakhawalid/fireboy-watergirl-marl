@@ -94,15 +94,14 @@ class MultiAgentPolicy(nn.Module):
         x, v, cx, cv = self._inputs(maps, vec, hero, pmaps, pvec, lvl)
         if self.algo != "ippo":
             return self.nets[0](x, v, cx, cv)
-        logits = torch.empty(x.shape[0], self.nets[0].pi.out_features, device=x.device)
-        value = torch.empty(x.shape[0], device=x.device)
-        for h in (0, 1):
-            m = hero == h
-            if bool(m.any()):
-                lg, vl = self.nets[h](x[m], v[m])
-                logits[m] = lg.float()
-                value[m] = vl.float()
-        return logits, value
+        # Both networks see the whole batch and each hero's rows are taken from its own network. Splitting
+        # the batch by hero (x[hero == h]) gave a different batch size in every minibatch, and cuDNN's
+        # benchmark mode re-tuned for each new size: IPPO ran at ~620 steps/s against ~4,500 for shared.
+        # Same outputs and gradients (the other network's rows are not used).
+        lg0, v0 = self.nets[0](x, v)
+        lg1, v1 = self.nets[1](x, v)
+        is1 = (hero == 1)
+        return torch.where(is1[:, None], lg1.float(), lg0.float()), torch.where(is1, v1.float(), v0.float())
 
     def act_env(self, maps, vec, greedy: bool = False, lvl=None):
         """maps (n, 2, C, H, W), vec (n, 2, D) straight from GridGame.obs().
