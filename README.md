@@ -66,6 +66,7 @@ python edit.py                     # level editor: paint tiles, F5/F6 test-play,
 python train.py                    # train shared PPO on level 1 and watch it live
 python train.py --algo ippo        # or: --algo mappo; --no-view for no window
 python train.py --watch checkpoints/<run>/latest.pt   # watch a trained policy
+python experiments/run.py e3 --list   # experiments: train and test every run of experiments/configs/e3.yaml
 python -m fbwg.solver --level 0    # check that a level can be finished in the grid version
 ```
 
@@ -91,6 +92,7 @@ fbwg/
   solver.py    search that checks a grid level can be finished
   editor.py    level editor
 marl/          PPO for the three methods (shared PPO, IPPO, MAPPO) and the live window
+experiments/   run.py and one settings file per experiment (configs/*.yaml)
 levels/        01.txt, 02.txt (from the original game) and your own levels
 res/           graphics, font and sounds (from the original game)
 tests/         headless tests: python tests/test_world.py, python tests/test_grid.py

@@ -1,0 +1,49 @@
+# E3: how much do reward shaping and the reverse curriculum matter?   DRAFT - Aya decides the settings
+#   python experiments/run.py e3
+#
+# 2 x 2 variants, 3 seeds, shared PPO (the fastest to train), on the first piece of level 1.
+# Compare win rates, not mean_return: the return is made of the rewards that E3 switches on and off.
+name: e3
+seeds: [1, 2, 3]
+algos: [shared]
+# the network that shared PPO started this lesson from in its course
+init_from: checkpoints/c_shared_37_tuth1_hole_climb/latest.pt
+test: {games: 256, levels: [tutl1a_bottom.txt]}
+
+settings:
+  level_file: tutl1a_bottom.txt
+  total_steps: 10_000_000
+  stop_at_win: 0        # every run uses all its steps, so the learning curves have the same length
+  rehearse: ""          # no earlier lessons mixed in: only this lesson is measured
+  envs: 4096
+  rollout: 8
+  # In all 4 variants, as in the course: win +10, death -1 and the small costs for wasted time.
+  # random_start is left at the course's 0.3: that share of the games that would begin at the real start
+  # begins with the heroes at random spots instead. This is NOT equal between the variants: it is 30% of
+  # all games without the curriculum, but only 6% (18% at its end) with it. "random_start: 0" turns it off.
+
+variants:
+  shaped_curriculum: &shaped      # the rewards of the course for this lesson
+    curriculum: true
+    shaping: 0.05
+    explore_bonus: 0.03
+    first_use_reward: 0.5
+    gem_reward: 0.5
+    box_shaping: 0.1
+    ride_reward: 2.0
+    board_reward: 1.0
+  shaped_no_curriculum:
+    <<: *shaped
+    curriculum: false
+  sparse_curriculum: &sparse      # no reward for anything on the way to the win
+    curriculum: true
+    shaping: 0
+    explore_bonus: 0
+    first_use_reward: 0
+    gem_reward: 0
+    box_shaping: 0
+    ride_reward: 0
+    board_reward: 0
+  sparse_no_curriculum:
+    <<: *sparse
+    curriculum: false
