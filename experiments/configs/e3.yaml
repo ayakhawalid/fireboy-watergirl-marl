@@ -1,4 +1,4 @@
-# E3: how much do reward shaping and the reverse curriculum matter?   DRAFT - Aya decides the settings
+# E3: how much do reward shaping and the reverse curriculum matter?
 #   python experiments/run.py e3
 #
 # 2 x 2 variants, 3 seeds, shared PPO (the fastest to train), on the first piece of level 1.
@@ -17,13 +17,13 @@ settings:
   rehearse: ""          # no earlier lessons mixed in: only this lesson is measured
   envs: 4096
   rollout: 8
+  # The course used 0.3 (some games start with the heroes at random spots). Off here: it would reach 30% of
+  # the games without the curriculum but only 6-18% with it, so "no curriculum" would get extra help.
+  random_start: 0
   # In all 4 variants, as in the course: win +10, death -1 and the small costs for wasted time.
-  # random_start is left at the course's 0.3: that share of the games that would begin at the real start
-  # begins with the heroes at random spots instead. This is NOT equal between the variants: it is 30% of
-  # all games without the curriculum, but only 6% (18% at its end) with it. "random_start: 0" turns it off.
 
 variants:
-  shaped_curriculum: &shaped      # the rewards of the course for this lesson
+  shaped_curriculum: &shaped      # the course's rewards for this lesson
     curriculum: true
     shaping: 0.05
     explore_bonus: 0.03
