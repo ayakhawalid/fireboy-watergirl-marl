@@ -1,0 +1,53 @@
+# E2 search: which training settings work best for each method? (plan task T17)
+#   python experiments/run.py e2 --list
+#
+# 8 settings x 3 methods x 2 seeds = 48 runs of 4M steps, on the button lesson (lesson 6 of the course).
+# Every setting is the course's normal one with ONE thing changed, so each run shows the effect of that one
+# thing: learning rate and entropy (low and high), then clip range (low and high) and rollout length (longer).
+# In the course, all 3 methods failed this lesson in their first 4M steps and passed in a second try with
+# more exploration, so the settings should make a visible difference here.
+#
+# Best setting per method (fixed before the runs): highest final win rate (sampled test, mean of the 2 seeds);
+# if equal, the fewest steps to 90% (steps_to_90). It then gets 3 seeds x 8M steps in the E2 final runs.
+# E2 does not change E1: the three courses keep the settings they were trained with.
+name: e2
+seeds: [1, 2]
+algos: [shared, ippo, mappo]
+# the network each method had just before this lesson in its course (lesson 5)
+init_from:
+  shared: checkpoints/c_shared_05_tut3_fires/latest.pt
+  ippo: checkpoints/c_ippo_05_tut3_fires/latest.pt
+  mappo: checkpoints/c_mappo_05_tut3_fires/latest.pt
+test: {games: 256}      # on the training level, sampled and greedy
+
+settings:
+  level_file: tut4_button.txt
+  total_steps: 4_000_000  # the same budget for every method
+  stop_at_win: 0          # every run uses all its steps, so the learning curves have the same length
+  rehearse: ""            # no earlier lessons mixed in: only this lesson is measured (as in E3)
+  envs: 4096
+  # The course's normal training settings (the defaults in marl/ppo.py, written out so they cannot change)
+  lr: 2.5e-4
+  ent_coef: 0.01
+  clip: 0.2
+  rollout: 8
+  # The course's rewards and helpers for this lesson (the same in all 8 settings)
+  curriculum: true
+  random_start: 0.3
+  shaping: 0.02
+  explore_bonus: 0.1
+  first_use_reward: 0.5
+  gem_reward: 0.5
+  box_shaping: 0.1
+  ride_reward: 2.0
+  board_reward: 1.0
+
+variants:
+  base: {}                      # the normal settings, to compare the other 7 with
+  lr_low: {lr: 1e-4}            # learns in smaller changes (2.5x lower)
+  lr_high: {lr: 6e-4}           # learns in bigger changes (about 2.5x higher)
+  ent_low: {ent_coef: 0.003}    # tries new moves less (the course's consolidation runs used 0.003)
+  ent_high: {ent_coef: 0.03}    # tries new moves more (the course's elevator lessons used 0.03)
+  clip_low: {clip: 0.1}         # stricter limit on how much one update can change the agent
+  clip_high: {clip: 0.3}        # looser limit
+  rollout_long: {rollout: 16}   # plays twice as long before each update (half as many updates)
