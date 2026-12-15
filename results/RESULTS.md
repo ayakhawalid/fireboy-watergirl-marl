@@ -13,6 +13,9 @@ zip or GitHub release (plan task T27).
 | `results/data/course_<algo>_runs.csv` | Every single training run (lessons, retries, repairs, consolidations) with its steps |
 | `results/logs/course_<algo>.log` | The full course log: settings, every run, every test, host notes |
 | `results/checkpoints/FINAL_c_<algo>/latest.pt` | The final network of each method (also in `checkpoints/FINAL_c_<algo>/`) |
+| `results/data/e3_results.csv` | E3 (section 7): one line per run and test (win rate, steps per won game, deaths, steps to 90%) |
+| `results/data/e3_curves/<run>.csv` | E3: the learning curve of each of the 12 runs (copy of `runs/<run>/log.csv`) |
+| `results/logs/e3_queue.log` | E3: the log of the whole queue (`experiments/run.py e3`) |
 | `videos/FINAL_c_<algo>/` | Level 1 and level 2 played by each final network (greedy), from `tools/record_video.py` |
 
 To watch an agent live: `python tools/showcase.py checkpoints/FINAL_c_mappo/latest.pt --levels 01.txt,02.txt`
@@ -217,3 +220,63 @@ These are logged as `NOTE (host)` lines. None of them changed code or rules.
   start from the real start with no help.
 - **Open question for the lecturer** (in the draft `emails/T26_shared_course.md`): run extra seeds on a
   shorter part of the course, or state one seed as a limitation?
+
+---
+
+## 7. E3: reward shaping and reverse curriculum (ablation)
+
+Run 14 Dec 2026, 18:16 to 00:43 (6.5 h, about 31 min per run including the test), with
+`python experiments/run.py e3` (settings: `experiments/configs/e3.yaml`, code `4131fd4`). Plan task T13;
+the table and plot for the report are still to do.
+
+### Setup
+
+- **Method:** shared PPO only (the fastest to train).
+- **Lesson:** `tutl1a_bottom` (the first piece of level 1; shortest solution 63 steps).
+- **Start network:** `c_shared_37_tuth1_hole_climb`, the network shared PPO had just before this lesson in
+  its course. It already knows the basic lessons, but has not seen this one.
+- **Budget:** 10M steps per run, never stopped early. 3 seeds per variant, 12 runs in total.
+- **Same in every run:** no rehearsal of earlier lessons and no random starts. The base rewards are kept:
+  win +10, death −1 and the small costs for wasted time.
+- **The 4 variants:**
+  - **Shaped:** the course's rewards for this lesson: walk-distance shaping 0.05, exploration bonus 0.03,
+    first use 0.5, gems 0.5, box shaping 0.1, ride 2.0, board 1.0.
+  - **Sparse:** all of these set to 0.
+  - **Curriculum on or off:** games start along the solver's route, or always at the real start.
+- **Test:** 256 games from the real start, sampled and greedy.
+- **"Steps to 90%"** comes from the learning curve: the first point where the real-start win rate of the
+  training games, averaged over 5 updates, reaches 90%.
+
+### Results (3 seeds each)
+
+| Variant | Final test win (sampled and greedy) | Steps to 90%, per seed | Mean ± std | First real-start win, per seed | Steps per won game |
+|---|---|---|---|---|---|
+| Shaped + curriculum | 100% (all seeds) | 1.64M, 1.77M, 1.28M | **1.56M ± 0.25M** | 0.75M, 0.29M, 0.56M | 35, 35, 35 |
+| Sparse + curriculum | 100% (all seeds) | 0.88M, 2.75M, 1.74M | 1.79M ± 0.94M | 0.20M, 2.49M, 0.79M | 33, 34, 33 |
+| Shaped, no curriculum | 100% (all seeds) | 1.87M, 2.49M, 2.33M | 2.23M ± 0.32M | 0.46M, 1.74M, 1.31M | 33, 36, 35 |
+| Sparse, no curriculum | **0% (all seeds)** | never | – | never | – |
+
+### What it shows
+
+- **At least one of the two aids is needed.**
+  - With neither, no seed won a single game in 10M steps, not even in training.
+  - No hero died either: every test game ran out of time, so the heroes never found their doors.
+- **Either aid alone is enough on this lesson**, and the final networks are equally good: 100%, with
+  33–36 steps per won game (the solver's route is 63 steps for the two heroes one after the other).
+  - Both aids show the agent where the goal is: shaping through the reward, the curriculum through starts
+    near the doors. After the first wins, the win reward takes over.
+- **Both together are the fastest and the most stable** (1.56M ± 0.25M).
+  - The curriculum alone is the most variable (0.88M to 2.75M).
+  - With 3 seeds, the difference between "both" and "curriculum only" is not clear.
+  - Shaping alone is the slowest of the three that learn (2.23M).
+
+### Limits (for the report)
+
+- **Short lesson:** 63 steps, against 248 for level 1. During the course, the long levels needed both aids
+  and also had to be split into pieces. E3 does not show whether either aid alone is enough there.
+- **Pre-trained network:** the start network had learned 37 lessons with shaping and the curriculum, so some
+  of what shaping teaches is already in it. From an untrained network the gaps would likely be larger.
+- **Generous budget:** 10M steps is about 5 times what the learning variants needed. With a tighter budget,
+  the speed differences would become differences in win rate.
+- **Possible follow-up** (not planned; it competes with E2 for the GPU): the same 4 variants on level 1
+  from the lesson 45 network, 12 runs × 20M steps, about 15 h.
