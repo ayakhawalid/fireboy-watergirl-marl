@@ -1,0 +1,44 @@
+# E6: is a level that needs teamwork harder to learn than one each hero can finish alone? (plan task T12)
+#   python experiments/run.py e6 --list
+#   python experiments/run.py e6 --only coop     the cooperative runs first (level 1 exists already)
+#   python experiments/run.py e6 --only solo     when Boshra's level, levels/level1_solo.txt, is on main
+#
+# 2 levels x 3 methods x 1 seed = 6 runs of 20M steps (about 12 hours).
+# Every run starts from the network that method had after lesson 37 of its course: it has learned
+# the small skills but has never seen level 1 or its pieces, so both levels are new to it.
+# Compare: final win rate (sampled) and steps_to_90 (training steps until 90% wins).
+name: e6
+seeds: [1]
+algos: [shared, ippo, mappo]
+init_from:
+  shared: checkpoints/c_shared_37_tuth1_hole_climb/latest.pt
+  ippo: checkpoints/c_ippo_37_tuth1_hole_climb/latest.pt
+  mappo: checkpoints/c_mappo_37_tuth1_hole_climb/latest.pt
+test: {games: 256}      # each run is tested on the level it trained on
+
+settings:
+  total_steps: 20_000_000
+  stop_at_win: 0        # every run uses all its steps, so the learning curves have the same length
+  rehearse: ""          # no earlier lessons mixed in: only the level itself is measured
+  envs: 4096
+  rollout: 8
+  # The course's rewards for the main levels, the same in both variants:
+  shaping: 0.05
+  explore_bonus: 0.03
+  first_use_reward: 0.5
+  gem_reward: 0.5
+  box_shaping: 0.1
+  ride_reward: 2.0
+  board_reward: 1.0
+  # Reverse curriculum on, from its normal start near the door (curriculum_start 10). The course used 100
+  # on level 1 because the pieces had already taught the start; these networks have not seen the pieces.
+  curriculum: true
+  random_start: 0.3     # as in the course
+
+variants:
+  coop: {level_file: 01.txt}        # level 1: the heroes need each other (button, lever)
+  solo: {level_file: level1_solo.txt}   # Boshra's version: each hero can finish alone
+
+# The plan named the solo level 01_solo.txt. It is level1_solo.txt instead: the game numbers the levels
+# in name order, and 01_solo.txt would come between 01.txt and 02.txt and take level 2's number
+# (tests/test_grid.py, play/edit/solver --level 1 and "next level" in the game all use that number).
