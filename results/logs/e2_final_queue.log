@@ -1,0 +1,374 @@
+e2_final.yaml: 9 runs, about 7.1 h on the GTX 1660 without tests
+  e2_final_lr_high_shared_s1: tut4_button.txt, 8,000,000 steps, to do
+  e2_final_lr_high_ippo_s1: tut4_button.txt, 8,000,000 steps, to do
+  e2_final_lr_high_mappo_s1: tut4_button.txt, 8,000,000 steps, to do
+  e2_final_lr_high_shared_s2: tut4_button.txt, 8,000,000 steps, to do
+  e2_final_lr_high_ippo_s2: tut4_button.txt, 8,000,000 steps, to do
+  e2_final_lr_high_mappo_s2: tut4_button.txt, 8,000,000 steps, to do
+  e2_final_lr_high_shared_s3: tut4_button.txt, 8,000,000 steps, to do
+  e2_final_lr_high_ippo_s3: tut4_button.txt, 8,000,000 steps, to do
+  e2_final_lr_high_mappo_s3: tut4_button.txt, 8,000,000 steps, to do
+[2026-12-19 15:46] run 1/9: e2_final_lr_high_shared_s1
+  it     1  steps      32,768    2,215/s  win  99.1% (real start   0.0%)  curriculum  20%  return    9.88  len   177  ent 0.44
+  it    11  steps     360,448    5,445/s  win  51.6% (real start   0.0%)  curriculum  80%  return    4.78  len   251  ent 0.60
+  it    21  steps     688,128    5,419/s  win   4.5% (real start   0.0%)  curriculum  80%  return   -1.30  len   477  ent 0.60
+  it    31  steps   1,015,808    5,404/s  win  27.3% (real start   0.0%)  curriculum  80%  return    0.11  len   365  ent 0.60
+  it    41  steps   1,343,488    5,431/s  win  10.0% (real start   0.0%)  curriculum  80%  return   -3.09  len   450  ent 0.65
+  it    51  steps   1,671,168    5,420/s  win  12.5% (real start   0.0%)  curriculum  80%  return   -3.54  len   439  ent 0.72
+  it    61  steps   1,998,848    5,381/s  win   0.0% (real start   0.0%)  curriculum  80%  return   -6.59  len   500  ent 0.85
+  it    71  steps   2,326,528    5,340/s  win  17.8% (real start   0.0%)  curriculum 100%  return   -2.73  len   413  ent 0.89
+  it    81  steps   2,654,208    5,414/s  win  17.6% (real start   0.0%)  curriculum 100%  return   -3.07  len   415  ent 0.99
+  it    91  steps   2,981,888    5,434/s  win   0.0% (real start   0.0%)  curriculum 100%  return   -5.48  len   500  ent 1.07
+  it   101  steps   3,309,568    5,412/s  win  25.0% (real start   0.0%)  curriculum 100%  return   -3.05  len   377  ent 0.98
+  it   111  steps   3,637,248    5,417/s  win   8.3% (real start   0.0%)  curriculum 100%  return   -5.20  len   489  ent 0.99
+  it   121  steps   3,964,928    5,376/s  win  98.8% (real start  99.7%)  curriculum 100%  return    3.16  len   376  ent 0.81
+  it   131  steps   4,292,608    5,396/s  win  92.8% (real start  99.0%)  curriculum 100%  return    9.24  len    70  ent 0.43
+  it   141  steps   4,620,288    5,394/s  win  99.6% (real start 100.0%)  curriculum 100%  return   10.36  len    36  ent 0.44
+  it   151  steps   4,947,968    5,388/s  win  98.9% (real start 100.0%)  curriculum 100%  return   10.27  len    39  ent 0.53
+  it   161  steps   5,275,648    5,391/s  win  99.7% (real start 100.0%)  curriculum 100%  return   10.43  len    33  ent 0.59
+  it   171  steps   5,603,328    5,399/s  win  99.6% (real start 100.0%)  curriculum 100%  return   10.41  len    34  ent 0.66
+  it   181  steps   5,931,008    5,393/s  win  97.7% (real start 100.0%)  curriculum 100%  return   10.11  len    45  ent 0.68
+  it   191  steps   6,258,688    5,401/s  win  91.9% (real start 100.0%)  curriculum 100%  return    9.12  len    73  ent 0.62
+  it   201  steps   6,586,368    5,366/s  win  91.4% (real start 100.0%)  curriculum 100%  return    9.11  len    72  ent 0.53
+  it   211  steps   6,914,048    5,383/s  win  95.9% (real start 100.0%)  curriculum 100%  return    9.83  len    53  ent 0.51
+  it   221  steps   7,241,728    5,370/s  win  96.7% (real start 100.0%)  curriculum 100%  return    9.98  len    47  ent 0.48
+  it   231  steps   7,569,408    5,389/s  win  98.0% (real start 100.0%)  curriculum 100%  return   10.20  len    41  ent 0.47
+  it   241  steps   7,897,088    5,367/s  win  97.6% (real start 100.0%)  curriculum 100%  return   10.16  len    42  ent 0.44
+  TEST tut4_button.txt sampled: win 100.0%, won games take 35 steps, died 0.0%
+  TEST tut4_button.txt greedy: win 100.0%, won games take 35 steps, died 0.0%
+[2026-12-19 16:11] run 2/9: e2_final_lr_high_ippo_s1
+  it     1  steps      32,768    1,870/s  win  98.5% (real start   0.0%)  curriculum  20%  return    9.76  len   231  ent 0.50
+  it     7  steps     229,376    3,047/s  win  97.8% (real start   0.0%)  curriculum  60%  return    9.65  len    22  ent 0.64
+  it    13  steps     425,984    3,023/s  win  19.0% (real start   0.0%)  curriculum  80%  return    0.87  len   410  ent 0.64
+  it    19  steps     622,592    3,051/s  win  31.2% (real start   0.0%)  curriculum  80%  return    1.74  len   353  ent 0.58
+  it    25  steps     819,200    3,050/s  win  15.8% (real start   0.0%)  curriculum  80%  return   -1.00  len   432  ent 0.64
+  it    31  steps   1,015,808    3,052/s  win  11.1% (real start   0.0%)  curriculum  80%  return   -2.49  len   446  ent 0.68
+  it    37  steps   1,212,416    3,054/s  win  26.3% (real start   0.0%)  curriculum  80%  return   -0.15  len   372  ent 0.79
+  it    43  steps   1,409,024    3,052/s  win   9.1% (real start   0.0%)  curriculum  80%  return   -3.96  len   456  ent 0.92
+  it    49  steps   1,605,632    3,054/s  win  35.3% (real start   0.0%)  curriculum  80%  return   -0.05  len   327  ent 1.07
+  it    55  steps   1,802,240    3,058/s  win  30.8% (real start   0.0%)  curriculum  80%  return   -1.98  len   358  ent 1.21
+  it    61  steps   1,998,848    3,034/s  win  18.2% (real start   0.0%)  curriculum  80%  return   -3.72  len   411  ent 1.27
+  it    67  steps   2,195,456    3,041/s  win  23.6% (real start   0.0%)  curriculum 100%  return   -2.50  len   385  ent 1.13
+  it    73  steps   2,392,064    3,051/s  win  55.9% (real start   0.0%)  curriculum 100%  return    2.70  len   235  ent 1.22
+  it    79  steps   2,588,672    3,041/s  win  90.0% (real start  98.7%)  curriculum 100%  return    7.60  len   132  ent 0.91
+  it    85  steps   2,785,280    3,043/s  win  97.0% (real start  98.7%)  curriculum 100%  return    8.82  len   100  ent 0.83
+  it    91  steps   2,981,888    3,042/s  win  99.0% (real start 100.0%)  curriculum 100%  return    9.82  len    68  ent 0.85
+  it    97  steps   3,178,496    3,037/s  win  98.8% (real start 100.0%)  curriculum 100%  return   10.19  len    41  ent 0.82
+  it   103  steps   3,375,104    3,045/s  win  99.3% (real start 100.0%)  curriculum 100%  return   10.31  len    38  ent 0.80
+  it   109  steps   3,571,712    3,045/s  win  98.8% (real start 100.0%)  curriculum 100%  return   10.25  len    40  ent 0.81
+  it   115  steps   3,768,320    3,047/s  win  96.3% (real start 100.0%)  curriculum 100%  return    9.76  len    52  ent 0.85
+  it   121  steps   3,964,928    3,031/s  win  99.0% (real start 100.0%)  curriculum 100%  return   10.25  len    38  ent 0.89
+  it   127  steps   4,161,536    3,046/s  win  58.8% (real start 100.0%)  curriculum 100%  return    3.14  len   225  ent 0.82
+  it   133  steps   4,358,144    3,044/s  win  94.3% (real start  99.6%)  curriculum 100%  return    9.44  len    61  ent 0.63
+  it   139  steps   4,554,752    3,047/s  win  98.6% (real start 100.0%)  curriculum 100%  return   10.14  len    39  ent 0.66
+  it   145  steps   4,751,360    3,040/s  win  94.7% (real start 100.0%)  curriculum 100%  return    9.45  len    58  ent 0.68
+  it   151  steps   4,947,968    3,045/s  win  95.9% (real start 100.0%)  curriculum 100%  return    9.66  len    52  ent 0.68
+  it   157  steps   5,144,576    3,046/s  win  95.6% (real start 100.0%)  curriculum 100%  return    9.62  len    53  ent 0.65
+  it   163  steps   5,341,184    3,045/s  win  93.4% (real start 100.0%)  curriculum 100%  return    9.27  len    65  ent 0.66
+  it   169  steps   5,537,792    3,042/s  win  94.2% (real start 100.0%)  curriculum 100%  return    9.40  len    61  ent 0.67
+  it   175  steps   5,734,400    3,045/s  win  96.4% (real start 100.0%)  curriculum 100%  return    9.80  len    50  ent 0.68
+  it   181  steps   5,931,008    3,031/s  win  95.3% (real start 100.0%)  curriculum 100%  return    9.65  len    54  ent 0.70
+  it   187  steps   6,127,616    3,031/s  win  95.4% (real start 100.0%)  curriculum 100%  return    9.64  len    52  ent 0.71
+  it   193  steps   6,324,224    3,048/s  win  95.6% (real start 100.0%)  curriculum 100%  return    9.71  len    54  ent 0.68
+  it   199  steps   6,520,832    3,046/s  win  94.0% (real start 100.0%)  curriculum 100%  return    9.43  len    62  ent 0.65
+  it   205  steps   6,717,440    3,045/s  win  96.5% (real start 100.0%)  curriculum 100%  return    9.86  len    50  ent 0.63
+  it   211  steps   6,914,048    3,046/s  win  95.5% (real start 100.0%)  curriculum 100%  return    9.72  len    54  ent 0.59
+  it   217  steps   7,110,656    3,045/s  win  95.6% (real start 100.0%)  curriculum 100%  return    9.81  len    52  ent 0.58
+  it   223  steps   7,307,264    3,044/s  win  95.8% (real start 100.0%)  curriculum 100%  return    9.78  len    52  ent 0.56
+  it   229  steps   7,503,872    3,039/s  win  95.9% (real start 100.0%)  curriculum 100%  return    9.81  len    52  ent 0.56
+  it   235  steps   7,700,480    3,042/s  win  96.5% (real start 100.0%)  curriculum 100%  return    9.91  len    50  ent 0.55
+  it   241  steps   7,897,088    3,029/s  win  97.3% (real start 100.0%)  curriculum 100%  return   10.05  len    45  ent 0.56
+  TEST tut4_button.txt sampled: win 100.0%, won games take 37 steps, died 0.0%
+  TEST tut4_button.txt greedy: win 100.0%, won games take 37 steps, died 0.0%
+[2026-12-19 16:55] run 3/9: e2_final_lr_high_mappo_s1
+  it     1  steps      32,768    1,492/s  win  96.6% (real start   0.0%)  curriculum  20%  return    9.61  len   273  ent 0.68
+  it     7  steps     229,376    2,740/s  win  97.9% (real start   0.0%)  curriculum  60%  return    9.58  len    25  ent 0.51
+  it    13  steps     425,984    2,742/s  win  32.0% (real start   0.0%)  curriculum  80%  return    2.26  len   344  ent 0.54
+  it    19  steps     622,592    2,750/s  win  21.4% (real start   0.0%)  curriculum  80%  return    0.55  len   396  ent 0.55
+  it    25  steps     819,200    2,744/s  win   5.9% (real start   0.0%)  curriculum  80%  return   -1.82  len   471  ent 0.57
+  it    31  steps   1,015,808    2,745/s  win  11.1% (real start   0.0%)  curriculum  80%  return   -1.78  len   446  ent 0.57
+  it    37  steps   1,212,416    2,748/s  win  12.5% (real start   0.0%)  curriculum  80%  return   -1.94  len   439  ent 0.58
+  it    43  steps   1,409,024    2,748/s  win   9.1% (real start   0.0%)  curriculum  80%  return   -3.47  len   456  ent 0.59
+  it    49  steps   1,605,632    2,748/s  win  15.4% (real start   0.0%)  curriculum  80%  return   -3.21  len   425  ent 0.62
+  it    55  steps   1,802,240    2,747/s  win  30.8% (real start   0.0%)  curriculum  80%  return   -0.85  len   351  ent 0.66
+  it    61  steps   1,998,848    2,734/s  win  25.0% (real start   0.0%)  curriculum  80%  return   -2.80  len   378  ent 0.64
+  it    67  steps   2,195,456    2,712/s  win  12.8% (real start   0.0%)  curriculum 100%  return   -4.06  len   437  ent 0.74
+  it    73  steps   2,392,064    2,741/s  win  26.7% (real start   0.0%)  curriculum 100%  return   -1.70  len   370  ent 0.77
+  it    79  steps   2,588,672    2,745/s  win  16.0% (real start   0.0%)  curriculum 100%  return   -3.30  len   429  ent 0.99
+  it    85  steps   2,785,280    2,745/s  win  31.2% (real start   0.0%)  curriculum 100%  return   -1.48  len   372  ent 1.09
+  it    91  steps   2,981,888    2,744/s  win   0.0% (real start   0.0%)  curriculum 100%  return   -5.43  len   500  ent 1.10
+  it    97  steps   3,178,496    2,745/s  win   0.0% (real start   0.0%)  curriculum 100%  return   -6.47  len   500  ent 1.11
+  it   103  steps   3,375,104    2,744/s  win   0.0% (real start   0.0%)  curriculum 100%  return   -5.84  len   500  ent 1.13
+  it   109  steps   3,571,712    2,742/s  win  20.0% (real start   0.0%)  curriculum 100%  return   -3.47  len   417  ent 1.24
+  it   115  steps   3,768,320    2,742/s  win  48.6% (real start   0.0%)  curriculum 100%  return    0.18  len   323  ent 1.17
+  it   121  steps   3,964,928    2,739/s  win  33.3% (real start   0.0%)  curriculum 100%  return   -0.99  len   340  ent 1.00
+  it   127  steps   4,161,536    2,736/s  win   1.5% (real start   0.0%)  curriculum  80%  return   -6.86  len   493  ent 0.97
+  it   133  steps   4,358,144    2,736/s  win  42.8% (real start   0.0%)  curriculum  80%  return   -0.66  len   298  ent 0.91
+  it   139  steps   4,554,752    2,735/s  win  94.3% (real start  47.4%)  curriculum 100%  return    8.92  len    63  ent 0.68
+  it   144  steps   4,718,592    2,737/s  win  98.4% (real start  97.8%)  curriculum 100%  return    9.11  len    92  ent 0.65
+  it   150  steps   4,915,200    2,735/s  win 100.0% (real start 100.0%)  curriculum 100%  return   10.31  len    38  ent 0.63
+  it   156  steps   5,111,808    2,736/s  win 100.0% (real start 100.0%)  curriculum 100%  return   10.39  len    34  ent 0.66
+  it   162  steps   5,308,416    2,734/s  win 100.0% (real start 100.0%)  curriculum 100%  return   10.16  len    49  ent 0.69
+  it   168  steps   5,505,024    2,727/s  win 100.0% (real start 100.0%)  curriculum 100%  return   10.43  len    32  ent 0.67
+  it   174  steps   5,701,632    2,737/s  win  99.7% (real start 100.0%)  curriculum 100%  return   10.39  len    32  ent 0.67
+  it   180  steps   5,898,240    2,722/s  win 100.0% (real start 100.0%)  curriculum 100%  return   10.45  len    32  ent 0.70
+  it   185  steps   6,062,080    2,728/s  win 100.0% (real start 100.0%)  curriculum 100%  return   10.47  len    32  ent 0.76
+  it   190  steps   6,225,920    2,727/s  win  95.5% (real start  99.6%)  curriculum 100%  return    9.71  len    52  ent 0.76
+  it   195  steps   6,389,760    2,720/s  win  97.1% (real start 100.0%)  curriculum 100%  return    9.93  len    45  ent 0.77
+  it   200  steps   6,553,600    2,723/s  win  93.0% (real start 100.0%)  curriculum 100%  return    9.26  len    65  ent 0.78
+  it   205  steps   6,717,440    2,727/s  win  90.4% (real start 100.0%)  curriculum 100%  return    8.88  len    77  ent 0.77
+  it   210  steps   6,881,280    2,727/s  win  92.6% (real start 100.0%)  curriculum 100%  return    9.24  len    65  ent 0.75
+  it   215  steps   7,045,120    2,726/s  win  92.7% (real start 100.0%)  curriculum 100%  return    9.24  len    65  ent 0.73
+  it   220  steps   7,208,960    2,723/s  win  92.1% (real start 100.0%)  curriculum 100%  return    9.17  len    67  ent 0.72
+  it   225  steps   7,372,800    2,722/s  win  91.4% (real start 100.0%)  curriculum 100%  return    9.02  len    71  ent 0.68
+  it   230  steps   7,536,640    2,727/s  win  92.1% (real start 100.0%)  curriculum 100%  return    9.17  len    67  ent 0.67
+  it   235  steps   7,700,480    2,726/s  win  93.8% (real start 100.0%)  curriculum 100%  return    9.42  len    61  ent 0.67
+  it   240  steps   7,864,320    2,715/s  win  93.5% (real start 100.0%)  curriculum 100%  return    9.44  len    60  ent 0.65
+  it   245  steps   8,028,160    2,719/s  win  95.5% (real start 100.0%)  curriculum 100%  return    9.77  len    52  ent 0.67
+  TEST tut4_button.txt sampled: win 100.0%, won games take 36 steps, died 0.0%
+  TEST tut4_button.txt greedy: win 100.0%, won games take 36 steps, died 0.0%
+[2026-12-19 17:44] run 4/9: e2_final_lr_high_shared_s2
+  it     1  steps      32,768    2,609/s  win  99.4% (real start   0.0%)  curriculum  20%  return    9.91  len   177  ent 0.46
+  it    11  steps     360,448    5,451/s  win  82.2% (real start   0.0%)  curriculum  80%  return    7.89  len   104  ent 0.37
+  it    21  steps     688,128    5,428/s  win  25.0% (real start   0.0%)  curriculum  80%  return    0.94  len   379  ent 0.32
+  it    31  steps   1,015,808    5,455/s  win   0.0% (real start   0.0%)  curriculum  80%  return   -3.05  len   500  ent 0.28
+  it    41  steps   1,343,488    5,448/s  win  50.0% (real start   0.0%)  curriculum  80%  return    2.81  len   255  ent 0.27
+  it    51  steps   1,671,168    5,459/s  win  13.3% (real start   0.0%)  curriculum  80%  return   -3.16  len   435  ent 0.30
+  it    61  steps   1,998,848    5,480/s  win  12.5% (real start   0.0%)  curriculum  80%  return   -4.34  len   439  ent 0.38
+  it    71  steps   2,326,528    5,444/s  win  16.2% (real start   0.0%)  curriculum 100%  return   -3.06  len   420  ent 0.73
+  it    81  steps   2,654,208    5,454/s  win  70.3% (real start  73.9%)  curriculum 100%  return    4.94  len   199  ent 1.26
+  it    91  steps   2,981,888    5,419/s  win  98.9% (real start 100.0%)  curriculum 100%  return    9.09  len   101  ent 0.68
+  it   101  steps   3,309,568    5,416/s  win  99.3% (real start 100.0%)  curriculum 100%  return   10.31  len    40  ent 0.70
+  it   111  steps   3,637,248    5,434/s  win  98.3% (real start 100.0%)  curriculum 100%  return   10.27  len    40  ent 0.72
+  it   121  steps   3,964,928    5,411/s  win  98.7% (real start 100.0%)  curriculum 100%  return   10.36  len    37  ent 0.73
+  it   131  steps   4,292,608    5,427/s  win  95.9% (real start 100.0%)  curriculum 100%  return    9.90  len    51  ent 0.56
+  it   141  steps   4,620,288    5,380/s  win 100.0% (real start 100.0%)  curriculum 100%  return   10.61  len    30  ent 0.66
+  it   151  steps   4,947,968    5,435/s  win  89.6% (real start 100.0%)  curriculum 100%  return    8.71  len    79  ent 0.70
+  it   161  steps   5,275,648    5,395/s  win  93.9% (real start 100.0%)  curriculum 100%  return    9.54  len    58  ent 0.72
+  it   171  steps   5,603,328    5,424/s  win  93.2% (real start 100.0%)  curriculum 100%  return    9.41  len    63  ent 0.70
+  it   181  steps   5,931,008    5,413/s  win  96.3% (real start 100.0%)  curriculum 100%  return    9.98  len    48  ent 0.69
+  it   191  steps   6,258,688    5,427/s  win  96.3% (real start 100.0%)  curriculum 100%  return    9.93  len    50  ent 0.67
+  it   201  steps   6,586,368    5,400/s  win  94.6% (real start 100.0%)  curriculum 100%  return    9.64  len    58  ent 0.51
+  it   211  steps   6,914,048    5,410/s  win  97.1% (real start 100.0%)  curriculum 100%  return   10.08  len    45  ent 0.51
+  it   221  steps   7,241,728    5,405/s  win  96.2% (real start 100.0%)  curriculum 100%  return   10.00  len    48  ent 0.51
+  it   231  steps   7,569,408    5,421/s  win  97.4% (real start 100.0%)  curriculum 100%  return   10.17  len    43  ent 0.52
+  it   241  steps   7,897,088    5,394/s  win  97.1% (real start 100.0%)  curriculum 100%  return   10.09  len    44  ent 0.48
+  TEST tut4_button.txt sampled: win 100.0%, won games take 35 steps, died 0.0%
+  TEST tut4_button.txt greedy: win 100.0%, won games take 35 steps, died 0.0%
+[2026-12-19 18:09] run 5/9: e2_final_lr_high_ippo_s2
+  it     1  steps      32,768    1,874/s  win  98.8% (real start   0.0%)  curriculum  20%  return    9.79  len   232  ent 0.48
+  it     7  steps     229,376    3,061/s  win  98.0% (real start   0.0%)  curriculum  60%  return    9.67  len    21  ent 0.53
+  it    13  steps     425,984    3,055/s  win  46.7% (real start   0.0%)  curriculum  80%  return    3.94  len   277  ent 0.52
+  it    19  steps     622,592    3,055/s  win  36.4% (real start   0.0%)  curriculum  80%  return    2.05  len   333  ent 0.55
+  it    25  steps     819,200    3,054/s  win  21.4% (real start   0.0%)  curriculum  80%  return    0.19  len   394  ent 0.52
+  it    31  steps   1,015,808    3,055/s  win  12.5% (real start   0.0%)  curriculum  80%  return   -1.80  len   438  ent 0.58
+  it    37  steps   1,212,416    3,053/s  win  16.7% (real start   0.0%)  curriculum  80%  return   -1.81  len   418  ent 0.72
+  it    43  steps   1,409,024    3,054/s  win  28.6% (real start   0.0%)  curriculum  80%  return   -1.59  len   383  ent 0.89
+  it    49  steps   1,605,632    3,055/s  win  31.2% (real start   0.0%)  curriculum  80%  return   -1.74  len   374  ent 1.03
+  it    55  steps   1,802,240    3,049/s  win  23.1% (real start   0.0%)  curriculum  80%  return   -2.64  len   387  ent 0.99
+  it    61  steps   1,998,848    3,051/s  win  30.0% (real start   0.0%)  curriculum  80%  return   -1.83  len   353  ent 0.99
+  it    67  steps   2,195,456    3,044/s  win  31.7% (real start   0.0%)  curriculum 100%  return   -1.27  len   345  ent 0.89
+  it    73  steps   2,392,064    3,048/s  win  78.3% (real start   0.0%)  curriculum 100%  return    6.44  len   128  ent 0.92
+  it    79  steps   2,588,672    3,054/s  win  48.0% (real start   0.0%)  curriculum 100%  return    1.23  len   274  ent 1.01
+  it    85  steps   2,785,280    3,057/s  win  40.0% (real start   0.0%)  curriculum 100%  return   -0.32  len   333  ent 1.00
+  it    91  steps   2,981,888    3,059/s  win  57.1% (real start      -)  curriculum 100%  return    2.04  len   269  ent 1.27
+  it    97  steps   3,178,496    3,052/s  win  84.4% (real start 100.0%)  curriculum 100%  return    6.09  len   178  ent 1.38
+  it   103  steps   3,375,104    3,048/s  win  85.7% (real start 100.0%)  curriculum 100%  return    7.96  len   102  ent 1.44
+  it   109  steps   3,571,712    3,050/s  win  74.5% (real start  85.7%)  curriculum 100%  return    5.86  len   159  ent 1.42
+  it   115  steps   3,768,320    3,047/s  win  88.3% (real start  92.9%)  curriculum 100%  return    7.64  len   116  ent 1.37
+  it   121  steps   3,964,928    3,033/s  win  90.1% (real start  93.8%)  curriculum 100%  return    8.62  len    83  ent 1.35
+  it   127  steps   4,161,536    3,043/s  win  30.0% (real start  32.3%)  curriculum 100%  return   -1.16  len   359  ent 1.22
+  it   133  steps   4,358,144    3,046/s  win  56.9% (real start  46.1%)  curriculum 100%  return    3.46  len   234  ent 0.51
+  it   139  steps   4,554,752    3,045/s  win  97.8% (real start  97.3%)  curriculum 100%  return   10.06  len    44  ent 0.36
+  it   145  steps   4,751,360    3,044/s  win  98.4% (real start  97.9%)  curriculum 100%  return   10.16  len    40  ent 0.38
+  it   151  steps   4,947,968    3,046/s  win  99.7% (real start 100.0%)  curriculum 100%  return   10.36  len    34  ent 0.41
+  it   157  steps   5,144,576    3,040/s  win  99.8% (real start 100.0%)  curriculum 100%  return   10.37  len    34  ent 0.46
+  it   163  steps   5,341,184    3,044/s  win  98.8% (real start 100.0%)  curriculum 100%  return   10.18  len    40  ent 0.50
+  it   169  steps   5,537,792    3,046/s  win  99.3% (real start  99.2%)  curriculum 100%  return   10.27  len    38  ent 0.56
+  it   175  steps   5,734,400    3,046/s  win  98.9% (real start 100.0%)  curriculum 100%  return   10.24  len    38  ent 0.61
+  it   181  steps   5,931,008    3,023/s  win  98.2% (real start 100.0%)  curriculum 100%  return   10.10  len    41  ent 0.68
+  it   187  steps   6,127,616    3,029/s  win  97.8% (real start 100.0%)  curriculum 100%  return   10.05  len    43  ent 0.72
+  it   193  steps   6,324,224    3,041/s  win  92.5% (real start 100.0%)  curriculum 100%  return    9.21  len    67  ent 0.72
+  it   199  steps   6,520,832    3,048/s  win  90.4% (real start 100.0%)  curriculum 100%  return    8.87  len    78  ent 0.68
+  it   205  steps   6,717,440    3,043/s  win  88.2% (real start 100.0%)  curriculum 100%  return    8.44  len    88  ent 0.65
+  it   211  steps   6,914,048    3,042/s  win  94.0% (real start 100.0%)  curriculum 100%  return    9.45  len    61  ent 0.61
+  it   217  steps   7,110,656    3,045/s  win  94.5% (real start 100.0%)  curriculum 100%  return    9.54  len    58  ent 0.60
+  it   223  steps   7,307,264    3,043/s  win  92.8% (real start 100.0%)  curriculum 100%  return    9.31  len    65  ent 0.61
+  it   229  steps   7,503,872    3,046/s  win  95.8% (real start 100.0%)  curriculum 100%  return    9.80  len    51  ent 0.62
+  it   235  steps   7,700,480    3,042/s  win  96.5% (real start 100.0%)  curriculum 100%  return    9.88  len    49  ent 0.64
+  it   241  steps   7,897,088    3,030/s  win  96.2% (real start 100.0%)  curriculum 100%  return    9.85  len    50  ent 0.65
+  TEST tut4_button.txt sampled: win 100.0%, won games take 36 steps, died 0.0%
+  TEST tut4_button.txt greedy: win 100.0%, won games take 36 steps, died 0.0%
+[2026-12-19 18:54] run 6/9: e2_final_lr_high_mappo_s2
+  it     1  steps      32,768    1,494/s  win  97.4% (real start   0.0%)  curriculum  20%  return    9.70  len   268  ent 0.69
+  it     7  steps     229,376    2,740/s  win  98.1% (real start   0.0%)  curriculum  60%  return    9.60  len    24  ent 0.50
+  it    13  steps     425,984    2,748/s  win  38.5% (real start   0.0%)  curriculum  80%  return    2.97  len   313  ent 0.43
+  it    19  steps     622,592    2,748/s  win  41.7% (real start   0.0%)  curriculum  80%  return    2.90  len   297  ent 0.47
+  it    25  steps     819,200    2,749/s  win  15.4% (real start   0.0%)  curriculum  80%  return   -0.70  len   425  ent 0.49
+  it    31  steps   1,015,808    2,754/s  win   6.7% (real start   0.0%)  curriculum  80%  return   -2.25  len   468  ent 0.53
+  it    37  steps   1,212,416    2,744/s  win  23.1% (real start   0.0%)  curriculum  80%  return   -0.88  len   388  ent 0.51
+  it    43  steps   1,409,024    2,742/s  win  23.1% (real start   0.0%)  curriculum  80%  return   -1.32  len   387  ent 0.55
+  it    49  steps   1,605,632    2,737/s  win  15.4% (real start   0.0%)  curriculum  80%  return   -2.40  len   424  ent 0.61
+  it    55  steps   1,802,240    2,743/s  win  23.1% (real start   0.0%)  curriculum  80%  return   -2.76  len   387  ent 0.65
+  it    61  steps   1,998,848    2,720/s  win  41.7% (real start   0.0%)  curriculum  80%  return    0.08  len   297  ent 0.75
+  it    67  steps   2,195,456    2,731/s  win  14.7% (real start   0.0%)  curriculum 100%  return   -3.78  len   429  ent 0.86
+  it    73  steps   2,392,064    2,737/s  win  24.2% (real start   0.0%)  curriculum 100%  return   -2.08  len   383  ent 0.72
+  it    79  steps   2,588,672    2,743/s  win  44.0% (real start   0.0%)  curriculum 100%  return    0.83  len   300  ent 0.87
+  it    85  steps   2,785,280    2,745/s  win  45.5% (real start   0.0%)  curriculum 100%  return    0.97  len   306  ent 1.12
+  it    91  steps   2,981,888    2,732/s  win  56.2% (real start   0.0%)  curriculum 100%  return    2.34  len   283  ent 1.30
+  it    97  steps   3,178,496    2,742/s  win  14.3% (real start      -)  curriculum 100%  return   -3.92  len   446  ent 1.33
+  it   103  steps   3,375,104    2,747/s  win   0.0% (real start      -)  curriculum 100%  return   -5.20  len   500  ent 1.11
+  it   109  steps   3,571,712    2,744/s  win   6.7% (real start   0.0%)  curriculum 100%  return   -4.79  len   467  ent 1.15
+  it   115  steps   3,768,320    2,743/s  win  16.7% (real start      -)  curriculum 100%  return   -2.54  len   418  ent 1.13
+  it   121  steps   3,964,928    2,732/s  win  21.4% (real start   0.0%)  curriculum 100%  return   -3.85  len   432  ent 1.11
+  it   127  steps   4,161,536    2,741/s  win   2.5% (real start   0.0%)  curriculum  80%  return   -5.96  len   488  ent 1.03
+  it   133  steps   4,358,144    2,734/s  win  52.2% (real start   0.0%)  curriculum  60%  return    1.60  len   252  ent 0.73
+  it   139  steps   4,554,752    2,736/s  win  96.3% (real start  59.1%)  curriculum 100%  return    9.23  len    54  ent 0.67
+  it   144  steps   4,718,592    2,732/s  win  97.5% (real start  98.7%)  curriculum 100%  return    8.74  len   102  ent 0.60
+  it   150  steps   4,915,200    2,733/s  win  99.7% (real start 100.0%)  curriculum 100%  return   10.20  len    44  ent 0.60
+  it   156  steps   5,111,808    2,735/s  win  99.6% (real start 100.0%)  curriculum 100%  return   10.28  len    38  ent 0.58
+  it   162  steps   5,308,416    2,737/s  win  99.7% (real start 100.0%)  curriculum 100%  return   10.27  len    36  ent 0.55
+  it   168  steps   5,505,024    2,735/s  win  99.8% (real start 100.0%)  curriculum 100%  return   10.30  len    34  ent 0.57
+  it   173  steps   5,668,864    2,734/s  win  99.8% (real start 100.0%)  curriculum 100%  return   10.31  len    33  ent 0.59
+  it   179  steps   5,865,472    2,737/s  win  99.3% (real start 100.0%)  curriculum 100%  return   10.21  len    36  ent 0.61
+  it   185  steps   6,062,080    2,734/s  win  99.8% (real start 100.0%)  curriculum 100%  return   10.31  len    35  ent 0.67
+  it   191  steps   6,258,688    2,733/s  win  97.7% (real start 100.0%)  curriculum 100%  return    9.97  len    43  ent 0.68
+  it   197  steps   6,455,296    2,736/s  win  97.0% (real start 100.0%)  curriculum 100%  return    9.85  len    47  ent 0.69
+  it   202  steps   6,619,136    2,731/s  win  94.4% (real start 100.0%)  curriculum 100%  return    9.38  len    61  ent 0.69
+  it   208  steps   6,815,744    2,734/s  win  87.5% (real start 100.0%)  curriculum 100%  return    8.26  len    92  ent 0.66
+  it   214  steps   7,012,352    2,735/s  win  88.1% (real start 100.0%)  curriculum 100%  return    8.42  len    88  ent 0.64
+  it   220  steps   7,208,960    2,735/s  win  90.5% (real start 100.0%)  curriculum 100%  return    8.87  len    77  ent 0.61
+  it   226  steps   7,405,568    2,735/s  win  91.9% (real start 100.0%)  curriculum 100%  return    9.14  len    70  ent 0.59
+  it   232  steps   7,602,176    2,729/s  win  94.5% (real start  99.7%)  curriculum 100%  return    9.59  len    56  ent 0.59
+  it   238  steps   7,798,784    2,734/s  win  92.1% (real start 100.0%)  curriculum 100%  return    9.18  len    68  ent 0.59
+  it   243  steps   7,962,624    2,735/s  win  95.7% (real start 100.0%)  curriculum 100%  return    9.78  len    51  ent 0.60
+  TEST tut4_button.txt sampled: win 100.0%, won games take 36 steps, died 0.0%
+  TEST tut4_button.txt greedy: win 100.0%, won games take 36 steps, died 0.0%
+[2026-12-19 19:43] run 7/9: e2_final_lr_high_shared_s3
+  it     1  steps      32,768    2,592/s  win  99.3% (real start   0.0%)  curriculum  20%  return    9.91  len   178  ent 0.42
+  it    11  steps     360,448    5,452/s  win  61.1% (real start   0.0%)  curriculum  80%  return    5.66  len   216  ent 0.56
+  it    21  steps     688,128    5,438/s  win  23.1% (real start   0.0%)  curriculum  80%  return    0.88  len   386  ent 0.48
+  it    31  steps   1,015,808    5,458/s  win   0.0% (real start   0.0%)  curriculum  80%  return   -2.97  len   500  ent 0.51
+  it    41  steps   1,343,488    5,446/s  win  31.2% (real start   0.0%)  curriculum  80%  return   -0.26  len   366  ent 0.52
+  it    51  steps   1,671,168    5,460/s  win  12.5% (real start   0.0%)  curriculum  80%  return   -3.55  len   438  ent 0.63
+  it    61  steps   1,998,848    5,448/s  win  23.1% (real start   0.0%)  curriculum  80%  return   -2.77  len   387  ent 0.97
+  it    71  steps   2,326,528    5,422/s  win  39.9% (real start   0.0%)  curriculum 100%  return   -0.03  len   314  ent 1.12
+  it    81  steps   2,654,208    5,408/s  win  97.7% (real start 100.0%)  curriculum 100%  return    9.18  len    65  ent 0.72
+  it    91  steps   2,981,888    5,366/s  win  99.3% (real start 100.0%)  curriculum 100%  return   10.35  len    35  ent 0.70
+  it   101  steps   3,309,568    5,414/s  win  98.9% (real start 100.0%)  curriculum 100%  return   10.33  len    37  ent 0.74
+  it   111  steps   3,637,248    5,425/s  win  99.1% (real start 100.0%)  curriculum 100%  return   10.31  len    37  ent 0.80
+  it   121  steps   3,964,928    5,419/s  win  99.1% (real start 100.0%)  curriculum 100%  return   10.26  len    35  ent 0.84
+  it   131  steps   4,292,608    5,428/s  win  97.0% (real start 100.0%)  curriculum 100%  return    9.93  len    44  ent 0.73
+  it   141  steps   4,620,288    5,412/s  win  91.3% (real start 100.0%)  curriculum 100%  return    8.97  len    71  ent 0.71
+  it   151  steps   4,947,968    5,382/s  win  90.7% (real start 100.0%)  curriculum 100%  return    8.83  len    73  ent 0.68
+  it   161  steps   5,275,648    5,374/s  win  95.4% (real start 100.0%)  curriculum 100%  return    9.71  len    51  ent 0.70
+  it   171  steps   5,603,328    5,426/s  win  93.6% (real start 100.0%)  curriculum 100%  return    9.35  len    60  ent 0.68
+  it   181  steps   5,931,008    5,402/s  win  96.4% (real start 100.0%)  curriculum 100%  return    9.82  len    48  ent 0.65
+  it   191  steps   6,258,688    5,427/s  win  96.9% (real start 100.0%)  curriculum 100%  return    9.95  len    45  ent 0.65
+  it   201  steps   6,586,368    5,348/s  win  97.0% (real start 100.0%)  curriculum 100%  return    9.99  len    44  ent 0.61
+  it   211  steps   6,914,048    5,422/s  win  97.8% (real start 100.0%)  curriculum 100%  return   10.12  len    40  ent 0.58
+  it   221  steps   7,241,728    5,412/s  win  97.3% (real start 100.0%)  curriculum 100%  return   10.02  len    42  ent 0.52
+  it   231  steps   7,569,408    5,427/s  win  97.8% (real start 100.0%)  curriculum 100%  return   10.13  len    40  ent 0.47
+  it   241  steps   7,897,088    5,312/s  win  99.5% (real start 100.0%)  curriculum 100%  return   10.42  len    32  ent 0.46
+  TEST tut4_button.txt sampled: win 100.0%, won games take 35 steps, died 0.0%
+  TEST tut4_button.txt greedy: win 100.0%, won games take 35 steps, died 0.0%
+[2026-12-19 20:08] run 8/9: e2_final_lr_high_ippo_s3
+  it     1  steps      32,768    1,876/s  win  98.9% (real start   0.0%)  curriculum  20%  return    9.80  len   233  ent 0.49
+  it     7  steps     229,376    3,060/s  win  98.8% (real start   0.0%)  curriculum  60%  return    9.75  len    17  ent 0.58
+  it    13  steps     425,984    3,066/s  win  20.0% (real start   0.0%)  curriculum  80%  return    0.93  len   404  ent 0.67
+  it    19  steps     622,592    3,058/s  win  21.4% (real start   0.0%)  curriculum  80%  return    0.71  len   395  ent 0.72
+  it    25  steps     819,200    3,057/s  win   8.3% (real start   0.0%)  curriculum  80%  return   -1.68  len   459  ent 0.71
+  it    31  steps   1,015,808    3,057/s  win   0.0% (real start   0.0%)  curriculum  80%  return   -3.20  len   500  ent 0.75
+  it    37  steps   1,212,416    3,057/s  win  15.4% (real start   0.0%)  curriculum  80%  return   -1.92  len   424  ent 0.85
+  it    43  steps   1,409,024    3,055/s  win  23.1% (real start   0.0%)  curriculum  80%  return   -1.52  len   386  ent 1.02
+  it    49  steps   1,605,632    3,054/s  win  33.3% (real start   0.0%)  curriculum  80%  return   -0.83  len   337  ent 1.21
+  it    55  steps   1,802,240    2,744/s  win  25.0% (real start   0.0%)  curriculum  80%  return   -2.13  len   380  ent 1.10
+  it    61  steps   1,998,848    2,902/s  win  58.3% (real start   0.0%)  curriculum  80%  return    3.15  len   219  ent 1.20
+  it    67  steps   2,195,456    3,050/s  win  45.3% (real start   0.0%)  curriculum 100%  return    1.15  len   283  ent 0.95
+  it    73  steps   2,392,064    3,053/s  win  59.8% (real start   0.0%)  curriculum 100%  return    3.49  len   213  ent 1.12
+  it    79  steps   2,588,672    3,049/s  win  90.0% (real start  95.1%)  curriculum 100%  return    7.58  len   125  ent 1.18
+  it    85  steps   2,785,280    3,000/s  win  96.4% (real start  98.6%)  curriculum 100%  return    8.09  len   118  ent 1.06
+  it    91  steps   2,981,888    3,046/s  win  98.9% (real start 100.0%)  curriculum 100%  return    9.96  len    47  ent 0.94
+  it    97  steps   3,178,496    2,986/s  win  96.4% (real start  97.5%)  curriculum 100%  return    9.81  len    52  ent 0.85
+  it   103  steps   3,375,104    3,037/s  win  97.2% (real start  98.7%)  curriculum 100%  return    9.97  len    46  ent 0.92
+  it   109  steps   3,571,712    3,047/s  win  97.3% (real start  98.9%)  curriculum 100%  return    9.98  len    48  ent 0.95
+  it   115  steps   3,768,320    2,983/s  win  97.7% (real start  98.2%)  curriculum 100%  return   10.07  len    44  ent 0.97
+  it   121  steps   3,964,928    2,861/s  win  96.3% (real start  97.9%)  curriculum 100%  return    9.82  len    51  ent 0.99
+  it   127  steps   4,161,536    2,745/s  win  53.5% (real start  60.1%)  curriculum 100%  return    2.68  len   249  ent 0.88
+  it   133  steps   4,358,144    2,979/s  win  95.6% (real start 100.0%)  curriculum 100%  return    9.70  len    54  ent 0.56
+  it   139  steps   4,554,752    2,809/s  win  99.0% (real start 100.0%)  curriculum 100%  return   10.23  len    38  ent 0.59
+  it   145  steps   4,751,360    3,045/s  win  98.1% (real start 100.0%)  curriculum 100%  return   10.06  len    43  ent 0.63
+  it   151  steps   4,947,968    2,878/s  win  95.1% (real start 100.0%)  curriculum 100%  return    9.53  len    59  ent 0.64
+  it   157  steps   5,144,576    2,811/s  win  95.1% (real start 100.0%)  curriculum 100%  return    9.60  len    55  ent 0.63
+  it   163  steps   5,341,184    3,047/s  win  95.5% (real start 100.0%)  curriculum 100%  return    9.66  len    53  ent 0.64
+  it   169  steps   5,537,792    2,675/s  win  95.0% (real start 100.0%)  curriculum 100%  return    9.62  len    54  ent 0.68
+  it   175  steps   5,734,400    2,829/s  win  96.2% (real start 100.0%)  curriculum 100%  return    9.81  len    49  ent 0.67
+  it   180  steps   5,898,240    2,761/s  win  96.7% (real start 100.0%)  curriculum 100%  return    9.92  len    48  ent 0.67
+  it   186  steps   6,094,848    2,668/s  win  96.3% (real start 100.0%)  curriculum 100%  return    9.84  len    49  ent 0.67
+  it   191  steps   6,258,688    2,456/s  win  91.4% (real start 100.0%)  curriculum 100%  return    9.07  len    72  ent 0.65
+  it   196  steps   6,422,528    2,645/s  win  91.1% (real start 100.0%)  curriculum 100%  return    9.03  len    74  ent 0.65
+  it   201  steps   6,586,368    2,323/s  win  95.2% (real start 100.0%)  curriculum 100%  return    9.68  len    55  ent 0.66
+  it   206  steps   6,750,208    2,297/s  win  95.0% (real start 100.0%)  curriculum 100%  return    9.59  len    58  ent 0.67
+  it   211  steps   6,914,048    2,449/s  win  95.2% (real start 100.0%)  curriculum 100%  return    9.67  len    54  ent 0.66
+  it   216  steps   7,077,888    2,597/s  win  93.6% (real start 100.0%)  curriculum 100%  return    9.42  len    62  ent 0.64
+  it   221  steps   7,241,728    2,616/s  win  95.7% (real start 100.0%)  curriculum 100%  return    9.77  len    52  ent 0.62
+  it   226  steps   7,405,568    2,333/s  win  94.6% (real start 100.0%)  curriculum 100%  return    9.61  len    57  ent 0.62
+  it   231  steps   7,569,408    2,165/s  win  94.4% (real start 100.0%)  curriculum 100%  return    9.54  len    58  ent 0.62
+  it   236  steps   7,733,248    2,281/s  win  95.2% (real start 100.0%)  curriculum 100%  return    9.72  len    54  ent 0.62
+  it   241  steps   7,897,088    2,352/s  win  95.3% (real start 100.0%)  curriculum 100%  return    9.75  len    54  ent 0.62
+  TEST tut4_button.txt sampled: win 100.0%, won games take 37 steps, died 0.0%
+  TEST tut4_button.txt greedy: win 100.0%, won games take 37 steps, died 0.0%
+[2026-12-19 20:56] run 9/9: e2_final_lr_high_mappo_s3
+  it     1  steps      32,768    1,431/s  win  97.1% (real start   0.0%)  curriculum  20%  return    9.67  len   274  ent 0.70
+  it     6  steps     196,608    2,600/s  win  98.6% (real start   0.0%)  curriculum  60%  return    9.65  len    21  ent 0.57
+  it    11  steps     360,448    2,579/s  win  66.7% (real start   0.0%)  curriculum  80%  return    6.19  len   176  ent 0.53
+  it    16  steps     524,288    2,595/s  win  50.0% (real start   0.0%)  curriculum  80%  return    4.16  len   256  ent 0.50
+  it    21  steps     688,128    2,708/s  win  23.1% (real start   0.0%)  curriculum  80%  return    0.61  len   387  ent 0.53
+  it    26  steps     851,968    2,502/s  win  23.1% (real start   0.0%)  curriculum  80%  return    0.14  len   388  ent 0.56
+  it    31  steps   1,015,808    2,405/s  win  14.3% (real start   0.0%)  curriculum  80%  return   -1.52  len   430  ent 0.59
+  it    36  steps   1,179,648    2,273/s  win  16.7% (real start   0.0%)  curriculum  80%  return   -1.65  len   418  ent 0.68
+  it    41  steps   1,343,488    2,372/s  win  15.4% (real start   0.0%)  curriculum  80%  return   -2.29  len   425  ent 0.78
+  it    46  steps   1,507,328    2,404/s  win  10.0% (real start   0.0%)  curriculum  80%  return   -3.85  len   452  ent 0.88
+  it    51  steps   1,671,168    2,460/s  win   6.7% (real start   0.0%)  curriculum  80%  return   -4.87  len   467  ent 0.92
+  it    56  steps   1,835,008    2,637/s  win  13.3% (real start   0.0%)  curriculum  80%  return   -4.16  len   436  ent 0.97
+  it    61  steps   1,998,848    2,568/s  win  33.3% (real start   0.0%)  curriculum  80%  return   -1.14  len   338  ent 0.99
+  it    66  steps   2,162,688    2,471/s  win  18.8% (real start   0.0%)  curriculum 100%  return   -3.44  len   409  ent 1.05
+  it    71  steps   2,326,528    2,609/s  win  20.4% (real start   0.0%)  curriculum 100%  return   -2.35  len   401  ent 1.02
+  it    76  steps   2,490,368    2,583/s  win  73.1% (real start   0.0%)  curriculum 100%  return    5.26  len   170  ent 1.18
+  it    81  steps   2,654,208    2,585/s  win  56.2% (real start  69.2%)  curriculum 100%  return    2.78  len   263  ent 0.74
+  it    86  steps   2,818,048    2,528/s  win  98.9% (real start 100.0%)  curriculum 100%  return    8.60  len   121  ent 0.79
+  it    91  steps   2,981,888    2,393/s  win  99.7% (real start 100.0%)  curriculum 100%  return   10.20  len    40  ent 0.82
+  it    96  steps   3,145,728    2,652/s  win  98.7% (real start 100.0%)  curriculum 100%  return   10.09  len    43  ent 0.84
+  it   101  steps   3,309,568    2,574/s  win  99.7% (real start 100.0%)  curriculum 100%  return   10.27  len    40  ent 0.83
+  it   106  steps   3,473,408    2,626/s  win  98.7% (real start 100.0%)  curriculum 100%  return   10.16  len    44  ent 0.83
+  it   111  steps   3,637,248    2,618/s  win  99.1% (real start 100.0%)  curriculum 100%  return   10.21  len    40  ent 0.81
+  it   116  steps   3,801,088    2,583/s  win  99.4% (real start 100.0%)  curriculum 100%  return   10.28  len    36  ent 0.81
+  it   121  steps   3,964,928    2,606/s  win  98.6% (real start 100.0%)  curriculum 100%  return   10.16  len    39  ent 0.83
+  it   126  steps   4,128,768    2,713/s  win  78.0% (real start 100.0%)  curriculum 100%  return    6.74  len   135  ent 0.83
+  it   131  steps   4,292,608    2,703/s  win  95.0% (real start 100.0%)  curriculum 100%  return    9.57  len    55  ent 0.70
+  it   136  steps   4,456,448    2,615/s  win  98.9% (real start 100.0%)  curriculum 100%  return   10.19  len    37  ent 0.69
+  it   141  steps   4,620,288    2,644/s  win  99.8% (real start 100.0%)  curriculum 100%  return   10.28  len    35  ent 0.69
+  it   146  steps   4,784,128    2,698/s  win  91.4% (real start 100.0%)  curriculum 100%  return    8.87  len    72  ent 0.71
+  it   151  steps   4,947,968    2,697/s  win  95.6% (real start 100.0%)  curriculum 100%  return    9.66  len    52  ent 0.69
+  it   156  steps   5,111,808    2,716/s  win  96.5% (real start 100.0%)  curriculum 100%  return    9.84  len    47  ent 0.70
+  it   161  steps   5,275,648    2,611/s  win  95.6% (real start 100.0%)  curriculum 100%  return    9.70  len    51  ent 0.67
+  it   166  steps   5,439,488    2,690/s  win  97.4% (real start 100.0%)  curriculum 100%  return   10.04  len    43  ent 0.64
+  it   171  steps   5,603,328    2,712/s  win  97.2% (real start 100.0%)  curriculum 100%  return    9.98  len    44  ent 0.64
+  it   176  steps   5,767,168    2,583/s  win  95.6% (real start 100.0%)  curriculum 100%  return    9.78  len    52  ent 0.62
+  it   181  steps   5,931,008    2,598/s  win  96.5% (real start 100.0%)  curriculum 100%  return    9.92  len    47  ent 0.62
+  it   186  steps   6,094,848    2,717/s  win  96.4% (real start 100.0%)  curriculum 100%  return    9.91  len    47  ent 0.60
+  it   191  steps   6,258,688    2,574/s  win  96.1% (real start 100.0%)  curriculum 100%  return    9.86  len    48  ent 0.60
+  it   196  steps   6,422,528    2,635/s  win  95.9% (real start 100.0%)  curriculum 100%  return    9.84  len    49  ent 0.59
+  it   201  steps   6,586,368    2,527/s  win  96.2% (real start 100.0%)  curriculum 100%  return    9.91  len    48  ent 0.59
+  it   206  steps   6,750,208    2,491/s  win  96.5% (real start 100.0%)  curriculum 100%  return    9.95  len    46  ent 0.59
+  it   211  steps   6,914,048    2,707/s  win  96.3% (real start 100.0%)  curriculum 100%  return    9.94  len    47  ent 0.59
+  it   216  steps   7,077,888    2,249/s  win  96.8% (real start 100.0%)  curriculum 100%  return   10.03  len    45  ent 0.57
+  it   220  steps   7,208,960    1,981/s  win  97.1% (real start 100.0%)  curriculum 100%  return   10.07  len    43  ent 0.56
+  it   224  steps   7,340,032    2,074/s  win  96.1% (real start 100.0%)  curriculum 100%  return    9.93  len    48  ent 0.55
+  it   229  steps   7,503,872    2,603/s  win  96.4% (real start 100.0%)  curriculum 100%  return    9.98  len    47  ent 0.54
+  it   234  steps   7,667,712    2,434/s  win  96.5% (real start 100.0%)  curriculum 100%  return    9.96  len    46  ent 0.54
+  it   239  steps   7,831,552    2,717/s  win  96.8% (real start 100.0%)  curriculum 100%  return   10.00  len    44  ent 0.53
+  it   244  steps   7,995,392    2,135/s  win  97.1% (real start 100.0%)  curriculum 100%  return   10.06  len    44  ent 0.53
+  TEST tut4_button.txt sampled: win 100.0%, won games take 35 steps, died 0.0%
+  TEST tut4_button.txt greedy: win 100.0%, won games take 35 steps, died 0.0%
+9 of 9 runs finished; results: results\data\e2_final_results.csv

@@ -21,7 +21,7 @@ import sys
 import time
 from pathlib import Path
 
-PROJECT = Path("c:/Users/lovel/Desktop/fireboy-watergirl-marl")
+PROJECT = Path(__file__).resolve().parents[2]  # the repository folder
 HERE = Path(__file__).resolve().parent
 LOG = HERE / "autopilot.log"
 V19_LOG = HERE / "course_v19.log"

@@ -1,0 +1,39 @@
+# E2 final runs: the best setting of the E2 search, with more seeds and steps (plan task T17)
+#   python experiments/run.py e2_final --list
+#
+# Chosen by the rule fixed in e2.yaml (highest mean sampled win of the 2 seeds, then fewest steps to 90%):
+# lr_high (lr 6e-4) was best for all 3 methods (100% win in all 6 runs). For shared it tied with ent_high
+# on win rate and won on steps to 90% (2.62M vs 3.31M mean). Results: results/data/e2_results.csv.
+#
+# 1 setting x 3 methods x 3 seeds = 9 runs of 8M steps. Everything else is the same as in e2.yaml.
+name: e2_final
+seeds: [1, 2, 3]
+algos: [shared, ippo, mappo]
+init_from:
+  shared: checkpoints/c_shared_05_tut3_fires/latest.pt
+  ippo: checkpoints/c_ippo_05_tut3_fires/latest.pt
+  mappo: checkpoints/c_mappo_05_tut3_fires/latest.pt
+test: {games: 256}
+
+settings:
+  level_file: tut4_button.txt
+  total_steps: 8_000_000
+  stop_at_win: 0
+  rehearse: ""
+  envs: 4096
+  lr: 2.5e-4
+  ent_coef: 0.01
+  clip: 0.2
+  rollout: 8
+  curriculum: true
+  random_start: 0.3
+  shaping: 0.02
+  explore_bonus: 0.1
+  first_use_reward: 0.5
+  gem_reward: 0.5
+  box_shaping: 0.1
+  ride_reward: 2.0
+  board_reward: 1.0
+
+variants:
+  lr_high: {lr: 6e-4}

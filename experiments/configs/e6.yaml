@@ -3,12 +3,12 @@
 #   python experiments/run.py e6 --only coop     the cooperative runs first (level 1 exists already)
 #   python experiments/run.py e6 --only solo     when Boshra's level, levels/level1_solo.txt, is on main
 #
-# 2 levels x 3 methods x 1 seed = 6 runs of 20M steps (about 12 hours).
+# 2 levels x 3 methods x 2 seeds = 12 runs of 20M steps (about 12 hours per seed).
 # Every run starts from the network that method had after lesson 37 of its course: it has learned
 # the small skills but has never seen level 1 or its pieces, so both levels are new to it.
 # Compare: final win rate (sampled) and steps_to_90 (training steps until 90% wins).
 name: e6
-seeds: [1]
+seeds: [1, 2]          # seed 2 added on Sun 20 Dec, after seed 1 was done
 algos: [shared, ippo, mappo]
 init_from:
   shared: checkpoints/c_shared_37_tuth1_hole_climb/latest.pt

@@ -21,7 +21,7 @@ game). The method is to build up through small lessons (`levels/tut*.txt`, made 
 Start the queue detached, from the project folder (PowerShell), so it survives the session:
 
 ```powershell
-Start-Process -FilePath python -ArgumentList "-u","tools/autopilot2.py" -WorkingDirectory "c:\Users\lovel\Desktop\fireboy-watergirl-marl" -WindowStyle Hidden -RedirectStandardError "c:\Users\lovel\Desktop\fireboy-watergirl-marl\tools\autopilot2.err"
+Start-Process -FilePath python -ArgumentList "-u","tools/autopilot2.py" -WorkingDirectory (Get-Location) -WindowStyle Hidden -RedirectStandardError "tools\autopilot2.err"
 ```
 
 - `tools/autopilot2.py` reads its own log, `tools/autopilot2.log`. It skips lessons that already passed
@@ -58,8 +58,7 @@ The start brain is `checkpoints/ap_h1_hole_climb_v3`. Status of each step:
 | 8 | level 1: `01.txt`, with `--curriculum-start 100` | not started |
 
 If level 1 passes, the queue backs up to `checkpoints/BEST_level1` and runs a consolidation. Then T06 is
-done: follow CLAUDE.md rule 3 (mark it done in `PLAN_3_WEEKS.md` and write the lecturer email **draft** in
-`emails/`). Level 2 is not in autopilot2 yet. Add it after level 1, built up the same way (in pieces).
+done: follow CLAUDE.md rule 3 (mark it done in `PLAN_3_WEEKS.md`). Level 2 is not in autopilot2 yet. Add it after level 1, built up the same way (in pieces).
 
 **Repair rule** (added because the user insists every earlier lesson keeps working). After every lesson:
 1. Recheck ALL earlier lessons: 64 games, sampled and greedy.
@@ -100,7 +99,7 @@ If you see that line, tell the user and build an easier step.
 
 ## Rules from the user (also in CLAUDE.md and memory)
 
-- **Never commit, push or open PRs. Never send emails**; only write drafts. Leave changes for the user to
+- **Never commit, push or open PRs. Never send emails**, and do not write email drafts. Leave changes for the user to
   commit.
 - Do not bring up task T05 or remind the user of the week-1 plan order.
 - If agents struggle, simplify and build up through easier lessons. After learning something, recheck the

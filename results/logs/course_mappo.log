@@ -2496,7 +2496,7 @@ RECHECK[02 r2] 01.txt: sampled 100%  greedy 100%
 RECHECK[02 r2] 02.txt: sampled 95%  greedy 100%
 [2026-12-11 02:57] recheck after 02: all 44 lessons OK
 [2026-12-11 02:57] *** 02.txt PASSED: total training steps so far 178,388,992
-[2026-12-11 02:57] final network copied to C:\Users\lovel\Desktop\fireboy-watergirl-marl\checkpoints\FINAL_c_mappo\latest.pt
+[2026-12-11 02:57] final network copied to checkpoints\FINAL_c_mappo\latest.pt
 [2026-12-11 02:57] FINAL TEST 01.txt sampled: win 98.4%, won games take 195 steps, died 0.4%
 [2026-12-11 02:58] FINAL TEST 01.txt greedy: win 100.0%, won games take 302 steps, died 0.0%
 [2026-12-11 02:58] FINAL TEST 02.txt sampled: win 95.3%, won games take 188 steps, died 4.7%

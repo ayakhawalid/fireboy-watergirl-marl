@@ -286,7 +286,7 @@ level 1, switch the main experiments to the grid version (see §8).
 | **Aya** | Cooperative level 1 and hold buttons (with help from Boshra); rewards and curriculum (easier level variants), extra levels | Repository management, README |
 | **Firas** | Algorithms: IPPO and Shared PPO | Logging (TensorBoard), plots |
 | **Mohamed** | Algorithms: MAPPO | Experiment runs (seeds, tuning), videos |
-| **Everyone** | Report sections for their own part; presentation | Review each other's pull requests |
+| **Everyone** | Report sections for their own part; presentation | Review each other's changes |
 
 ---
 
@@ -321,11 +321,10 @@ level 1, switch the main experiments to the grid version (see §8).
 
 ## 10. Git rules
 
-1. **Never push directly to `main`.** Each task gets its own branch:
-   `git checkout -b feature/env-wrapper`
-2. Commit small and often, with clear messages.
-3. When done: push the branch, open a **Pull Request**, and one teammate reviews it before merging.
-4. Before starting work: `git pull origin main`
+1. Everyone works on `main`; no new branches or pull requests.
+2. Before starting work: `git pull origin main`
+3. Commit small and often, with clear messages.
+4. When done: push straight to `main` (if the push is rejected, `git pull origin main` first, then push again).
 5. Don't commit trained models, logs or `.venv` (already in `.gitignore`).
 
 ---

@@ -169,6 +169,16 @@ counted over many games yet; a heatmap or event count (plan task T15) could meas
 - This may explain part of why shared PPO's level 2 games are the shortest (145 / 141 steps).
 - Worth checking with the solver whether the level can be finished without those buttons. If yes,
   that is a level design gap, not an agent mistake.
+- **Checked 18 Dec (plan task T29): yes, the last 2 buttons are not needed.** `python tools/check_level2_buttons.py`
+  solves level 2 (both heroes acting at once) three times:
+  - all 4 buttons: solvable in 111 steps;
+  - without the last 2 buttons (row 3, they move the horizontal platform near the doors): solvable,
+    also in **111 steps**, so the shortest solution never uses them;
+  - without the first 2 buttons (row 16, the vertical platform): **not solvable**, so that pair is
+    the real cooperation in level 2.
+  - So skipping the last 2 buttons is the shortest way to win, not an agent mistake: MAPPO and shared
+    PPO found it, and IPPO took a longer route. The level file is not changed (the results were made on it).
+    For the report: level 2's forced cooperation is the first pair of buttons only.
 
 **Level 1, the button (MAPPO):**
 - After the second hero has passed the platform, the hero on the button "glitches" for 100+ steps:
@@ -218,8 +228,7 @@ These are logged as `NOTE (host)` lines. None of them changed code or rules.
   at 100% greedy.
 - **Honesty:** the reverse curriculum starts training games along the solver's route. All final tests
   start from the real start with no help.
-- **Open question for the lecturer** (in the draft `emails/T26_shared_course.md`): run extra seeds on a
-  shorter part of the course, or state one seed as a limitation?
+- **Open question:** run extra seeds on a shorter part of the course, or state one seed as a limitation?
 
 ---
 

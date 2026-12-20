@@ -1,0 +1,8 @@
+# The exact versions all results were made with (Python 3.12.10, Windows 10, GTX 1660).
+# requirements.txt has looser versions for playing the game; use this file to reproduce the results.
+# torch: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+pygame==2.6.1
+torch==2.14.1
+numpy==2.4.6
+pyyaml==6.0.3
+matplotlib==3.10.9

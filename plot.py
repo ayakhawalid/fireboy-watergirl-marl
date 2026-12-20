@@ -4,6 +4,8 @@
     python plot.py runs/<name1> runs/<name2>    several runs in one figure
     python plot.py runs/e3_*                runs that differ only in _s1, _s2, ... become one line: mean ± std
     python plot.py runs/e3_* --out e3       choose the name of the figure
+    python plot.py runs/e3_* --out e3 --title "E3" --label e3_sparse_no_curriculum_shared=Neither
+                                            title and legend text (--label can be repeated)
     python plot.py --e1                     shared PPO, IPPO and MAPPO: lessons passed, level 1 and level 2
 
 The curves show the win rate from the real start, averaged over the last 5 updates that have one.
@@ -102,7 +104,7 @@ def save(fig, name: str) -> None:
     print("saved", out.relative_to(ROOT))
 
 
-def plot_runs(runs: list[Path], out: str) -> None:
+def plot_runs(runs: list[Path], out: str, title: str = "", labels: dict[str, str] | None = None) -> None:
     groups: dict[str, list[Path]] = {}
     for run in runs:
         groups.setdefault(group_name(run), []).append(run)
@@ -111,10 +113,11 @@ def plot_runs(runs: list[Path], out: str) -> None:
     else:  # the part that all names share: e3_a, e3_b -> e3
         default = os.path.commonprefix(list(groups)).rpartition("_")[0] or "runs"
     name = out or default
-    fig, ax = win_rate_axes(name)
+    fig, ax = win_rate_axes(title or name)
     for group, members in groups.items():
         steps, mean, std = over_seeds(members)
-        label = f"{group} ({len(members)} seeds)" if len(members) > 1 else members[0].name
+        shown = (labels or {}).get(group, group)
+        label = f"{shown} ({len(members)} seeds)" if len(members) > 1 else (labels or {}).get(group, members[0].name)
         line, = ax.plot(steps / 1e6, mean, label=label)
         if std is not None:
             ax.fill_between(steps / 1e6, np.clip(mean - std, 0, 1), np.clip(mean + std, 0, 1),
@@ -161,7 +164,8 @@ def find_runs(patterns: list[str]) -> list[Path]:
     """The run folders. Expands * itself, because the Windows command line does not."""
     runs: list[Path] = []
     for pattern in patterns:
-        found = [Path(p) for p in sorted(glob.glob(pattern))] if glob.has_magic(pattern) else [Path(pattern)]
+        found = ([Path(p) for p in sorted(glob.glob(pattern)) if (Path(p) / "log.csv").exists()]  # skips e3_queue.err
+                 if glob.has_magic(pattern) else [Path(pattern)])
         runs += [r for r in found if r not in runs]
         if not found:
             sys.exit(f"no run matches {pattern}")
@@ -175,6 +179,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("runs", nargs="*", help="run folders, for example runs/e3_*")
     p.add_argument("--out", default="", help="name of the figure, without .png")
+    p.add_argument("--title", default="", help="title above the plot (default: the figure name)")
+    p.add_argument("--label", action="append", default=[], metavar="GROUP=TEXT",
+                   help='legend text for a group of runs, e.g. e3_sparse_no_curriculum_shared="Neither" (repeatable)')
     p.add_argument("--e1", action="store_true", help="the three figures of the method comparison")
     a = p.parse_args()
     if a.e1 == bool(a.runs):
@@ -182,4 +189,4 @@ if __name__ == "__main__":
     if a.e1:
         plot_e1()
     else:
-        plot_runs(find_runs(a.runs), a.out)
+        plot_runs(find_runs(a.runs), a.out, a.title, dict(x.split("=", 1) for x in a.label))

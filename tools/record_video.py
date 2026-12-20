@@ -127,7 +127,7 @@ def main() -> None:
         write_mp4(out / f"{name}.mp4", imgs)
         if a.gif:
             write_gif(out / f"{name}.gif", imgs)
-        print(f"{name}: {outcome} ({mode}) -> {out / (name + '.mp4')}", flush=True)
+        print(f"{name}: {outcome} ({mode}) -> {(out / (name + '.mp4')).relative_to(PROJECT)}", flush=True)
     if a.montage:
         def all_lessons():
             for name, _ in ORDER:
@@ -135,7 +135,7 @@ def main() -> None:
                 print(f"montage {name}: {outcome} ({mode})", flush=True)
                 yield from frames(name, snaps, outcome, mode, level, ck_name)
         write_mp4(out / "all_lessons.mp4", all_lessons())
-        print(f"montage -> {out / 'all_lessons.mp4'}")
+        print(f"montage -> {(out / 'all_lessons.mp4').relative_to(PROJECT)}")
 
 
 if __name__ == "__main__":

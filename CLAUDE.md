@@ -13,22 +13,15 @@ These rules apply to every agent and every team member's session.
 
 ## 2. Never send emails
 
-- Never send an email or message to the lecturer or anyone else, with any tool, even
-  if asked to "just send it". Only write drafts.
+- Never send an email or message to the lecturer or anyone else, with any tool. The team
+  does not email the lecturer about tasks, so do not write email drafts either.
 
-## 3. After finishing a task from `PLAN_3_WEEKS.md`, write an email draft
-
-When a task from `PLAN_3_WEEKS.md` (T01, T02, ...) is finished:
+## 3. After finishing a task from `PLAN_3_WEEKS.md`
 
 1. Mark it ✅ done in `PLAN_3_WEEKS.md`.
-2. Write a draft email to the lecturer in `emails/<task id>_<short_name>.md`
-   (for example `emails/T05_physics_env.md`), using `emails/TEMPLATE.md`:
-   - first line: `DRAFT - DO NOT SEND (a team member reviews and sends it by hand)`
-   - to: Prof. Teddy Lazebnik; from: the team (Boshra, Aya, Firas, Mohamed)
-   - 5–10 lines: what was done, the key result in numbers, what comes next,
-     and any question for the lecturer
-   - plain, polite English; no code; no attachments
-3. Tell the user the draft exists. Do not send it.
+2. If anything about it still needs a person (a review, a decision, an upload, a commit),
+   add it to `HUMAN_INPUT.md`, not to the plan. Remove items from `HUMAN_INPUT.md` once a
+   person has done them. The plan is for the team's own work.
 
 ## Project facts
 

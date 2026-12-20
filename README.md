@@ -76,6 +76,39 @@ one tile in the physics version (1/8 s). The rules are listed at the top of
 `fbwg/grid.py`. Training logs go to `runs/<run>/log.csv`, checkpoints to
 `checkpoints/<run>/latest.pt`.
 
+## Reproduce the results
+
+All results use the grid version on one GPU (we used a GTX 1660, 6 GB), with Python 3.12.10 and
+the exact package versions in `requirements-exact.txt` (PyTorch 2.14.1 with CUDA 12.6). The trained networks are not in git: get the
+`checkpoints/FINAL_c_<algo>/` folders (and, for E2, E3 and E6, the lesson networks they start from)
+from the GitHub release and put them under `checkpoints/`. The training logs (`runs/<run>/log.csv`) are not
+in git either: the figures need them, so get `runs.zip` from the same release and unzip it in the
+project folder. Without them, the commands that only test or list still work, and the figure scripts
+skip the learning curves. Every run writes its settings at the top of
+its log, and every experiment reads its settings from `experiments/configs/<name>.yaml`.
+
+| Result | Command | Time on our GPU |
+|---|---|---|
+| E1: the full training course, one method | `python -u tools/course.py --algo shared` (or `ippo`, `mappo`) | about 1–1.5 days each |
+| E1: final test of a trained network | `python train.py --test checkpoints/FINAL_c_mappo/latest.pt --level-file 01.txt --eval-games 256` (and `02.txt`) | 1 minute |
+| E1: the figures | `python plot.py --e1` | 1 minute |
+| E2: hyperparameter search | `python experiments/run.py e2` | about 19 h |
+| E2: final runs of the best setting | `python experiments/run.py e2_final` | about 7 h |
+| E2: table and figures | `python tools/e2_report.py` | 1 minute |
+| E3: shaping and curriculum ablation | `python experiments/run.py e3` | about 6.5 h |
+| E3: the figure | `python plot.py "runs/e3_*" --out e3 --title "E3" --label e3_sparse_no_curriculum_shared=Neither ...` (one `--label` per variant) | 1 minute |
+| E6: solo vs cooperative level | `python experiments/run.py e6` | about 12 h |
+| Level 2 without its last 2 buttons (T29) | `python tools/check_level2_buttons.py` | about 20 minutes |
+| Recordings for heatmaps and behaviour (T15) | `python tools/record_games.py` | a few minutes |
+| Heatmaps and behaviour table | `python tools/t15_heatmaps.py` | 1 minute |
+| The whole report in one file | `python tools/build_report.py` | seconds |
+| Physics RL environment check (T05): a random agent plays 1,000 episodes | `python tools/physics_random.py` | about 15 minutes (CPU) |
+| Demo videos | `python tools/record_video.py checkpoints/FINAL_c_mappo/latest.pt --levels 01,02 --gif` | a few minutes |
+
+`python experiments/run.py <name> --list` shows the runs of an experiment and which are done; a stopped
+queue continues where it left off. Figures go to `report/figures/`, experiment results to
+`results/data/`, and `results/RESULTS.md` explains every number.
+
 ## Code structure
 
 ```
@@ -96,6 +129,10 @@ experiments/   run.py and one settings file per experiment (configs/*.yaml)
 levels/        01.txt, 02.txt (from the original game) and your own levels
 res/           graphics, font and sounds (from the original game)
 tests/         headless tests: python tests/test_world.py, python tests/test_grid.py
+tools/         course.py (the training course), record_games.py, record_video.py, check_level2_buttons.py
+plot.py        learning curves from runs/*/log.csv
+results/       RESULTS.md, result tables (data/) and logs (logs/)
+report/        report sections, tables and figures
 ```
 
 ### Using the game logic directly

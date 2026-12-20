@@ -329,7 +329,7 @@ class Course:
         final = PROJECT / "checkpoints" / f"FINAL_{self.prefix}"
         final.mkdir(parents=True, exist_ok=True)
         shutil.copy2(brain, final / "latest.pt")
-        self.log(f"final network copied to {final / 'latest.pt'}")
+        self.log(f"final network copied to {(final / 'latest.pt').relative_to(PROJECT) if (final / 'latest.pt').is_relative_to(PROJECT) else final / 'latest.pt'}")
         self.final_test(final / "latest.pt", milestones)
         self.log("=== course done ===")
 

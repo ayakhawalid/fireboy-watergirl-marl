@@ -1,0 +1,8 @@
+[2026-12-19 21:49] T15 recordings
+shared_01: 256 games, won 100.0%, died 0.0%, mean length 175.1 -> results\data\t15\shared_01.npz
+shared_02: 256 games, won 100.0%, died 0.0%, mean length 144.4 -> results\data\t15\shared_02.npz
+ippo_01: 256 games, won 100.0%, died 0.0%, mean length 182.7 -> results\data\t15\ippo_01.npz
+ippo_02: 256 games, won 96.5%, died 3.5%, mean length 161.6 -> results\data\t15\ippo_02.npz
+mappo_01: 256 games, won 98.0%, died 0.8%, mean length 200.8 -> results\data\t15\mappo_01.npz
+mappo_02: 256 games, won 96.9%, died 3.1%, mean length 188.1 -> results\data\t15\mappo_02.npz
+events: results\data\t15\events.csv (3072 lines)

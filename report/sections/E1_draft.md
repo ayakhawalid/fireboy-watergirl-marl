@@ -1,7 +1,8 @@
 # E1: Shared PPO, IPPO and MAPPO on the full course (DRAFT)
 
 <!-- About 1.5 pages. Figure and table numbers are placeholders until the report's order is fixed.
-     The learning curves (Firas's e1_level1 / e1_level2) are added on Sunday 20 Dec. -->
+     Figures: X = report/figures/e1_progress.png, Y = e1_steps_per_lesson.png,
+     V = e1_level1.png, W = e1_level2.png (made with `python plot.py --e1`). -->
 
 ## Setup
 
@@ -34,6 +35,26 @@ Figure Y shows where the steps went. Each method had a different weak spot:
 The course itself went most smoothly for MAPPO: it passed all 51 lessons with 4 extra tries and
 35 repairs, against 7 and 52 for IPPO, and 12 and 55 for shared PPO, which passed 49 of the 51
 lessons.
+
+## Learning curves on the two main levels
+
+Figures V and W show the win rate from the real start while each method trained on level 1 and
+level 2 (the level's own training runs only; repairs are not included, so the totals are slightly
+lower than in Figure Y). Because of the reverse curriculum, training games first start close to
+the doors and move back towards the real start as the agents improve. The win rate from the real
+start therefore stays near zero for most of the training and then rises quickly once the training
+games start from the real start too. The curves show when that point was reached, not a slow
+improvement.
+
+On level 1 (Figure V), shared PPO reached it first, after about 2.5M steps, and passed the 90% test
+after 4.9M. IPPO stayed at zero for longer but then rose almost straight to 90%, after 8.7M steps.
+MAPPO needed two tries (22.8M steps): its first try ended without passing, with only short
+spikes of a few percent, and the second try rose quickly near the end.
+
+On level 2 (Figure W), MAPPO and IPPO each passed in one try, after 3.2M and 5.1M steps. Shared PPO
+needed three tries and 60.1M steps; the win rate from the real start stayed at zero until the
+last few hundred thousand steps. Together with its two failed pieces of level 2 (lessons 49 and
+50), this is where shared PPO lost most of its budget.
 
 ## Final performance
 

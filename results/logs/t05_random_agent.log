@@ -1,0 +1,14 @@
+100 episodes, 24,045 steps, 243 steps/s
+200 episodes, 47,340 steps, 248 steps/s
+300 episodes, 70,605 steps, 248 steps/s
+400 episodes, 92,265 steps, 251 steps/s
+500 episodes, 113,490 steps, 254 steps/s
+600 episodes, 139,200 steps, 257 steps/s
+700 episodes, 161,760 steps, 259 steps/s
+800 episodes, 186,660 steps, 260 steps/s
+900 episodes, 211,515 steps, 259 steps/s
+1000 episodes, 234,180 steps, 257 steps/s
+
+01.txt: 1000 episodes without errors in 15.2 min (15 games, 3 worker processes, 25 ticks per step)
+ended: won 0, died 922, out of time 78; mean length 233 steps
+speed: 257 steps/s = 6,420 physics ticks/s (the grid version on the GPU: about 2,000-4,500 steps/s per method during training)
