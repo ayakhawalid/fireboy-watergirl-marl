@@ -2,6 +2,7 @@
 
     python -u tools/course.py --algo ippo            the full course (about 2 days)
     python -u tools/course.py --algo ippo --trial    a short check that everything starts (a few minutes)
+    python -u tools/course.py --algo ippo --seed 2   the same course with another seed (plan task T30)
 
 Every method (shared / ippo / mappo) goes through exactly the same course: the same lessons in the same
 order, the same step limits, rehearsal, rechecks and repairs, and the same reward settings. Only --algo
@@ -129,8 +130,8 @@ FINAL_GAMES = 256
 
 # ------------------------------------------------------------------------------------------- the runner
 class Course:
-    def __init__(self, algo: str, tag: str, view: bool, scale: float, n_lessons: int, trial: bool):
-        self.algo, self.view, self.scale, self.trial = algo, view, scale, trial
+    def __init__(self, algo: str, tag: str, view: bool, scale: float, n_lessons: int, trial: bool, seed: int = 1):
+        self.algo, self.view, self.scale, self.trial, self.seed = algo, view, scale, trial, seed
         self.prefix = f"c{tag}_{algo}" if tag else f"c_{algo}"
         name = f"course{tag}_{algo}" if tag else f"course_{algo}"
         self.log_path = PROJECT / "runs" / f"{name}.log"
@@ -161,14 +162,16 @@ class Course:
 
     def header(self) -> None:
         def git(*a):
-            return subprocess.run(["git", *a], cwd=PROJECT, capture_output=True, text=True).stdout.strip()
+            return subprocess.run(["git", *a], cwd=PROJECT, capture_output=True, text=True,
+                              encoding="utf-8", errors="replace").stdout.strip()
         commit, dirty = git("rev-parse", "HEAD"), git("status", "--porcelain", "--untracked-files=no")
         code = commit + ("+" + hashlib.sha1(git("diff", "HEAD").encode()).hexdigest()[:10] if dirty else "")
         code += "/course.py " + hashlib.sha1(Path(__file__).read_bytes()).hexdigest()[:10]  # may be uncommitted
         old = self.state.get("code")
         self.state.setdefault("code", code)
         self.save()
-        self.log(f"=== course started: algo {self.algo}, runs {self.prefix}_*, python {sys.version.split()[0]}")
+        self.log(f"=== course started: algo {self.algo}, seed {self.seed}, runs {self.prefix}_*, "
+                 f"python {sys.version.split()[0]}")
         self.log(f"code: {code}" + (" (WITH UNCOMMITTED CHANGES)" if dirty else ""))
         if old and old != code:
             self.log(f"!!! the code changed since this course started (was {old}): the methods are only comparable "
@@ -192,6 +195,8 @@ class Course:
         cmd = [PY, "-u", "train.py", "--algo", self.algo, "--level-file", file, "--run-name", run,
                "--total-steps", str(max(1, int(steps * self.scale))),
                "--rehearse", ",".join(f for f in rehearse if f != file)] + flags + (extra or [])
+        if self.seed != 1:
+            cmd += ["--seed", str(self.seed)]  # seed 1 is train.py's default: the E1 courses ran with it
         if not self.view:
             cmd.append("--no-view")
         if ckpt.exists() and out.exists():
@@ -371,14 +376,18 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--algo", choices=["shared", "ippo", "mappo"], required=True)
     p.add_argument("--tag", default="", help="a name for a separate course (its own runs, log and state)")
+    p.add_argument("--seed", type=int, default=1,
+                   help="training seed for every run of the course (default 1, as in E1). Another seed needs its "
+                        "own --tag; without one, the tag becomes s<seed> (runs c_s2_<algo>_*, log course_s2_<algo>.log)")
     p.add_argument("--no-view", action="store_true", help="no live window")
     p.add_argument("--trial", action="store_true",
                    help="short check: the first 2 lessons at 2%% of their steps, one try, one recheck")
     a = p.parse_args()
     if a.trial:
-        Course(a.algo, a.tag or "trial", not a.no_view, 0.02, 2, True).run()
+        Course(a.algo, a.tag or "trial", not a.no_view, 0.02, 2, True, a.seed).run()
     else:
-        Course(a.algo, a.tag, not a.no_view, 1.0, 0, False).run()
+        tag = a.tag or (f"_s{a.seed}" if a.seed != 1 else "")
+        Course(a.algo, tag, not a.no_view, 1.0, 0, False, a.seed).run()
 
 
 if __name__ == "__main__":

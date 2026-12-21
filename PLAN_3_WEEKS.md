@@ -1,60 +1,64 @@
-# Plan until submission (20 – 31 December 2026)
+# Plan until submission (20 – 26 December 2026)
 
 **Team:** Boshra, Aya, Firas, Mohamed · **Course:** Reinforcement Learning, University of Haifa
-(Prof. Teddy Lazebnik) · **Submit:** Tue 29 Dec (deadline Thu 31 Dec): report (8–20 pages), code,
-presentation.
+(Prof. Teddy Lazebnik) · **Submit: Sat 26 Dec** (deadline Thu 31 Dec, so 27–31 Dec are spare): report
+(8–20 pages), code, presentation.
 
-**Where we are (Sun 20 Dec):** all grid experiments are done except the second E6 seed, which runs on the
-GPU until about 01:00–02:00 Mon 21 Dec. Every report section has a draft except E4 and the conclusion
-(`python tools/build_report.py` builds `report/report_draft.md` and lists the gaps). The physics version
-is **low priority**: the grid results are the main results. All numbers: `results/RESULTS.md`.
+**Where we are (Sun 20 Dec):** all grid experiments are done, including both E6 seeds; the GPU is free. Every report section has a draft except E4 and the conclusion, and
+the drafts are cut to fit 20 pages (`python tools/build_report.py` builds `report/report_draft.md`
+and counts the words). The physics version is **low priority**: the grid results are the main results.
+All numbers: `results/RESULTS.md`.
+
+**Who works when:** Aya 3 hours a day; Boshra and Firas Fri 25 and Sat 26 Dec only; Mohamed every day.
+Everyone works with an AI agent.
 
 ---
 
-## Open tasks
+## Day by day
 
-| Task | Owner | What | Done when | Due |
+| Day | Mohamed | Aya (3 h) | Boshra and Firas | End of the day |
 |---|---|---|---|---|
-| T12b | **Aya** (numbers: agent) | Update E6 with the second seed: table, figure, section (seed 2 of shared PPO learned the cooperative level, unlike seed 1) | `report/sections/E6_draft.md` covers both seeds | Mon 21 Dec |
-| T10 | **Mohamed** | First physics training (`fbwg/physenv.py`): an easy level, then level 1 | Win rate > 0, **or** a clear explanation of why not | Tue 22 Dec |
-| T16 / T30 | **Mohamed** | After the 22 Dec decision (below): **E4** physics vs grid (T16), **or** a second seed for E1 (T30, needs a `--seed` option in `tools/course.py`) | E4 table and plot, or the second seed in the E1 table | Sat 26 Dec |
-| T18 | **Firas** | Final figures in one style, with captions, in `report/figures/` | Every figure the report uses exists | Fri 25 – Sat 26 Dec |
-| T19 | **Boshra** | Slides for the 15-minute talk, with the demo clips. Marked spaces for results not in yet | Slides ready for the rehearsal | Sat 26 Dec |
-| T31 | **Firas** | Follow the README from a fresh copy of the repository on his own PC and fix what breaks | Someone else can reproduce a result | Sat 26 Dec |
-| T21 | **Everyone** | Rehearsal of the presentation | One full rehearsal, timed | Sat 26 Dec, evening |
-| T20 | **Everyone** | Report: review the drafts, write the conclusion, cut to 20 pages (sections below) | Full draft Sun 27 Dec, final text Mon 28 Dec | Mon 28 Dec |
-| T22 | **Mohamed + Aya** | Final check (tests pass, numbers match the CSV files, networks on a GitHub release), then submit | Submitted | Tue 29 Dec |
+| **Sun 20 Dec** | – | – | – | Report cut to about 20 pages ✅ |
+| **Mon 21 Dec** | ✅ E6 with both seeds: table, figure, section (T12b). ✅ Connect training to the physics version (T10: `train_physics.py`, `tools/physics_queue.py`) | Read the whole cut report draft; mark what is wrong or unclear | – | E6 final; physics training ready for the laptop |
+| **Tue 22 Dec** | Review your own sections: problem formulation, training course, E3, reproducibility | Review E1, E2, E6, behaviour, discussion; write the conclusion | – | Every section reviewed by its owner |
+| **Wed 23 Dec** | Put the sections into one document; check every number against the CSV files | Edit the whole report: same terms everywhere, no repeats | – | **Full draft**, sent to everyone |
+| **Thu 24 Dec** | E4 section or second E1 seed into the report (from the GPU queue); GitHub release with the networks and `runs.zip` | Last edit with Mohamed's results; the main results for the slides to Boshra | – | Report text final except small fixes |
+| **Fri 25 Dec** | Help with the slides and the demo clips | – | **Boshra:** slides (T19), review related work, methods, limitations. **Firas:** final figures and captions (T18); follow the README on a fresh copy of the repository (T31) | Slides done. **Rehearsal in the evening, everyone (T21)** |
+| **Sat 26 Dec** | Final check: tests pass, numbers match, PDF and page count (T22) | Last read of the PDF | **Boshra:** fixes from the rehearsal. **Firas:** fixes from the README test | **Submitted** |
 
-**Decision on Tue 22 Dec (Mohamed and Aya, 15 minutes):** is the physics version learning? **Yes:** the
-GPU goes to E4 (T16). **No:** it goes to the second E1 seed (T30, about 3.5 days), and E4 is written as
-"harder, and why".
+---
 
-**No new results after Sat 26 Dec.** What is not finished goes into "future work". If time gets short,
-drop in this order: T30, the small-step physics actions, E4.
+## GPU queue
+
+One GPU (JCS's PC), one run at a time. Runs on their own; Mohamed starts each one. **Last results at noon
+Thu 24 Dec**: a run that cannot finish by then is not started, and what is missing goes to "future work".
+
+| # | Run | Uses | When | Status |
+|---|---|---|---|---|
+| 1 | **E6 seed 2** (6 runs × 20M steps): `python experiments/run.py e6` | GPU + 1 CPU core | Sun 20, 12:52 – Sun 20, evening | ✅ done |
+| 2 | **Physics training + E4** (T10, T16), on the **laptop** (CPU): zero-shot test of the 3 grid networks, `tut1_walk` from scratch, then each grid network trained further on physics level 1. `python -u tools/physics_queue.py --workers 3`; setup: `PHYSICS_LAPTOP.md` | laptop CPU | from Tue 22 Dec, about 35–55 h | ready to start. Zero-shot on level 1 (32 games, this PC): 0% wins for all 3 methods |
+| 3 | **Second E1 seed** for all 3 methods (T30): `python -u tools/course.py --algo <method> --seed 2 --no-view` (the `--seed` option is ready). | GPU | about 3.4 days (82 h in E1: shared 26 h, MAPPO 25 h, IPPO 31.5 h), started Sun 20 Dec 23:35, order shared → MAPPO → IPPO; paused 00:17–01:57 Mon 21; ends about Thu 24 Dec 11:40. Logs: `runs/course_s2_<method>.log` | running (chosen: E1 settings unchanged) |
 
 ---
 
 ## Report sections
 
-The page budget adds up to 20 pages with figures. Every draft is in `report/sections/`.
+About 8,000 words of text plus figures and tables = 20 pages. Every draft is in `report/sections/`.
 
-| Section | Owner | Pages | Status |
+| Section | Owner | Words | Status |
 |---|---|---|---|
-| Overview | Aya + Mohamed | 1 | draft |
-| Related work | Boshra | 1 | draft |
-| Problem formulation and environments | Mohamed | 2 | draft |
-| Methods | Boshra | 1.5 | draft |
-| Training course | Mohamed | 1 | draft |
-| Setup table | Firas | 0.5 | draft |
-| E1 (method comparison) | Aya | 2 | draft |
-| E2 (settings), E3 (shaping and curriculum) | Aya, Mohamed | 2 | drafts |
-| E6 (solo vs cooperative) and behaviour | Aya | 2 | drafts; E6 waits for seed 2 |
-| E4 (physics) | Mohamed | 1 | not started (after the 22 Dec decision) |
-| Discussion and conclusion | Aya | 1.5 | discussion drafted; conclusion on Sun 27 Dec |
-| Limitations, reproducibility | Boshra, Mohamed | 1.5 | drafts |
-
-**Last days:** Sun 27 Dec full draft (Mohamed puts the sections together) · Mon 28 Dec Aya edits the whole
-report; Mohamed checks numbers, figures and page count · Tue 29 Dec last read of the PDF, then submit.
+| Overview | Aya + Mohamed | 400 | draft, cut |
+| Related work | Boshra | 550 | draft, cut |
+| Problem formulation and environments | Mohamed | 800 | draft, cut |
+| Methods | Boshra | 600 | draft, cut |
+| Training course | Mohamed | 500 | draft, cut |
+| Setup table | Firas | table | draft |
+| E1 (method comparison) | Aya | 800 | draft, cut |
+| E2 (settings), E3 (shaping and curriculum) | Aya, Mohamed | 1,100 | drafts, cut |
+| E6 (solo vs cooperative) and behaviour | Aya | 1,000 | drafts; E6 has both seeds |
+| E4 (physics) | Mohamed | 400 | Thu 24 Dec |
+| Discussion and conclusion | Aya | 800 | discussion drafted; conclusion Tue 22 Dec |
+| Limitations, reproducibility | Boshra, Mohamed | 650 | drafts, cut |
 
 ---
 
@@ -67,8 +71,8 @@ and `README.md`. Highlights:
   most (332M); one seed each.
 - **E2:** a learning rate of 6e-4 is best for all three methods (9 of 9 final runs at 100%).
 - **E3:** without shaping and without the reverse curriculum, nothing is learned; either one alone is enough.
-- **E6 (seed 1):** no method learned cooperative level 1 in 20M steps; MAPPO and shared PPO learned the solo
-  version.
+- **E6 (2 seeds, T12 + T12b):** only 1 of 6 runs learned cooperative level 1 in 20M steps (shared PPO, seed 2);
+  shared PPO and MAPPO learned the solo version with both seeds; IPPO failed both levels.
 - **Behaviour (T15):** shared PPO has fixed roles; shared PPO and MAPPO skip the unneeded buttons of level 2.
 - **Physics (T05):** `fbwg/physenv.py` works with the grid networks unchanged; 257 steps/s on the CPU.
 

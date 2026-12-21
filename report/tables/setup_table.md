@@ -1,7 +1,7 @@
 # Experimental setup (DRAFT)
 
 <!-- Sources: results/RESULTS.md, experiments/configs/e2.yaml, e3.yaml, e6.yaml, marl/ppo.py (PPOConfig).
-     E2 and E6 were not run yet when this was written (18 Dec); check the numbers when they are. -->
+     Cut on 20 Dec (agent): the E2/E3 details are in their sections. E6 seed 2 finishes about 01:00-02:00 Mon 21 Dec. -->
 
 ## Hardware and software
 
@@ -37,12 +37,4 @@
 | E2 search | Which training settings work best for each method? | all 3 | `tut4_button` (lesson 6) | Each method's lesson 5 network | 4M | 2 | 48 (8 settings × 3 methods × 2 seeds) |
 | E2 final | How good is the best setting of each method? | all 3 | `tut4_button` | Each method's lesson 5 network | 8M | 3 | 9 |
 | E3 | How much do reward shaping and the reverse curriculum help? | shared PPO | `tutl1a_bottom` (first piece of level 1) | Shared PPO's lesson 37 network | 10M | 3 | 12 (4 variants × 3 seeds) |
-| E6 | How much harder is a level that needs cooperation? | all 3 | Level 1 (cooperative) and its solo version | Each method's lesson 37 network | 20M | 1 | 6 (2 levels × 3 methods) |
-
-**E2 settings.** Each setting changes one value from the normal one: learning rate 1·10⁻⁴ or
-6·10⁻⁴ (normal 2.5·10⁻⁴), entropy weight 0.003 or 0.03 (normal 0.01), clip range 0.1 or 0.3 (normal
-0.2), or 16 steps per update instead of 8; plus the normal setting itself. The best setting has the
-highest final win rate (mean of 2 seeds), then the fewest steps to 90%.
-
-**E3 variants.** With and without reward shaping (all shaping rewards set to 0), and with and
-without the reverse curriculum; no rehearsal and no random starts.
+| E6 | How much harder is a level that needs cooperation? | all 3 | Level 1 (cooperative) and its solo version | Each method's lesson 37 network | 20M | 2 | 12 (2 levels × 3 methods × 2 seeds) |

@@ -1,67 +1,39 @@
 # Behaviour of the trained agents (DRAFT)
 
-<!-- About 1 page. Owner: Aya. Figures: report/figures/t15_01.png (Figure H1), t15_02.png (Figure H2).
-     Table: report/tables/T15_behaviour.md. Made by `python tools/record_games.py` (256 games per network
-     and level, recorded 19 Dec) and `python tools/t15_heatmaps.py`. The E6 part (solo vs cooperative)
-     is added when E6 is done. -->
+<!-- About 0.75 page plus two figures. Owner: Aya. Cut on 20 Dec (agent); the longer version is in git
+     history. Figures: report/figures/t15_01.png (H1), t15_02.png (H2). Table: report/tables/T15_behaviour.md.
+     Made by `python tools/record_games.py` and `python tools/t15_heatmaps.py`. -->
 
-## What we measured
+The win rates say whether the agents finish a level, not how. Each final network played 256 games of each
+main level from the real start (sampled actions), and we recorded both heroes' positions: where each hero
+spends its time and dies (Figures H1 and H2), and who stands on each button, for how long. A hero counts as
+using a button if it stands on it for at least 3 steps; running across one takes 1–2.
 
-The win rates in E1 say whether the agents finish a level, not how. To see how, each of the three
-final networks played 256 games of level 1 and of level 2 from the real start, with sampled actions
-as in the final test, and we recorded every position of both heroes. From these recordings we drew
-where each hero spends its time and where it dies (Figures H1 and H2), and counted for every button
-which hero stands on it, for how long, and in how many games no hero uses it. A hero counts as using a
-button if it stands on it for at least 3 steps in a game; a hero that only runs across a button
-presses it for 1–2 steps.
+**Level 1: fixed or shared roles.** Every method uses both buttons in almost every game, but the work is
+split differently. **Shared PPO** has fixed roles: Pink takes the upper button and Dude the lower one in 100%
+of the games, so one network learned two different roles from the input that says which hero it controls.
+**IPPO**'s heroes both visit both buttons in most games (92–100%); usually one waits and the other passes over.
+**MAPPO** splits the roles between games (Pink takes the upper button in 67%, Dude in 33%), and its heroes wait
+longest (35–40 steps on the upper button, against 5–18), which explains its longer games (199 steps per won
+game, against 175 for shared PPO).
 
-## Level 1: fixed roles or shared roles
+**Level 2: skipping buttons that are not needed.** Our solver shows that level 2's upper pair of buttons is
+not needed, and that one button of the lower pair is enough, because both buttons of a pair move the same
+platform.
 
-Level 1 has two buttons, and each one opens a path for the other hero. Every method uses both
-buttons in almost every game (at most 2% of the games without one), but the methods split the work
-differently:
-
-- **Shared PPO** has fixed roles: Pink stands on the upper button in 100% of the games and Dude on the
-  lower one in 100%; the other hero almost never does.
-- **IPPO** has both heroes visit both buttons in most games (92–100%). Usually one hero waits and the
-  other one only passes over it on its way.
-- **MAPPO** splits the roles between games: Pink takes the upper button in 67% of the games and Dude
-  in 33%, and the other way round for the lower button. Its heroes also wait the longest (35–40 steps
-  on the upper button, against 5–18 for the other methods), which explains its longer games (199
-  steps per won game, against 175 for shared PPO).
-
-So the shared network, which is the same for both heroes, still learned two clearly different roles,
-from one input that tells it which hero it controls (`fbwg/grid.py`, observation vector entry 5).
-
-## Level 2: skipping the buttons that are not needed
-
-Level 2 has four buttons in two pairs. Our solver shows (T29) that the upper pair (row 3) is not needed
-to finish the level, and that of the lower pair (row 16) one button is enough, because both buttons of
-a pair move the same platform.
-
-| | Upper pair (not needed): games with no hero on it | Lower pair: games with no hero on either button |
+| | Games with no hero on each upper button (not needed) | Games with no hero on the lower pair |
 |---|---|---|
 | Shared PPO | 77% and 100% | 0% |
 | IPPO | 3% and 4% | 0% |
 | MAPPO | 54% and 93% | 0% |
 
-Shared PPO and MAPPO learned to skip the upper buttons in most games. For shared PPO this is one
-reason why its games on level 2 are the shortest (144 steps); MAPPO's games stay long (190 steps)
-because its heroes wait longer on the lower buttons (18–27 steps). IPPO still stands on both upper buttons in almost every game, possibly a
-habit from the earlier lessons, where buttons like these were needed. On the lower pair, all three methods
-use the right-hand button (shared PPO with Pink in 99% of the games, IPPO with Dude in 98%), and
-MAPPO often uses both.
+Shared PPO and MAPPO learned to skip the upper buttons, which is one reason shared PPO's games are shortest
+(144 steps); MAPPO's stay long (190) because its heroes wait longer on the lower buttons (18–27 steps). IPPO
+still uses both upper buttons in almost every game, possibly a habit from earlier lessons where such buttons
+were needed.
 
-## Where the heroes die
+**Deaths** are rare: none for shared PPO, at most 3.5% of games for IPPO and MAPPO. On level 2, every death
+happens in the two green goo pools in the middle of the level (Figure H2).
 
-Deaths are rare: none for shared PPO on either level, at most 3.5% of the games for IPPO and MAPPO.
-On level 2, every death in the recordings happens in the two green goo pools in the middle of the
-level (Figure H2), where both heroes die. On level 1, MAPPO died in 2 games and ran out of time in 3.
-
-<!-- The solo vs cooperative comparison (E6) is its own section: E6_draft.md. -->
-
-## Limits of this analysis
-
-The counts show what the agents do, not why. We cannot tell from positions alone whether a hero waits
-on a button because it expects the other hero to pass, or only because standing there was part of a
-route that worked. The recordings are from one trained network per method (one seed).
+These counts show what the agents do, not why: from positions alone we cannot tell whether a hero waits on a
+button because it expects its partner to pass, or because standing there was part of a route that worked.
