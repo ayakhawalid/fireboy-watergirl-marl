@@ -29,9 +29,13 @@ SECTIONS = [
     ("E4_draft.md", "Mohamed"),
     ("discussion_draft.md", "Aya"),
     ("limitations_draft.md", "Boshra"),
+    ("conclusion_draft.md", "Aya"),  # next steps and the conclusion
     ("reproducibility_draft.md", "Mohamed"),
+    ("references_draft.md", "Boshra"),
 ]
-TABLES = {"setup": "setup_table.md", "E1_draft.md": "E1_table.md", "E6_draft.md": "E6_table.md", "E4_draft.md": "E4_table.md"}
+# Since 24 Dec the E1, E4 and E6 tables are inside their sections (short versions); report/tables/ keeps the
+# full versions for reference, so only the setup section comes from a table file.
+TABLES = {"setup": "setup_table.md"}
 
 
 def main() -> None:
@@ -42,7 +46,9 @@ def main() -> None:
     for name, owner in SECTIONS:
         path = REPORT / ("tables/" + TABLES[name] if name == "setup" else "sections/" + name)
         if path.exists():
-            parts += [path.read_text(encoding="utf-8").strip(), ""]
+            # figure links are written relative to report/sections/; the built file is in report/
+            text = path.read_text(encoding="utf-8").strip()
+            parts += [text.replace('src="../figures/', 'src="figures/').replace("](../figures/", "](figures/"), ""]
             if name in TABLES and name != "setup":
                 parts += [(REPORT / "tables" / TABLES[name]).read_text(encoding="utf-8").strip(), ""]
         else:

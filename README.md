@@ -102,6 +102,7 @@ its log, and every experiment reads its settings from `experiments/configs/<name
 | Recordings for heatmaps and behaviour (T15) | `python tools/record_games.py` | a few minutes |
 | Heatmaps and behaviour table | `python tools/t15_heatmaps.py` | 1 minute |
 | The whole report in one file | `python tools/build_report.py` | seconds |
+| The report as a PDF in Teddy's format (after the line above; needs Edge or Chrome) | `python tools/report_pdf.py` | seconds |
 | Physics RL environment check (T05): a random agent plays 1,000 episodes | `python tools/physics_random.py` | about 15 minutes (CPU) |
 | Demo videos | `python tools/record_video.py checkpoints/FINAL_c_mappo/latest.pt --levels 01,02 --gif` | a few minutes |
 

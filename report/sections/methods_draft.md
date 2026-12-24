@@ -1,27 +1,28 @@
-# Methods (DRAFT)
-
 <!-- About 1.5 pages. Cut on 20 Dec (agent); the longer version is in git history. Sources: marl/model.py,
-     marl/ppo.py, fbwg/grid.py. The observation is described in the problem formulation. -->
+     marl/ppo.py, fbwg/grid.py. The observation is described in the problem formulation.
+     24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
 
-## Proximal Policy Optimization
+## 4. Methods
+
+### 4.1 Proximal Policy Optimization
 
 All three methods are built on PPO (Schulman et al., 2017), an on-policy actor-critic method. The actor
 gives a probability for each of the six actions; the critic estimates the value of the state. PPO collects
 a batch of experience and improves the policy on it for a few epochs, clipping the probability ratio to keep
 each update small:
 
-L^CLIP(θ) = E_t [ min( r_t(θ) Â_t , clip(r_t(θ), 1 − ε, 1 + ε) Â_t ) ],  with r_t(θ) = π_θ(a_t | o_t) / π_θold(a_t | o_t).
+<p class="eq">L<sup>CLIP</sup>(θ) = E<sub>t</sub> [ min( r<sub>t</sub>(θ) Â<sub>t</sub> , clip(r<sub>t</sub>(θ), 1 − ε, 1 + ε) Â<sub>t</sub> ) ],<br>where r<sub>t</sub>(θ) = π<sub>θ</sub>(a<sub>t</sub> | o<sub>t</sub>) / π<sub>θold</sub>(a<sub>t</sub> | o<sub>t</sub>)</p>
 
-Advantages Â_t come from generalised advantage estimation (γ = 0.99, λ = 0.95). The loss adds a value term
-(weight 0.5) and an entropy bonus (0.01). Our implementation follows CleanRL's PPO and runs
-4,096 games at once on the GPU; all settings are in the setup table.
+Advantages Â<sub>t</sub> come from generalised advantage estimation (γ = 0.99, λ = 0.95). The loss adds a value term
+(weight 0.5) and an entropy bonus (0.01). Our implementation follows CleanRL's PPO; all settings are in
+Table 3.
 
 **Network.** A small convolutional part reads the maps (16, 32 and 32 filters, the last two with stride 2);
 its output is joined with the vector and passed through two fully connected layers of 256 units, with the
 actor and critic as two output layers. The close-up of the cells around the hero was added because networks
 that saw only the whole map did not react to a wall right in front of them.
 
-## The three methods
+### 4.2 The three methods
 
 Both heroes get the same team reward; the methods differ only in how the networks are organised.
 
