@@ -23,8 +23,9 @@ Ask your agent "what needs human input?" to get this list.
   tables and rewrite in your own words where needed; the report is graded as the team's work.
 - **Answer the `CHECK` notes** in the drafts: E4 (the 25k steps are not comparable with E3's 2.2M, see above)
   and E6 (2 seeds is still few).
-- **The slides**: a 17-slide PowerPoint draft, made before E1 seed 2 and E4, so some numbers are old. It is not
-  in the repository; Mohamed sends it to Aya and Boshra. Update its numbers and check that the demo clips play.
+- **The slides** (`slides/slides_draft.pptx`): the numbers were updated on 24 Dec (both E1 seeds, E6, E4). Aya
+  and Boshra finish them in a Zoom meeting on Fri 25 Dec; the open points are at the end of
+  `slides/slide_changes_24_dec.md`. Only one person edits and pushes the .pptx at a time.
 - **Make the GitHub release** with `runs.zip` and the checkpoints; the README points to it.
 - **Turn sleep back on** on JCS's PC after the last GPU run:
   `powercfg /change standby-timeout-ac 30` and `powercfg /change hibernate-timeout-ac 30`.

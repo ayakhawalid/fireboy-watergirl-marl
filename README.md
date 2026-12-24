@@ -135,6 +135,7 @@ tools/         course.py (the training course), record_games.py, record_video.py
 plot.py        learning curves from runs/*/log.csv
 results/       RESULTS.md, result tables (data/) and logs (logs/)
 report/        report sections, tables and figures
+slides/        the presentation (slides_draft.pptx) and what changed in it
 ```
 
 ### Using the game logic directly
