@@ -11,8 +11,8 @@ later. This makes the game a small but hard test of cooperation.
 We built the game in two forms: a grid version that runs 4,096 games at once on a GPU, used for the main
 experiments, and a physics version closer to a real platform game. We compare three forms of PPO: shared PPO
 (one network for both heroes), IPPO (one network per hero) and MAPPO (a shared actor with a critic that sees
-both heroes during training). Training directly on the main levels failed: the agents never won a game.
-<!-- CHECK: this is from our first training (T06); say which method(s) and how many steps. --> We therefore
+both heroes during training). Training directly on the main levels failed: in our first tries on level 1 (shared PPO, three runs of
+5.5M–7.6M steps, two of them with the reverse curriculum), the agents never won a game from the real start. We therefore
 wrote a course of 51 lessons that adds one skill at a time, repeats earlier lessons, and uses a reverse
 curriculum: training games start near the doors, along our solver's route, and then further back.
 

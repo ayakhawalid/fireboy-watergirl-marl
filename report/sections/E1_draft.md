@@ -42,7 +42,7 @@ All three agents win both main levels. Shared PPO and IPPO were slightly stronge
 1 and 99.2% on level 2, against 98.4% and 95.3% for MAPPO, whose 12 lost games on level 2 all ended in a
 death. Shared PPO also finished fastest: 175.3 steps per won game on level 1 and 145.2 on level 2, against
 194.7 and 187.6 for MAPPO. With greedy actions, all three win both levels. Shared PPO trains about twice as
-fast per second (4,500 steps/s, against 2,500 for IPPO and 2,240 for MAPPO) because it has one network; we
+fast per second as IPPO and MAPPO, which are about the same, because it has one network; we
 compare methods by training steps, not by time.
 
 ## Summary

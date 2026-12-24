@@ -63,7 +63,7 @@ about one minute of play. The rules mirror the physics: both heroes move at once
 then horizontal); a jump rises one tile per step for 3 steps, then the hero falls; buttons work only while
 pressed and their platforms move one tile every 2 steps, carrying heroes and boxes; boxes are pushed one
 tile and fall when unsupported. Automated tests check that both versions agree on jump height, platform
-travel and boxes. The grid version runs 4,096 games in parallel on the GPU, at 2,200–4,500 training steps
+travel and boxes. The grid version runs 4,096 games in parallel on the GPU, at about 2,500–5,000 training steps
 per second on one GTX 1660.
 
 **Levels.** Level 1 and level 2 are the game's two levels, changed so that cooperation is required

@@ -21,7 +21,7 @@ The full results are in the E6 table (`report/tables/E6_table.md`, placed after 
 ![E6](../figures/e6.png)
 
 - **The cooperative level was learned by 1 run of 6.** Shared PPO with seed 2 reached 90% wins after
-  16.1M steps and won all 256 test games. The other 5 runs won 0% of the test games. The reverse
+  16.1M steps and won 255 of the 256 test games with sampled actions (all 256 with greedy actions). The other 5 runs won 0% of the test games. The reverse
   curriculum shows how far they got: MAPPO with seed 2 moved the start all the way back to the real start
   but still could not win from there; shared PPO seed 1 and MAPPO seed 1 ended at 88–92%; IPPO at 56% and 85%.
 - **The solo level was learned by 4 runs of 6: both seeds of shared PPO and of MAPPO.** MAPPO reached

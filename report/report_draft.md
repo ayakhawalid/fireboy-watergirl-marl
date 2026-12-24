@@ -15,8 +15,8 @@ later. This makes the game a small but hard test of cooperation.
 We built the game in two forms: a grid version that runs 4,096 games at once on a GPU, used for the main
 experiments, and a physics version closer to a real platform game. We compare three forms of PPO: shared PPO
 (one network for both heroes), IPPO (one network per hero) and MAPPO (a shared actor with a critic that sees
-both heroes during training). Training directly on the main levels failed: the agents never won a game.
-<!-- CHECK: this is from our first training (T06); say which method(s) and how many steps. --> We therefore
+both heroes during training). Training directly on the main levels failed: in our first tries on level 1 (shared PPO, three runs of
+5.5M–7.6M steps, two of them with the reverse curriculum), the agents never won a game from the real start. We therefore
 wrote a course of 51 lessons that adds one skill at a time, repeats earlier lessons, and uses a reverse
 curriculum: training games start near the doors, along our solver's route, and then further back.
 
@@ -158,7 +158,7 @@ about one minute of play. The rules mirror the physics: both heroes move at once
 then horizontal); a jump rises one tile per step for 3 steps, then the hero falls; buttons work only while
 pressed and their platforms move one tile every 2 steps, carrying heroes and boxes; boxes are pushed one
 tile and fall when unsupported. Automated tests check that both versions agree on jump height, platform
-travel and boxes. The grid version runs 4,096 games in parallel on the GPU, at 2,200–4,500 training steps
+travel and boxes. The grid version runs 4,096 games in parallel on the GPU, at about 2,500–5,000 training steps
 per second on one GTX 1660.
 
 **Levels.** Level 1 and level 2 are the game's two levels, changed so that cooperation is required
@@ -218,7 +218,7 @@ cooperative route, and random play never gets there. We therefore train every me
 the same code and settings for all methods.
 
 **Lessons.** 42 practice lessons made with our level editor, each teaching one skill (walking to a door,
-jumps, holes, fires, buttons, levers, elevators, boxes, gems, long routes), several in mirrored versions;
+jumps, holes, fires, buttons, levers, moving platforms, boxes, gems, long routes), several in mirrored versions;
 then three pieces of level 1 and level 1 itself (lesson 46); then four pieces of level 2 and level 2 itself
 (lesson 51).
 
@@ -232,6 +232,10 @@ then three pieces of level 1 and level 1 itself (lesson 46); then four pieces of
   lesson gets repair runs, then a consolidation run with more rehearsal and a lower learning rate.
 - **Random starts:** in 30% of the games the heroes start at random places, and in half of those the doors
   move too. Otherwise the agents learned one fixed route and ignored doors elsewhere.
+- **Lesson groups:** some groups of lessons used other values: entropy 0.03 for the moving-platform and gem
+  lessons; shaping 0.05 and an exploration bonus of 0.03 for the level pieces, the levels and the 4-floor
+  lessons; a gem reward of 3 for the gem lessons; random starts in 50% of the games for the hole and gem
+  lessons, and in 80% with the doors always moved for the floor lessons.
 
 **Reverse curriculum.** On 35 of the 51 lessons, including both main levels, training games start along the
 solver's route, at first a few steps before the end. When the smoothed win rate stays at 60% or more for 3
@@ -327,7 +331,7 @@ All three agents win both main levels. Shared PPO and IPPO were slightly stronge
 1 and 99.2% on level 2, against 98.4% and 95.3% for MAPPO, whose 12 lost games on level 2 all ended in a
 death. Shared PPO also finished fastest: 175.3 steps per won game on level 1 and 145.2 on level 2, against
 194.7 and 187.6 for MAPPO. With greedy actions, all three win both levels. Shared PPO trains about twice as
-fast per second (4,500 steps/s, against 2,500 for IPPO and 2,240 for MAPPO) because it has one network; we
+fast per second as IPPO and MAPPO, which are about the same, because it has one network; we
 compare methods by training steps, not by time.
 
 ## Summary
@@ -396,7 +400,7 @@ the course values (learning rate 2.5e-4, entropy 0.01, clip 0.2, rollout 8): lea
 entropy 0.003 and 0.03, clip 0.1 and 0.3, and rollout 16. That is 8 settings × 3 methods × 2 seeds = 48
 runs, each tested on 256 games from the real start. The rule for the best setting was fixed in advance:
 highest sampled win rate, then fewest steps to 90% wins. The best setting was then trained again with 3
-new seeds for 8M steps.
+seeds for 8M steps.
 
 ## Results
 
@@ -415,16 +419,16 @@ new seeds for 8M steps.
 
 Almost every run ended at 0% or 100%: the heroes either found the button-and-gate trick or never won from
 the real start. **The higher learning rate (6e-4) was best for all three methods**: it won all 6 of its
-runs and reached 90% fastest (2.62M steps for shared PPO, 2.82M for IPPO, 3.21M for MAPPO). The higher
+runs and reached 90% fastest on average (2.62M steps for shared PPO, 2.82M for IPPO, 3.21M for MAPPO). The higher
 entropy came second (4 of 6 runs). Everything that makes updates smaller or rarer (lower learning rate,
 lower entropy, stricter clip, longer rollout) did not win a single test game. The course settings learned
-the lesson in 2 of 6 runs, as in the course itself.
+the lesson in 2 of 6 runs.
 
-The learning curves (Figure Y) show why: every run stays at 0% from the real start for the first 2.3M
+The learning curves (Figure Y) show why: every run stays at 0% from the real start for the first 2.1M
 steps, while the reverse curriculum still starts the games near the doors. Once games start at the real
 start, the agents must find the button quickly, and bigger updates and more exploration both help.
 
-**Final runs (3 new seeds, 8M steps, learning rate 6e-4).**
+**Final runs (3 seeds, 8M steps, learning rate 6e-4).**
 
 | Method | Sampled / greedy win | Steps to 90% (mean ± std) | Steps per won game |
 |---|---|---|---|
@@ -494,7 +498,7 @@ The full results are in the E6 table (`report/tables/E6_table.md`, placed after 
 ![E6](../figures/e6.png)
 
 - **The cooperative level was learned by 1 run of 6.** Shared PPO with seed 2 reached 90% wins after
-  16.1M steps and won all 256 test games. The other 5 runs won 0% of the test games. The reverse
+  16.1M steps and won 255 of the 256 test games with sampled actions (all 256 with greedy actions). The other 5 runs won 0% of the test games. The reverse
   curriculum shows how far they got: MAPPO with seed 2 moved the start all the way back to the real start
   but still could not win from there; shared PPO seed 1 and MAPPO seed 1 ended at 88–92%; IPPO at 56% and 85%.
 - **The solo level was learned by 4 runs of 6: both seeds of shared PPO and of MAPPO.** MAPPO reached

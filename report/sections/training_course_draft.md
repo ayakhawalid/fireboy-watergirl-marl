@@ -9,7 +9,7 @@ cooperative route, and random play never gets there. We therefore train every me
 the same code and settings for all methods.
 
 **Lessons.** 42 practice lessons made with our level editor, each teaching one skill (walking to a door,
-jumps, holes, fires, buttons, levers, elevators, boxes, gems, long routes), several in mirrored versions;
+jumps, holes, fires, buttons, levers, moving platforms, boxes, gems, long routes), several in mirrored versions;
 then three pieces of level 1 and level 1 itself (lesson 46); then four pieces of level 2 and level 2 itself
 (lesson 51).
 
@@ -23,6 +23,10 @@ then three pieces of level 1 and level 1 itself (lesson 46); then four pieces of
   lesson gets repair runs, then a consolidation run with more rehearsal and a lower learning rate.
 - **Random starts:** in 30% of the games the heroes start at random places, and in half of those the doors
   move too. Otherwise the agents learned one fixed route and ignored doors elsewhere.
+- **Lesson groups:** some groups of lessons used other values: entropy 0.03 for the moving-platform and gem
+  lessons; shaping 0.05 and an exploration bonus of 0.03 for the level pieces, the levels and the 4-floor
+  lessons; a gem reward of 3 for the gem lessons; random starts in 50% of the games for the hole and gem
+  lessons, and in 80% with the doors always moved for the floor lessons.
 
 **Reverse curriculum.** On 35 of the 51 lessons, including both main levels, training games start along the
 solver's route, at first a few steps before the end. When the smoothed win rate stays at 60% or more for 3

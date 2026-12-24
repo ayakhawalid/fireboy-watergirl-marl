@@ -16,7 +16,7 @@ the course values (learning rate 2.5e-4, entropy 0.01, clip 0.2, rollout 8): lea
 entropy 0.003 and 0.03, clip 0.1 and 0.3, and rollout 16. That is 8 settings × 3 methods × 2 seeds = 48
 runs, each tested on 256 games from the real start. The rule for the best setting was fixed in advance:
 highest sampled win rate, then fewest steps to 90% wins. The best setting was then trained again with 3
-new seeds for 8M steps.
+seeds for 8M steps.
 
 ## Results
 
@@ -35,16 +35,16 @@ new seeds for 8M steps.
 
 Almost every run ended at 0% or 100%: the heroes either found the button-and-gate trick or never won from
 the real start. **The higher learning rate (6e-4) was best for all three methods**: it won all 6 of its
-runs and reached 90% fastest (2.62M steps for shared PPO, 2.82M for IPPO, 3.21M for MAPPO). The higher
+runs and reached 90% fastest on average (2.62M steps for shared PPO, 2.82M for IPPO, 3.21M for MAPPO). The higher
 entropy came second (4 of 6 runs). Everything that makes updates smaller or rarer (lower learning rate,
 lower entropy, stricter clip, longer rollout) did not win a single test game. The course settings learned
-the lesson in 2 of 6 runs, as in the course itself.
+the lesson in 2 of 6 runs.
 
-The learning curves (Figure Y) show why: every run stays at 0% from the real start for the first 2.3M
+The learning curves (Figure Y) show why: every run stays at 0% from the real start for the first 2.1M
 steps, while the reverse curriculum still starts the games near the doors. Once games start at the real
 start, the agents must find the button quickly, and bigger updates and more exploration both help.
 
-**Final runs (3 new seeds, 8M steps, learning rate 6e-4).**
+**Final runs (3 seeds, 8M steps, learning rate 6e-4).**
 
 | Method | Sampled / greedy win | Steps to 90% (mean ± std) | Steps per won game |
 |---|---|---|---|
