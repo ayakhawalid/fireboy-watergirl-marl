@@ -37,7 +37,7 @@ Thu 24 Dec**: a run that cannot finish by then is not started, and what is missi
 |---|---|---|---|---|
 | 1 | **E6 seed 2** (6 runs × 20M steps): `python experiments/run.py e6` | GPU + 1 CPU core | Sun 20, 12:52 – Sun 20, evening | ✅ done |
 | 2 | **Physics training + E4** (T10, T16), on the **laptop** (CPU): zero-shot test of the 3 grid networks, `tut1_walk` from scratch, then each grid network trained further on physics level 1. `python -u tools/physics_queue.py --workers 3`; setup: `PHYSICS_LAPTOP.md` | laptop CPU | from Tue 22 Dec, about 35–55 h | ready to start. Zero-shot on level 1 (32 games, this PC): 0% wins for all 3 methods |
-| 3 | **Second E1 seed** for all 3 methods (T30): `python -u tools/course.py --algo <method> --seed 2 --no-view` (the `--seed` option is ready). | GPU | about 3.4 days (82 h in E1: shared 26 h, MAPPO 25 h, IPPO 31.5 h), started Sun 20 Dec 23:35, order shared → MAPPO → IPPO; paused 00:17–01:57 Mon 21; ends about Thu 24 Dec 11:40. Logs: `runs/course_s2_<method>.log` | running (chosen: E1 settings unchanged) |
+| 3 | **Second E1 seed** for all 3 methods (T30): `python -u tools/course.py --algo <method> --seed 2 --no-view` (the `--seed` option is ready). | GPU | about 3.4 days (82 h in E1: shared 26 h, MAPPO 25 h, IPPO 31.5 h), started Sun 20 Dec 23:35, order shared → MAPPO → IPPO; paused 00:17–01:57 Mon 21; ended Wed 23 Dec 22:39. Whole course: shared 164.3M, MAPPO 146.6M, IPPO 298.6M steps (IPPO skipped tutl2d_stairs, passed level 2 on try 3). Logs: `runs/course_s2_<method>.log` | ✅ done |
 
 ---
 

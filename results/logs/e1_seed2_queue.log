@@ -1,0 +1,1022 @@
+[2026-12-20 23:35] === course started: algo shared, seed 2, runs c_s2_shared_*, python 3.12.10
+[2026-12-20 23:35] code: 906b3b3c80ba174c94340f6148e23e70eed4e25c+7dab4e7a88/course.py 453b40b39f (WITH UNCOMMITTED CHANGES)
+[2026-12-20 23:35] rules: max tries 3 (x1.5 steps each, ent >= 0.02), recheck 64 games >= 90% sampled and greedy, repair 3 rounds (3,000,000 steps per refresh), consolidation 3,000,000 steps: --rehearse-share 0.75 --ent-coef 0.003 --lr 0.0001 --stop-at-win 0 --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --envs 4096 --rollout 8, step scale 1.0, trial False
+[2026-12-20 23:35] lesson  1 tut0a_doors_middle.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson  2 tut0b_two_floors.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson  3 tut1_walk.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-20 23:35] lesson  4 tut2_jumps.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-20 23:35] lesson  5 tut3_fires.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-20 23:35] lesson  6 tut4_button.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-20 23:35] lesson  7 tut5_lever.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-20 23:35] lesson  8 tut6a0_walk_on.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-20 23:35] lesson  9 tut6a_board.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-20 23:35] lesson 10 tut6b_hold.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-20 23:35] lesson 11 tut6_elevator.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-20 23:35] lesson 12 tutg1_gems_path.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-20 23:35] lesson 13 tutg2_gems_jump.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-20 23:35] lesson 14 tutg3a_gem_one_back.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-20 23:35] lesson 15 tutg3b_gem_three_back.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-20 23:35] lesson 16 tutg3_gems_behind.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-20 23:35] lesson 17 tutg4_gems_fire.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-20 23:35] lesson 18 tutz1_two_floors_zigzag.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson 19 tutf2_zigzag_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson 20 tutz2_three_floors_zigzag.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson 21 tutd2_down.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson 22 tutd2_down_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson 23 tutd3_down.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson 24 tutf3_same_side.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson 25 tutf3_same_side_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson 26 tutf3_zigzag_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson 27 tutd3_down_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-20 23:35] lesson 28 tutf4_mixed.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 29 tutf4_mixed_left.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 30 tutz_zigzag_tower.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 31 tutf4_zigzag_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 32 tutb0_push_tunnel.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-20 23:35] lesson 33 tutb1_box_step.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-20 23:35] lesson 34 tutb2_box_drop.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-20 23:35] lesson 35 tuth00_on_the_step.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.3
+[2026-12-20 23:35] lesson 36 tuth0_hole_drill.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-20 23:35] lesson 37 tuth1_hole_climb.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-20 23:35] lesson 38 tutl1a_bottom.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 39 tutl1b_lever.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 40 tutl1c_platforms.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 41 tuth2_hole_right.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-20 23:35] lesson 42 tuth2_hole_middle.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-20 23:35] lesson 43 tuth2_hole_low.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-20 23:35] lesson 44 tuth2_hole_low_right.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-20 23:35] lesson 45 tutb3_box_to_hole.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-20 23:35] lesson 46 01.txt 20,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03 --curriculum-start 100
+[2026-12-20 23:35] lesson 47 tutl2a_right.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 48 tutl2b_gate.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 49 tutl2c_block.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 50 tutl2d_stairs.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-20 23:35] lesson 51 02.txt 20,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03 --curriculum-start 100
+[2026-12-20 23:35] c_s2_shared_01_tut0a_doors_middle: tut0a_doors_middle.txt, up to 8,000,000 steps, from scratch
+[2026-12-20 23:41] c_s2_shared_01_tut0a_doors_middle: PASSED after 1,441,792 steps (course total 1,441,792); TEST (256 games from the real start): win 100%, won games take 17 steps (shortest 17, limit 34), died 0%
+[2026-12-20 23:41] recheck after tut0a_doors_middle: all 1 lessons OK
+[2026-12-20 23:41] c_s2_shared_02_tut0b_two_floors: tut0b_two_floors.txt, up to 8,000,000 steps, from c_s2_shared_01_tut0a_doors_middle
+[2026-12-20 23:47] c_s2_shared_02_tut0b_two_floors: PASSED after 1,310,720 steps (course total 2,752,512); TEST (256 games from the real start): win 100%, won games take 26 steps (shortest 20, limit 40), died 0%
+[2026-12-20 23:47] recheck after tut0b_two_floors: all 2 lessons OK
+[2026-12-20 23:47] c_s2_shared_03_tut1_walk: tut1_walk.txt, up to 4,000,000 steps, from c_s2_shared_02_tut0b_two_floors
+[2026-12-20 23:49] c_s2_shared_03_tut1_walk: PASSED after 229,376 steps (course total 2,981,888); TEST (256 games from the real start): win 100%, won games take 29 steps (shortest 21, limit 42), died 0%
+[2026-12-20 23:49] recheck after tut1_walk: all 3 lessons OK
+[2026-12-20 23:49] c_s2_shared_04_tut2_jumps: tut2_jumps.txt, up to 4,000,000 steps, from c_s2_shared_03_tut1_walk
+[2026-12-20 23:52] c_s2_shared_04_tut2_jumps: PASSED after 720,896 steps (course total 3,702,784); TEST (256 games from the real start): win 99%, won games take 42 steps (shortest 24, limit 48), died 0%
+[2026-12-20 23:52] recheck after tut2_jumps: all 4 lessons OK
+[2026-12-20 23:52] c_s2_shared_05_tut3_fires: tut3_fires.txt, up to 4,000,000 steps, from c_s2_shared_04_tut2_jumps
+[2026-12-21 00:06] c_s2_shared_05_tut3_fires: did not pass after 4,030,464 steps (course total 7,733,248)
+[2026-12-21 00:06] c_s2_shared_05_tut3_fires_try2: tut3_fires.txt, up to 6,000,000 steps, from c_s2_shared_05_tut3_fires
+[2026-12-21 00:11] c_s2_shared_05_tut3_fires_try2: PASSED after 1,245,184 steps (course total 8,978,432); TEST (256 games from the real start): win 95%, won games take 25 steps (shortest 24, limit 48), died 5%
+[2026-12-21 00:11] recheck after tut3_fires: all 5 lessons OK
+[2026-12-21 00:11] c_s2_shared_06_tut4_button: tut4_button.txt, up to 4,000,000 steps, from c_s2_shared_05_tut3_fires_try2
+[2026-12-21 02:05] c_s2_shared_06_tut4_button: did not pass after 4,030,464 steps (course total 13,008,896)
+[2026-12-21 02:05] c_s2_shared_06_tut4_button_try2: tut4_button.txt, up to 6,000,000 steps, from c_s2_shared_06_tut4_button
+[2026-12-21 02:13] c_s2_shared_06_tut4_button_try2: PASSED after 2,260,992 steps (course total 15,269,888); TEST (256 games from the real start): win 100%, won games take 48 steps (shortest 29, limit 58), died 0%
+[2026-12-21 02:14] recheck after tut4_button: all 6 lessons OK
+[2026-12-21 02:14] c_s2_shared_07_tut5_lever: tut5_lever.txt, up to 4,000,000 steps, from c_s2_shared_06_tut4_button_try2
+[2026-12-21 02:15] c_s2_shared_07_tut5_lever: PASSED after 425,984 steps (course total 15,695,872); TEST (256 games from the real start): win 100%, won games take 35 steps (shortest 22, limit 44), died 0%
+[2026-12-21 02:16] recheck after tut5_lever round 1: broken sampled -; broken greedy ['tut4_button.txt']
+[2026-12-21 02:16] c_s2_shared_cons_tut5_lever_r1: tut4_button.txt, up to 3,000,000 steps, from c_s2_shared_07_tut5_lever
+[2026-12-21 02:27] c_s2_shared_cons_tut5_lever_r1: did not pass after 3,014,656 steps (course total 18,710,528)
+[2026-12-21 02:27] recheck after tut5_lever: all 7 lessons OK
+[2026-12-21 02:27] c_s2_shared_08_tut6a0_walk_on: tut6a0_walk_on.txt, up to 6,000,000 steps, from c_s2_shared_cons_tut5_lever_r1
+[2026-12-21 02:41] c_s2_shared_08_tut6a0_walk_on: PASSED after 4,096,000 steps (course total 22,806,528); TEST (256 games from the real start): win 100%, won games take 40 steps (shortest 28, limit 56), died 0%
+[2026-12-21 02:42] recheck after tut6a0_walk_on round 1: broken sampled -; broken greedy ['tut6a0_walk_on.txt']
+[2026-12-21 02:42] c_s2_shared_cons_tut6a0_walk_on_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_shared_08_tut6a0_walk_on
+[2026-12-21 02:53] c_s2_shared_cons_tut6a0_walk_on_r1: did not pass after 3,014,656 steps (course total 25,821,184)
+[2026-12-21 02:53] recheck after tut6a0_walk_on: all 8 lessons OK
+[2026-12-21 02:53] c_s2_shared_09_tut6a_board: tut6a_board.txt, up to 6,000,000 steps, from c_s2_shared_cons_tut6a0_walk_on_r1
+[2026-12-21 02:56] c_s2_shared_09_tut6a_board: PASSED after 557,056 steps (course total 26,378,240); TEST (256 games from the real start): win 100%, won games take 44 steps (shortest 31, limit 62), died 0%
+[2026-12-21 02:57] recheck after tut6a_board round 1: broken sampled ['tut6a0_walk_on.txt']; broken greedy ['tut6a0_walk_on.txt', 'tut6a_board.txt']
+[2026-12-21 02:57] c_s2_shared_fix_tut6a_board_tut6a0_walk_on_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_shared_09_tut6a_board
+[2026-12-21 02:59] c_s2_shared_fix_tut6a_board_tut6a0_walk_on_r1: PASSED after 655,360 steps (course total 27,033,600); TEST (256 games from the real start): win 100%, won games take 43 steps (shortest 28, limit 56), died 0%
+[2026-12-21 03:00] recheck after tut6a_board: all 9 lessons OK
+[2026-12-21 03:00] c_s2_shared_10_tut6b_hold: tut6b_hold.txt, up to 6,000,000 steps, from c_s2_shared_fix_tut6a_board_tut6a0_walk_on_r1
+[2026-12-21 03:06] c_s2_shared_10_tut6b_hold: PASSED after 1,769,472 steps (course total 28,803,072); TEST (256 games from the real start): win 100%, won games take 74 steps (shortest 46, limit 92), died 0%
+[2026-12-21 03:06] recheck after tut6b_hold: all 10 lessons OK
+[2026-12-21 03:06] c_s2_shared_11_tut6_elevator: tut6_elevator.txt, up to 10,000,000 steps, from c_s2_shared_10_tut6b_hold
+[2026-12-21 03:13] c_s2_shared_11_tut6_elevator: PASSED after 1,441,792 steps (course total 30,244,864); TEST (256 games from the real start): win 100%, won games take 117 steps (shortest 60, limit 120), died 0%
+[2026-12-21 03:14] recheck after tut6_elevator: all 11 lessons OK
+[2026-12-21 03:14] c_s2_shared_12_tutg1_gems_path: tutg1_gems_path.txt, up to 4,000,000 steps, from c_s2_shared_11_tut6_elevator
+[2026-12-21 03:16] c_s2_shared_12_tutg1_gems_path: PASSED after 458,752 steps (course total 30,703,616); TEST (256 games from the real start): win 100%, won games take 38 steps (shortest 21, limit 42), died 0%, gems 99% (need 90%)
+[2026-12-21 03:17] recheck after tutg1_gems_path round 1: broken sampled -; broken greedy ['tut1_walk.txt']
+[2026-12-21 03:17] c_s2_shared_cons_tutg1_gems_path_r1: tut1_walk.txt, up to 3,000,000 steps, from c_s2_shared_12_tutg1_gems_path
+[2026-12-21 03:27] c_s2_shared_cons_tutg1_gems_path_r1: did not pass after 3,014,656 steps (course total 33,718,272)
+[2026-12-21 03:28] recheck after tutg1_gems_path round 2: broken sampled -; broken greedy ['tut6_elevator.txt']
+[2026-12-21 03:28] c_s2_shared_cons_tutg1_gems_path_r2: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_shared_cons_tutg1_gems_path_r1
+[2026-12-21 03:38] c_s2_shared_cons_tutg1_gems_path_r2: did not pass after 3,014,656 steps (course total 36,732,928)
+[2026-12-21 03:38] recheck after tutg1_gems_path: all 12 lessons OK
+[2026-12-21 03:38] c_s2_shared_13_tutg2_gems_jump: tutg2_gems_jump.txt, up to 4,000,000 steps, from c_s2_shared_cons_tutg1_gems_path_r2
+[2026-12-21 03:40] c_s2_shared_13_tutg2_gems_jump: PASSED after 393,216 steps (course total 37,126,144); TEST (256 games from the real start): win 100%, won games take 29 steps (shortest 21, limit 42), died 0%, gems 90% (need 90%)
+[2026-12-21 03:41] recheck after tutg2_gems_jump round 1: broken sampled -; broken greedy ['tut2_jumps.txt']
+[2026-12-21 03:41] c_s2_shared_cons_tutg2_gems_jump_r1: tut2_jumps.txt, up to 3,000,000 steps, from c_s2_shared_13_tutg2_gems_jump
+[2026-12-21 03:51] c_s2_shared_cons_tutg2_gems_jump_r1: did not pass after 3,014,656 steps (course total 40,140,800)
+[2026-12-21 03:51] recheck after tutg2_gems_jump: all 13 lessons OK
+[2026-12-21 03:51] c_s2_shared_14_tutg3a_gem_one_back: tutg3a_gem_one_back.txt, up to 4,000,000 steps, from c_s2_shared_cons_tutg2_gems_jump_r1
+[2026-12-21 03:56] c_s2_shared_14_tutg3a_gem_one_back: PASSED after 1,507,328 steps (course total 41,648,128); TEST (256 games from the real start): win 100%, won games take 21 steps (shortest 16, limit 32), died 0%, gems 100% (need 90%)
+[2026-12-21 03:57] recheck after tutg3a_gem_one_back: all 14 lessons OK
+[2026-12-21 03:57] c_s2_shared_15_tutg3b_gem_three_back: tutg3b_gem_three_back.txt, up to 4,000,000 steps, from c_s2_shared_14_tutg3a_gem_one_back
+[2026-12-21 03:58] c_s2_shared_15_tutg3b_gem_three_back: PASSED after 229,376 steps (course total 41,877,504); TEST (256 games from the real start): win 100%, won games take 27 steps (shortest 20, limit 40), died 0%, gems 100% (need 90%)
+[2026-12-21 03:59] recheck after tutg3b_gem_three_back: all 15 lessons OK
+[2026-12-21 03:59] c_s2_shared_16_tutg3_gems_behind: tutg3_gems_behind.txt, up to 4,000,000 steps, from c_s2_shared_15_tutg3b_gem_three_back
+[2026-12-21 04:00] c_s2_shared_16_tutg3_gems_behind: PASSED after 360,448 steps (course total 42,237,952); TEST (256 games from the real start): win 100%, won games take 52 steps (shortest 26, limit 52), died 0%, gems 100% (need 90%)
+[2026-12-21 04:02] recheck after tutg3_gems_behind: all 16 lessons OK
+[2026-12-21 04:02] c_s2_shared_17_tutg4_gems_fire: tutg4_gems_fire.txt, up to 4,000,000 steps, from c_s2_shared_16_tutg3_gems_behind
+[2026-12-21 04:04] c_s2_shared_17_tutg4_gems_fire: PASSED after 753,664 steps (course total 42,991,616); TEST (256 games from the real start): win 100%, won games take 30 steps (shortest 24, limit 48), died 0%, gems 99% (need 90%)
+[2026-12-21 04:07] recheck after tutg4_gems_fire round 1: broken sampled ['tut6a0_walk_on.txt', 'tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy ['tut6a0_walk_on.txt', 'tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-21 04:07] c_s2_shared_fix_tutg4_gems_fire_tut6a0_walk_on_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_shared_17_tutg4_gems_fire
+[2026-12-21 04:10] c_s2_shared_fix_tutg4_gems_fire_tut6a0_walk_on_r1: PASSED after 786,432 steps (course total 43,778,048); TEST (256 games from the real start): win 100%, won games take 39 steps (shortest 28, limit 56), died 0%
+[2026-12-21 04:10] c_s2_shared_fix_tutg4_gems_fire_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_shared_fix_tutg4_gems_fire_tut6a0_walk_on_r1
+[2026-12-21 04:22] c_s2_shared_fix_tutg4_gems_fire_tut6a_board_r1: did not pass after 3,014,656 steps (course total 46,792,704); TEST (256 games from the real start): win 0%, won games take nan steps (shortest 31, limit 62), died 0%
+[2026-12-21 04:22] c_s2_shared_fix_tutg4_gems_fire_tut6a_board_r1_try2: tut6a_board.txt, up to 4,500,000 steps, from c_s2_shared_fix_tutg4_gems_fire_tut6a_board_r1
+[2026-12-21 04:26] c_s2_shared_fix_tutg4_gems_fire_tut6a_board_r1_try2: PASSED after 1,081,344 steps (course total 47,874,048); TEST (256 games from the real start): win 100%, won games take 50 steps (shortest 31, limit 62), died 0%
+[2026-12-21 04:26] c_s2_shared_fix_tutg4_gems_fire_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_shared_fix_tutg4_gems_fire_tut6a_board_r1_try2
+[2026-12-21 04:36] c_s2_shared_fix_tutg4_gems_fire_tut6b_hold_r1: PASSED after 2,949,120 steps (course total 50,823,168); TEST (256 games from the real start): win 100%, won games take 65 steps (shortest 46, limit 92), died 0%
+[2026-12-21 04:36] c_s2_shared_fix_tutg4_gems_fire_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_shared_fix_tutg4_gems_fire_tut6b_hold_r1
+[2026-12-21 04:45] c_s2_shared_fix_tutg4_gems_fire_tut6_elevator_r1: PASSED after 2,654,208 steps (course total 53,477,376); TEST (256 games from the real start): win 100%, won games take 73 steps (shortest 60, limit 120), died 0%
+[2026-12-21 04:46] recheck after tutg4_gems_fire: all 17 lessons OK
+[2026-12-21 04:46] c_s2_shared_18_tutz1_two_floors_zigzag: tutz1_two_floors_zigzag.txt, up to 6,000,000 steps, from c_s2_shared_fix_tutg4_gems_fire_tut6_elevator_r1
+[2026-12-21 04:50] c_s2_shared_18_tutz1_two_floors_zigzag: PASSED after 1,245,184 steps (course total 54,722,560); TEST (256 games from the real start): win 100%, won games take 69 steps (shortest 44, limit 88), died 0%
+[2026-12-21 04:52] recheck after tutz1_two_floors_zigzag: all 18 lessons OK
+[2026-12-21 04:52] c_s2_shared_19_tutf2_zigzag_left: tutf2_zigzag_left.txt, up to 6,000,000 steps, from c_s2_shared_18_tutz1_two_floors_zigzag
+[2026-12-21 04:57] c_s2_shared_19_tutf2_zigzag_left: PASSED after 1,441,792 steps (course total 56,164,352); TEST (256 games from the real start): win 100%, won games take 60 steps (shortest 44, limit 88), died 0%
+[2026-12-21 04:58] recheck after tutf2_zigzag_left: all 19 lessons OK
+[2026-12-21 04:58] c_s2_shared_20_tutz2_three_floors_zigzag: tutz2_three_floors_zigzag.txt, up to 6,000,000 steps, from c_s2_shared_19_tutf2_zigzag_left
+[2026-12-21 05:05] c_s2_shared_20_tutz2_three_floors_zigzag: PASSED after 1,998,848 steps (course total 58,163,200); TEST (256 games from the real start): win 100%, won games take 85 steps (shortest 63, limit 126), died 0%
+[2026-12-21 05:07] recheck after tutz2_three_floors_zigzag: all 20 lessons OK
+[2026-12-21 05:07] c_s2_shared_21_tutd2_down: tutd2_down.txt, up to 6,000,000 steps, from c_s2_shared_20_tutz2_three_floors_zigzag
+[2026-12-21 05:08] c_s2_shared_21_tutd2_down: PASSED after 327,680 steps (course total 58,490,880); TEST (256 games from the real start): win 100%, won games take 41 steps (shortest 35, limit 70), died 0%
+[2026-12-21 05:10] recheck after tutd2_down: all 21 lessons OK
+[2026-12-21 05:10] c_s2_shared_22_tutd2_down_left: tutd2_down_left.txt, up to 6,000,000 steps, from c_s2_shared_21_tutd2_down
+[2026-12-21 05:14] c_s2_shared_22_tutd2_down_left: PASSED after 983,040 steps (course total 59,473,920); TEST (256 games from the real start): win 100%, won games take 46 steps (shortest 35, limit 70), died 0%
+[2026-12-21 05:17] recheck after tutd2_down_left round 1: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy ['tut6b_hold.txt', 'tut6_elevator.txt', 'tutz2_three_floors_zigzag.txt']
+[2026-12-21 05:17] c_s2_shared_fix_tutd2_down_left_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_shared_22_tutd2_down_left
+[2026-12-21 05:28] c_s2_shared_fix_tutd2_down_left_tut6a_board_r1: PASSED after 2,424,832 steps (course total 61,898,752); TEST (256 games from the real start): win 100%, won games take 56 steps (shortest 31, limit 62), died 0%
+[2026-12-21 05:28] c_s2_shared_fix_tutd2_down_left_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_shared_fix_tutd2_down_left_tut6a_board_r1
+[2026-12-21 05:36] c_s2_shared_fix_tutd2_down_left_tut6b_hold_r1: PASSED after 1,671,168 steps (course total 63,569,920); TEST (256 games from the real start): win 100%, won games take 70 steps (shortest 46, limit 92), died 0%
+[2026-12-21 05:36] c_s2_shared_fix_tutd2_down_left_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_shared_fix_tutd2_down_left_tut6b_hold_r1
+[2026-12-21 05:37] c_s2_shared_fix_tutd2_down_left_tut6_elevator_r1: PASSED after 393,216 steps (course total 63,963,136); TEST (256 games from the real start): win 100%, won games take 93 steps (shortest 60, limit 120), died 0%
+[2026-12-21 05:39] recheck after tutd2_down_left: all 22 lessons OK
+[2026-12-21 05:39] c_s2_shared_23_tutd3_down: tutd3_down.txt, up to 6,000,000 steps, from c_s2_shared_fix_tutd2_down_left_tut6_elevator_r1
+[2026-12-21 05:41] c_s2_shared_23_tutd3_down: PASSED after 393,216 steps (course total 64,356,352); TEST (256 games from the real start): win 100%, won games take 70 steps (shortest 48, limit 96), died 0%
+[2026-12-21 05:44] recheck after tutd3_down round 1: broken sampled -; broken greedy ['tut6a0_walk_on.txt']
+[2026-12-21 05:44] c_s2_shared_cons_tutd3_down_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_shared_23_tutd3_down
+[2026-12-21 05:53] c_s2_shared_cons_tutd3_down_r1: did not pass after 3,014,656 steps (course total 67,371,008)
+[2026-12-21 05:55] recheck after tutd3_down: all 23 lessons OK
+[2026-12-21 05:55] c_s2_shared_24_tutf3_same_side: tutf3_same_side.txt, up to 6,000,000 steps, from c_s2_shared_cons_tutd3_down_r1
+[2026-12-21 05:59] c_s2_shared_24_tutf3_same_side: PASSED after 1,179,648 steps (course total 68,550,656); TEST (256 games from the real start): win 100%, won games take 62 steps (shortest 51, limit 102), died 0%
+[2026-12-21 06:01] recheck after tutf3_same_side round 1: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy -
+[2026-12-21 06:01] c_s2_shared_fix_tutf3_same_side_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_shared_24_tutf3_same_side
+[2026-12-21 06:10] c_s2_shared_fix_tutf3_same_side_tut6a_board_r1: PASSED after 1,769,472 steps (course total 70,320,128); TEST (256 games from the real start): win 100%, won games take 51 steps (shortest 31, limit 62), died 0%
+[2026-12-21 06:10] c_s2_shared_fix_tutf3_same_side_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_shared_fix_tutf3_same_side_tut6a_board_r1
+[2026-12-21 06:15] c_s2_shared_fix_tutf3_same_side_tut6b_hold_r1: PASSED after 1,179,648 steps (course total 71,499,776); TEST (256 games from the real start): win 100%, won games take 69 steps (shortest 46, limit 92), died 0%
+[2026-12-21 06:15] c_s2_shared_fix_tutf3_same_side_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_shared_fix_tutf3_same_side_tut6b_hold_r1
+[2026-12-21 06:18] c_s2_shared_fix_tutf3_same_side_tut6_elevator_r1: PASSED after 753,664 steps (course total 72,253,440); TEST (256 games from the real start): win 100%, won games take 114 steps (shortest 60, limit 120), died 0%
+[2026-12-21 06:21] recheck after tutf3_same_side round 2: broken sampled ['tutz2_three_floors_zigzag.txt']; broken greedy ['tutz2_three_floors_zigzag.txt']
+[2026-12-21 06:21] c_s2_shared_fix_tutf3_same_side_tutz2_three_floors_zigzag_r2: tutz2_three_floors_zigzag.txt, up to 3,000,000 steps, from c_s2_shared_fix_tutf3_same_side_tut6_elevator_r1
+[2026-12-21 06:23] c_s2_shared_fix_tutf3_same_side_tutz2_three_floors_zigzag_r2: PASSED after 491,520 steps (course total 72,744,960); TEST (256 games from the real start): win 100%, won games take 93 steps (shortest 63, limit 126), died 0%
+[2026-12-21 06:25] recheck after tutf3_same_side: all 24 lessons OK
+[2026-12-21 06:25] c_s2_shared_25_tutf3_same_side_left: tutf3_same_side_left.txt, up to 6,000,000 steps, from c_s2_shared_fix_tutf3_same_side_tutz2_three_floors_zigzag_r2
+[2026-12-21 06:28] c_s2_shared_25_tutf3_same_side_left: PASSED after 655,360 steps (course total 73,400,320); TEST (256 games from the real start): win 100%, won games take 79 steps (shortest 51, limit 102), died 0%
+[2026-12-21 06:31] recheck after tutf3_same_side_left round 1: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy -
+[2026-12-21 06:31] c_s2_shared_fix_tutf3_same_side_left_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_shared_25_tutf3_same_side_left
+[2026-12-21 06:38] c_s2_shared_fix_tutf3_same_side_left_tut6a_board_r1: PASSED after 1,703,936 steps (course total 75,104,256); TEST (256 games from the real start): win 100%, won games take 57 steps (shortest 31, limit 62), died 0%
+[2026-12-21 06:38] c_s2_shared_fix_tutf3_same_side_left_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_shared_fix_tutf3_same_side_left_tut6a_board_r1
+[2026-12-21 06:50] c_s2_shared_fix_tutf3_same_side_left_tut6b_hold_r1: PASSED after 2,752,512 steps (course total 77,856,768); TEST (256 games from the real start): win 100%, won games take 66 steps (shortest 46, limit 92), died 0%
+[2026-12-21 06:50] c_s2_shared_fix_tutf3_same_side_left_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_shared_fix_tutf3_same_side_left_tut6b_hold_r1
+[2026-12-21 06:57] c_s2_shared_fix_tutf3_same_side_left_tut6_elevator_r1: PASSED after 1,540,096 steps (course total 79,396,864); TEST (256 games from the real start): win 100%, won games take 90 steps (shortest 60, limit 120), died 0%
+[2026-12-21 06:59] recheck after tutf3_same_side_left: all 25 lessons OK
+[2026-12-21 06:59] c_s2_shared_26_tutf3_zigzag_left: tutf3_zigzag_left.txt, up to 6,000,000 steps, from c_s2_shared_fix_tutf3_same_side_left_tut6_elevator_r1
+[2026-12-21 07:08] c_s2_shared_26_tutf3_zigzag_left: PASSED after 2,162,688 steps (course total 81,559,552); TEST (256 games from the real start): win 100%, won games take 79 steps (shortest 63, limit 126), died 0%
+[2026-12-21 07:10] recheck after tutf3_zigzag_left: all 26 lessons OK
+[2026-12-21 07:10] c_s2_shared_27_tutd3_down_left: tutd3_down_left.txt, up to 6,000,000 steps, from c_s2_shared_26_tutf3_zigzag_left
+[2026-12-21 07:11] c_s2_shared_27_tutd3_down_left: PASSED after 393,216 steps (course total 81,952,768); TEST (256 games from the real start): win 100%, won games take 63 steps (shortest 48, limit 96), died 0%
+[2026-12-21 07:14] recheck after tutd3_down_left: all 27 lessons OK
+[2026-12-21 07:14] c_s2_shared_28_tutf4_mixed: tutf4_mixed.txt, up to 8,000,000 steps, from c_s2_shared_27_tutd3_down_left
+[2026-12-21 07:23] c_s2_shared_28_tutf4_mixed: PASSED after 2,818,048 steps (course total 84,770,816); TEST (256 games from the real start): win 100%, won games take 76 steps (shortest 68, limit 136), died 0%
+[2026-12-21 07:25] recheck after tutf4_mixed: all 28 lessons OK
+[2026-12-21 07:25] c_s2_shared_29_tutf4_mixed_left: tutf4_mixed_left.txt, up to 8,000,000 steps, from c_s2_shared_28_tutf4_mixed
+[2026-12-21 07:40] c_s2_shared_29_tutf4_mixed_left: PASSED after 4,685,824 steps (course total 89,456,640); TEST (256 games from the real start): win 100%, won games take 75 steps (shortest 68, limit 136), died 0%
+[2026-12-21 07:41] recheck after tutf4_mixed_left: all 29 lessons OK
+[2026-12-21 07:41] c_s2_shared_30_tutz_zigzag_tower: tutz_zigzag_tower.txt, up to 6,000,000 steps, from c_s2_shared_29_tutf4_mixed_left
+[2026-12-21 07:43] c_s2_shared_30_tutz_zigzag_tower: PASSED after 589,824 steps (course total 90,046,464); TEST (256 games from the real start): win 100%, won games take 93 steps (shortest 86, limit 172), died 0%
+[2026-12-21 07:44] recheck after tutz_zigzag_tower: all 30 lessons OK
+[2026-12-21 07:44] c_s2_shared_31_tutf4_zigzag_left: tutf4_zigzag_left.txt, up to 6,000,000 steps, from c_s2_shared_30_tutz_zigzag_tower
+[2026-12-21 07:49] c_s2_shared_31_tutf4_zigzag_left: PASSED after 1,277,952 steps (course total 91,324,416); TEST (256 games from the real start): win 100%, won games take 96 steps (shortest 86, limit 172), died 0%
+[2026-12-21 07:50] recheck after tutf4_zigzag_left: all 31 lessons OK
+[2026-12-21 07:50] c_s2_shared_32_tutb0_push_tunnel: tutb0_push_tunnel.txt, up to 4,000,000 steps, from c_s2_shared_31_tutf4_zigzag_left
+[2026-12-21 07:56] c_s2_shared_32_tutb0_push_tunnel: PASSED after 1,736,704 steps (course total 93,061,120); TEST (256 games from the real start): win 100%, won games take 38 steps (shortest 27, limit 54), died 0%
+[2026-12-21 07:59] recheck after tutb0_push_tunnel: all 32 lessons OK
+[2026-12-21 07:59] c_s2_shared_33_tutb1_box_step: tutb1_box_step.txt, up to 4,000,000 steps, from c_s2_shared_32_tutb0_push_tunnel
+[2026-12-21 08:02] c_s2_shared_33_tutb1_box_step: PASSED after 917,504 steps (course total 93,978,624); TEST (256 games from the real start): win 100%, won games take 44 steps (shortest 26, limit 52), died 0%
+[2026-12-21 08:05] recheck after tutb1_box_step round 1: broken sampled -; broken greedy ['tutd3_down_left.txt']
+[2026-12-21 08:05] c_s2_shared_cons_tutb1_box_step_r1: tutd3_down_left.txt, up to 3,000,000 steps, from c_s2_shared_33_tutb1_box_step
+[2026-12-21 08:15] c_s2_shared_cons_tutb1_box_step_r1: did not pass after 3,014,656 steps (course total 96,993,280)
+[2026-12-21 08:18] recheck after tutb1_box_step round 2: broken sampled ['tutf4_mixed.txt']; broken greedy ['tutf4_mixed.txt']
+[2026-12-21 08:18] c_s2_shared_fix_tutb1_box_step_tutf4_mixed_r2: tutf4_mixed.txt, up to 3,000,000 steps, from c_s2_shared_cons_tutb1_box_step_r1
+[2026-12-21 08:20] c_s2_shared_fix_tutb1_box_step_tutf4_mixed_r2: PASSED after 491,520 steps (course total 97,484,800); TEST (256 games from the real start): win 100%, won games take 74 steps (shortest 68, limit 136), died 0%
+[2026-12-21 08:22] recheck after tutb1_box_step: all 33 lessons OK
+[2026-12-21 08:22] c_s2_shared_34_tutb2_box_drop: tutb2_box_drop.txt, up to 4,000,000 steps, from c_s2_shared_fix_tutb1_box_step_tutf4_mixed_r2
+[2026-12-21 08:35] c_s2_shared_34_tutb2_box_drop: did not pass after 4,030,464 steps (course total 101,515,264)
+[2026-12-21 08:35] c_s2_shared_34_tutb2_box_drop_try2: tutb2_box_drop.txt, up to 6,000,000 steps, from c_s2_shared_34_tutb2_box_drop
+[2026-12-21 08:55] c_s2_shared_34_tutb2_box_drop_try2: did not pass after 6,029,312 steps (course total 107,544,576)
+[2026-12-21 08:55] c_s2_shared_34_tutb2_box_drop_try3: tutb2_box_drop.txt, up to 8,000,000 steps, from c_s2_shared_34_tutb2_box_drop_try2
+[2026-12-21 09:20] c_s2_shared_34_tutb2_box_drop_try3: did not pass after 8,028,160 steps (course total 115,572,736)
+[2026-12-21 09:20] !!! tutb2_box_drop.txt did not pass after 3 tries; going on without it
+[2026-12-21 09:23] recheck after tutb2_box_drop: all 33 lessons OK
+[2026-12-21 09:23] c_s2_shared_35_tuth00_on_the_step: tuth00_on_the_step.txt, up to 4,000,000 steps, from c_s2_shared_34_tutb2_box_drop_try3
+[2026-12-21 09:26] c_s2_shared_35_tuth00_on_the_step: PASSED after 786,432 steps (course total 116,359,168); TEST (256 games from the real start): win 100%, won games take 25 steps (shortest 24, limit 48), died 0%
+[2026-12-21 09:29] recheck after tuth00_on_the_step round 1: broken sampled ['tutf4_mixed.txt', 'tutf4_zigzag_left.txt']; broken greedy ['tutf4_mixed.txt', 'tutf4_zigzag_left.txt']
+[2026-12-21 09:29] c_s2_shared_fix_tuth00_on_the_step_tutf4_mixed_r1: tutf4_mixed.txt, up to 3,000,000 steps, from c_s2_shared_35_tuth00_on_the_step
+[2026-12-21 09:32] c_s2_shared_fix_tuth00_on_the_step_tutf4_mixed_r1: PASSED after 622,592 steps (course total 116,981,760); TEST (256 games from the real start): win 100%, won games take 120 steps (shortest 68, limit 136), died 0%
+[2026-12-21 09:32] c_s2_shared_fix_tuth00_on_the_step_tutf4_zigzag_left_r1: tutf4_zigzag_left.txt, up to 3,000,000 steps, from c_s2_shared_fix_tuth00_on_the_step_tutf4_mixed_r1
+[2026-12-21 09:34] c_s2_shared_fix_tuth00_on_the_step_tutf4_zigzag_left_r1: PASSED after 622,592 steps (course total 117,604,352); TEST (256 games from the real start): win 100%, won games take 114 steps (shortest 86, limit 172), died 0%
+[2026-12-21 09:36] recheck after tuth00_on_the_step: all 34 lessons OK
+[2026-12-21 09:36] c_s2_shared_36_tuth0_hole_drill: tuth0_hole_drill.txt, up to 4,000,000 steps, from c_s2_shared_fix_tuth00_on_the_step_tutf4_zigzag_left_r1
+[2026-12-21 09:37] c_s2_shared_36_tuth0_hole_drill: PASSED after 262,144 steps (course total 117,866,496); TEST (256 games from the real start): win 100%, won games take 35 steps (shortest 27, limit 54), died 0%
+[2026-12-21 09:39] recheck after tuth0_hole_drill: all 35 lessons OK
+[2026-12-21 09:39] c_s2_shared_37_tuth1_hole_climb: tuth1_hole_climb.txt, up to 4,000,000 steps, from c_s2_shared_36_tuth0_hole_drill
+[2026-12-21 09:40] c_s2_shared_37_tuth1_hole_climb: PASSED after 262,144 steps (course total 118,128,640); TEST (256 games from the real start): win 100%, won games take 35 steps (shortest 27, limit 54), died 0%
+[2026-12-21 09:45] recheck after tuth1_hole_climb: all 36 lessons OK
+[2026-12-21 09:45] c_s2_shared_38_tutl1a_bottom: tutl1a_bottom.txt, up to 6,000,000 steps, from c_s2_shared_37_tuth1_hole_climb
+[2026-12-21 10:02] c_s2_shared_38_tutl1a_bottom: PASSED after 5,406,720 steps (course total 123,535,360); TEST (256 games from the real start): win 99%, won games take 46 steps (shortest 33, limit 66), died 1%
+[2026-12-21 10:04] recheck after tutl1a_bottom: all 37 lessons OK
+[2026-12-21 10:04] c_s2_shared_39_tutl1b_lever: tutl1b_lever.txt, up to 8,000,000 steps, from c_s2_shared_38_tutl1a_bottom
+[2026-12-21 10:19] c_s2_shared_39_tutl1b_lever: PASSED after 4,784,128 steps (course total 128,319,488); TEST (256 games from the real start): win 98%, won games take 72 steps (shortest 48, limit 96), died 2%
+[2026-12-21 10:21] recheck after tutl1b_lever: all 37 lessons OK
+[2026-12-21 10:21] c_s2_shared_40_tutl1c_platforms: tutl1c_platforms.txt, up to 10,000,000 steps, from c_s2_shared_39_tutl1b_lever
+[2026-12-21 10:39] c_s2_shared_40_tutl1c_platforms: PASSED after 5,111,808 steps (course total 133,431,296); TEST (256 games from the real start): win 98%, won games take 147 steps (shortest 94, limit 188), died 1%
+[2026-12-21 10:41] recheck after tutl1c_platforms: all 37 lessons OK
+[2026-12-21 10:41] c_s2_shared_41_tuth2_hole_right: tuth2_hole_right.txt, up to 3,000,000 steps, from c_s2_shared_40_tutl1c_platforms
+[2026-12-21 10:44] c_s2_shared_41_tuth2_hole_right: PASSED after 786,432 steps (course total 134,217,728); TEST (256 games from the real start): win 100%, won games take 31 steps (shortest 27, limit 54), died 0%
+[2026-12-21 10:46] recheck after tuth2_hole_right round 1: broken sampled ['tutl1c_platforms.txt']; broken greedy ['tutl1c_platforms.txt']
+[2026-12-21 10:46] c_s2_shared_fix_tuth2_hole_right_tutl1c_platforms_r1: tutl1c_platforms.txt, up to 3,000,000 steps, from c_s2_shared_41_tuth2_hole_right
+[2026-12-21 10:52] c_s2_shared_fix_tuth2_hole_right_tutl1c_platforms_r1: PASSED after 1,310,720 steps (course total 135,528,448); TEST (256 games from the real start): win 100%, won games take 152 steps (shortest 94, limit 188), died 0%
+[2026-12-21 10:54] recheck after tuth2_hole_right: all 38 lessons OK
+[2026-12-21 10:54] c_s2_shared_42_tuth2_hole_middle: tuth2_hole_middle.txt, up to 3,000,000 steps, from c_s2_shared_fix_tuth2_hole_right_tutl1c_platforms_r1
+[2026-12-21 10:56] c_s2_shared_42_tuth2_hole_middle: PASSED after 458,752 steps (course total 135,987,200); TEST (256 games from the real start): win 100%, won games take 31 steps (shortest 17, limit 34), died 0%
+[2026-12-21 10:58] recheck after tuth2_hole_middle round 1: broken sampled ['tutf4_mixed_left.txt']; broken greedy ['tutf4_mixed_left.txt']
+[2026-12-21 10:58] c_s2_shared_fix_tuth2_hole_middle_tutf4_mixed_left_r1: tutf4_mixed_left.txt, up to 3,000,000 steps, from c_s2_shared_42_tuth2_hole_middle
+[2026-12-21 11:00] c_s2_shared_fix_tuth2_hole_middle_tutf4_mixed_left_r1: PASSED after 491,520 steps (course total 136,478,720); TEST (256 games from the real start): win 100%, won games take 74 steps (shortest 68, limit 136), died 0%
+[2026-12-21 11:03] recheck after tuth2_hole_middle round 2: broken sampled ['tutl1c_platforms.txt']; broken greedy ['tutl1c_platforms.txt']
+[2026-12-21 11:03] c_s2_shared_fix_tuth2_hole_middle_tutl1c_platforms_r2: tutl1c_platforms.txt, up to 3,000,000 steps, from c_s2_shared_fix_tuth2_hole_middle_tutf4_mixed_left_r1
+[2026-12-21 11:08] c_s2_shared_fix_tuth2_hole_middle_tutl1c_platforms_r2: PASSED after 819,200 steps (course total 137,297,920); TEST (256 games from the real start): win 98%, won games take 148 steps (shortest 94, limit 188), died 1%
+[2026-12-21 11:10] recheck after tuth2_hole_middle: all 39 lessons OK
+[2026-12-21 11:10] c_s2_shared_43_tuth2_hole_low: tuth2_hole_low.txt, up to 3,000,000 steps, from c_s2_shared_fix_tuth2_hole_middle_tutl1c_platforms_r2
+[2026-12-21 11:11] c_s2_shared_43_tuth2_hole_low: PASSED after 425,984 steps (course total 137,723,904); TEST (256 games from the real start): win 100%, won games take 33 steps (shortest 27, limit 54), died 0%
+[2026-12-21 11:13] recheck after tuth2_hole_low: all 40 lessons OK
+[2026-12-21 11:13] c_s2_shared_44_tuth2_hole_low_right: tuth2_hole_low_right.txt, up to 3,000,000 steps, from c_s2_shared_43_tuth2_hole_low
+[2026-12-21 11:17] c_s2_shared_44_tuth2_hole_low_right: PASSED after 884,736 steps (course total 138,608,640); TEST (256 games from the real start): win 100%, won games take 52 steps (shortest 30, limit 60), died 0%
+[2026-12-21 11:19] recheck after tuth2_hole_low_right: all 41 lessons OK
+[2026-12-21 11:19] c_s2_shared_45_tutb3_box_to_hole: tutb3_box_to_hole.txt, up to 6,000,000 steps, from c_s2_shared_44_tuth2_hole_low_right
+[2026-12-21 11:24] c_s2_shared_45_tutb3_box_to_hole: PASSED after 1,245,184 steps (course total 139,853,824); TEST (256 games from the real start): win 99%, won games take 62 steps (shortest 41, limit 82), died 0%
+[2026-12-21 11:27] recheck after tutb3_box_to_hole round 1: broken sampled ['tutl1c_platforms.txt']; broken greedy -
+[2026-12-21 11:27] c_s2_shared_fix_tutb3_box_to_hole_tutl1c_platforms_r1: tutl1c_platforms.txt, up to 3,000,000 steps, from c_s2_shared_45_tutb3_box_to_hole
+[2026-12-21 11:31] c_s2_shared_fix_tutb3_box_to_hole_tutl1c_platforms_r1: PASSED after 720,896 steps (course total 140,574,720); TEST (256 games from the real start): win 100%, won games take 132 steps (shortest 94, limit 188), died 0%
+[2026-12-21 11:33] recheck after tutb3_box_to_hole: all 42 lessons OK
+[2026-12-21 11:33] c_s2_shared_46_01: 01.txt, up to 20,000,000 steps, from c_s2_shared_fix_tutb3_box_to_hole_tutl1c_platforms_r1
+[2026-12-21 11:48] c_s2_shared_46_01: PASSED after 2,392,064 steps (course total 142,966,784); TEST (256 games from the real start): win 100%, won games take 171 steps (shortest 248, limit 496), died 0%
+[2026-12-21 11:50] recheck after 01: all 42 lessons OK
+[2026-12-21 11:50] *** 01.txt PASSED: total training steps so far 142,966,784
+[2026-12-21 11:50] c_s2_shared_47_tutl2a_right: tutl2a_right.txt, up to 6,000,000 steps, from c_s2_shared_46_01
+[2026-12-21 11:53] c_s2_shared_47_tutl2a_right: PASSED after 851,968 steps (course total 143,818,752); TEST (256 games from the real start): win 98%, won games take 52 steps (shortest 34, limit 68), died 2%
+[2026-12-21 11:56] recheck after tutl2a_right round 1: broken sampled -; broken greedy ['01.txt']
+[2026-12-21 11:56] c_s2_shared_cons_tutl2a_right_r1: 01.txt, up to 3,000,000 steps, from c_s2_shared_47_tutl2a_right
+[2026-12-21 12:06] c_s2_shared_cons_tutl2a_right_r1: did not pass after 3,014,656 steps (course total 146,833,408)
+[2026-12-21 12:09] recheck after tutl2a_right: all 43 lessons OK
+[2026-12-21 12:09] c_s2_shared_48_tutl2b_gate: tutl2b_gate.txt, up to 8,000,000 steps, from c_s2_shared_cons_tutl2a_right_r1
+[2026-12-21 12:13] c_s2_shared_48_tutl2b_gate: PASSED after 1,081,344 steps (course total 147,914,752); TEST (256 games from the real start): win 98%, won games take 78 steps (shortest 51, limit 102), died 2%
+[2026-12-21 12:15] recheck after tutl2b_gate round 1: broken sampled ['01.txt']; broken greedy ['01.txt']
+[2026-12-21 12:15] c_s2_shared_fix_tutl2b_gate_01_r1: 01.txt, up to 3,000,000 steps, from c_s2_shared_48_tutl2b_gate
+[2026-12-21 12:24] c_s2_shared_fix_tutl2b_gate_01_r1: PASSED after 1,867,776 steps (course total 149,782,528); TEST (256 games from the real start): win 100%, won games take 178 steps (shortest 248, limit 496), died 0%
+[2026-12-21 12:26] recheck after tutl2b_gate: all 43 lessons OK
+[2026-12-21 12:26] c_s2_shared_49_tutl2c_block: tutl2c_block.txt, up to 10,000,000 steps, from c_s2_shared_fix_tutl2b_gate_01_r1
+[2026-12-21 12:34] c_s2_shared_49_tutl2c_block: PASSED after 2,064,384 steps (course total 151,846,912); TEST (256 games from the real start): win 100%, won games take 90 steps (shortest 67, limit 134), died 0%
+[2026-12-21 12:36] recheck after tutl2c_block round 1: broken sampled ['01.txt']; broken greedy -
+[2026-12-21 12:36] c_s2_shared_fix_tutl2c_block_01_r1: 01.txt, up to 3,000,000 steps, from c_s2_shared_49_tutl2c_block
+[2026-12-21 12:42] c_s2_shared_fix_tutl2c_block_01_r1: PASSED after 884,736 steps (course total 152,731,648); TEST (256 games from the real start): win 100%, won games take 181 steps (shortest 248, limit 496), died 0%
+[2026-12-21 12:44] recheck after tutl2c_block: all 43 lessons OK
+[2026-12-21 12:44] c_s2_shared_50_tutl2d_stairs: tutl2d_stairs.txt, up to 10,000,000 steps, from c_s2_shared_fix_tutl2c_block_01_r1
+[2026-12-21 13:07] c_s2_shared_50_tutl2d_stairs: PASSED after 6,946,816 steps (course total 159,678,464); TEST (256 games from the real start): win 93%, won games take 107 steps (shortest 90, limit 180), died 2%
+[2026-12-21 13:10] recheck after tutl2d_stairs: all 43 lessons OK
+[2026-12-21 13:10] c_s2_shared_51_02: 02.txt, up to 20,000,000 steps, from c_s2_shared_50_tutl2d_stairs
+[2026-12-21 13:27] c_s2_shared_51_02: PASSED after 4,620,288 steps (course total 164,298,752); TEST (256 games from the real start): win 100%, won games take 138 steps (shortest 111, limit 222), died 0%
+[2026-12-21 13:29] recheck after 02: all 43 lessons OK
+[2026-12-21 13:29] *** 02.txt PASSED: total training steps so far 164,298,752
+[2026-12-21 13:29] final network copied to checkpoints\FINAL_c_s2_shared\latest.pt
+[2026-12-21 13:29] FINAL TEST 01.txt sampled: win 93.4%, won games take 174 steps, died 5.1%
+[2026-12-21 13:29] FINAL TEST 01.txt greedy: win 100.0%, won games take 172 steps, died 0.0%
+[2026-12-21 13:30] FINAL TEST 02.txt sampled: win 98.8%, won games take 137 steps, died 1.2%
+[2026-12-21 13:30] FINAL TEST 02.txt greedy: win 100.0%, won games take 136 steps, died 0.0%
+[2026-12-21 13:30] === course done ===
+[2026-12-21 13:30] === course started: algo mappo, seed 2, runs c_s2_mappo_*, python 3.12.10
+[2026-12-21 13:30] code: 906b3b3c80ba174c94340f6148e23e70eed4e25c+18537656e6/course.py 453b40b39f (WITH UNCOMMITTED CHANGES)
+[2026-12-21 13:30] rules: max tries 3 (x1.5 steps each, ent >= 0.02), recheck 64 games >= 90% sampled and greedy, repair 3 rounds (3,000,000 steps per refresh), consolidation 3,000,000 steps: --rehearse-share 0.75 --ent-coef 0.003 --lr 0.0001 --stop-at-win 0 --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --envs 4096 --rollout 8, step scale 1.0, trial False
+[2026-12-21 13:30] lesson  1 tut0a_doors_middle.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson  2 tut0b_two_floors.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson  3 tut1_walk.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-21 13:30] lesson  4 tut2_jumps.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-21 13:30] lesson  5 tut3_fires.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-21 13:30] lesson  6 tut4_button.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-21 13:30] lesson  7 tut5_lever.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-21 13:30] lesson  8 tut6a0_walk_on.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-21 13:30] lesson  9 tut6a_board.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-21 13:30] lesson 10 tut6b_hold.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-21 13:30] lesson 11 tut6_elevator.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-21 13:30] lesson 12 tutg1_gems_path.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-21 13:30] lesson 13 tutg2_gems_jump.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-21 13:30] lesson 14 tutg3a_gem_one_back.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-21 13:30] lesson 15 tutg3b_gem_three_back.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-21 13:30] lesson 16 tutg3_gems_behind.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-21 13:30] lesson 17 tutg4_gems_fire.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-21 13:30] lesson 18 tutz1_two_floors_zigzag.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson 19 tutf2_zigzag_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson 20 tutz2_three_floors_zigzag.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson 21 tutd2_down.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson 22 tutd2_down_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson 23 tutd3_down.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson 24 tutf3_same_side.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson 25 tutf3_same_side_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson 26 tutf3_zigzag_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson 27 tutd3_down_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-21 13:30] lesson 28 tutf4_mixed.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 29 tutf4_mixed_left.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 30 tutz_zigzag_tower.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 31 tutf4_zigzag_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 32 tutb0_push_tunnel.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-21 13:30] lesson 33 tutb1_box_step.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-21 13:30] lesson 34 tutb2_box_drop.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-21 13:30] lesson 35 tuth00_on_the_step.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.3
+[2026-12-21 13:30] lesson 36 tuth0_hole_drill.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-21 13:30] lesson 37 tuth1_hole_climb.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-21 13:30] lesson 38 tutl1a_bottom.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 39 tutl1b_lever.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 40 tutl1c_platforms.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 41 tuth2_hole_right.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-21 13:30] lesson 42 tuth2_hole_middle.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-21 13:30] lesson 43 tuth2_hole_low.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-21 13:30] lesson 44 tuth2_hole_low_right.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-21 13:30] lesson 45 tutb3_box_to_hole.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-21 13:30] lesson 46 01.txt 20,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03 --curriculum-start 100
+[2026-12-21 13:30] lesson 47 tutl2a_right.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 48 tutl2b_gate.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 49 tutl2c_block.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 50 tutl2d_stairs.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-21 13:30] lesson 51 02.txt 20,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03 --curriculum-start 100
+[2026-12-21 13:30] c_s2_mappo_01_tut0a_doors_middle: tut0a_doors_middle.txt, up to 8,000,000 steps, from scratch
+[2026-12-21 13:35] c_s2_mappo_01_tut0a_doors_middle: PASSED after 851,968 steps (course total 851,968); TEST (256 games from the real start): win 100%, won games take 22 steps (shortest 17, limit 34), died 0%
+[2026-12-21 13:35] recheck after tut0a_doors_middle: all 1 lessons OK
+[2026-12-21 13:35] c_s2_mappo_02_tut0b_two_floors: tut0b_two_floors.txt, up to 8,000,000 steps, from c_s2_mappo_01_tut0a_doors_middle
+[2026-12-21 13:50] c_s2_mappo_02_tut0b_two_floors: PASSED after 2,064,384 steps (course total 2,916,352); TEST (256 games from the real start): win 100%, won games take 40 steps (shortest 20, limit 40), died 0%
+[2026-12-21 13:50] recheck after tut0b_two_floors: all 2 lessons OK
+[2026-12-21 13:50] c_s2_mappo_03_tut1_walk: tut1_walk.txt, up to 4,000,000 steps, from c_s2_mappo_02_tut0b_two_floors
+[2026-12-21 13:52] c_s2_mappo_03_tut1_walk: PASSED after 229,376 steps (course total 3,145,728); TEST (256 games from the real start): win 100%, won games take 27 steps (shortest 21, limit 42), died 0%
+[2026-12-21 13:52] recheck after tut1_walk: all 3 lessons OK
+[2026-12-21 13:52] c_s2_mappo_04_tut2_jumps: tut2_jumps.txt, up to 4,000,000 steps, from c_s2_mappo_03_tut1_walk
+[2026-12-21 13:54] c_s2_mappo_04_tut2_jumps: PASSED after 262,144 steps (course total 3,407,872); TEST (256 games from the real start): win 100%, won games take 36 steps (shortest 24, limit 48), died 0%
+[2026-12-21 13:54] recheck after tut2_jumps: all 4 lessons OK
+[2026-12-21 13:54] c_s2_mappo_05_tut3_fires: tut3_fires.txt, up to 4,000,000 steps, from c_s2_mappo_04_tut2_jumps
+[2026-12-21 14:00] c_s2_mappo_05_tut3_fires: PASSED after 917,504 steps (course total 4,325,376); TEST (256 games from the real start): win 98%, won games take 27 steps (shortest 24, limit 48), died 2%
+[2026-12-21 14:00] recheck after tut3_fires: all 5 lessons OK
+[2026-12-21 14:00] c_s2_mappo_06_tut4_button: tut4_button.txt, up to 4,000,000 steps, from c_s2_mappo_05_tut3_fires
+[2026-12-21 14:25] c_s2_mappo_06_tut4_button: did not pass after 4,030,464 steps (course total 8,355,840)
+[2026-12-21 14:25] c_s2_mappo_06_tut4_button_try2: tut4_button.txt, up to 6,000,000 steps, from c_s2_mappo_06_tut4_button
+[2026-12-21 14:40] c_s2_mappo_06_tut4_button_try2: PASSED after 2,326,528 steps (course total 10,682,368); TEST (256 games from the real start): win 92%, won games take 54 steps (shortest 29, limit 58), died 0%
+[2026-12-21 14:41] recheck after tut4_button: all 6 lessons OK
+[2026-12-21 14:41] c_s2_mappo_07_tut5_lever: tut5_lever.txt, up to 4,000,000 steps, from c_s2_mappo_06_tut4_button_try2
+[2026-12-21 14:43] c_s2_mappo_07_tut5_lever: PASSED after 294,912 steps (course total 10,977,280); TEST (256 games from the real start): win 100%, won games take 30 steps (shortest 22, limit 44), died 0%
+[2026-12-21 14:43] recheck after tut5_lever: all 7 lessons OK
+[2026-12-21 14:43] c_s2_mappo_08_tut6a0_walk_on: tut6a0_walk_on.txt, up to 6,000,000 steps, from c_s2_mappo_07_tut5_lever
+[2026-12-21 15:05] c_s2_mappo_08_tut6a0_walk_on: PASSED after 3,407,872 steps (course total 14,385,152); TEST (256 games from the real start): win 100%, won games take 34 steps (shortest 28, limit 56), died 0%
+[2026-12-21 15:05] recheck after tut6a0_walk_on: all 8 lessons OK
+[2026-12-21 15:05] c_s2_mappo_09_tut6a_board: tut6a_board.txt, up to 6,000,000 steps, from c_s2_mappo_08_tut6a0_walk_on
+[2026-12-21 15:09] c_s2_mappo_09_tut6a_board: PASSED after 589,824 steps (course total 14,974,976); TEST (256 games from the real start): win 100%, won games take 43 steps (shortest 31, limit 62), died 0%
+[2026-12-21 15:10] recheck after tut6a_board round 1: broken sampled -; broken greedy ['tut6a0_walk_on.txt']
+[2026-12-21 15:10] c_s2_mappo_cons_tut6a_board_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_mappo_09_tut6a_board
+[2026-12-21 15:28] c_s2_mappo_cons_tut6a_board_r1: did not pass after 3,014,656 steps (course total 17,989,632)
+[2026-12-21 15:29] recheck after tut6a_board: all 9 lessons OK
+[2026-12-21 15:29] c_s2_mappo_10_tut6b_hold: tut6b_hold.txt, up to 6,000,000 steps, from c_s2_mappo_cons_tut6a_board_r1
+[2026-12-21 15:49] c_s2_mappo_10_tut6b_hold: PASSED after 3,178,496 steps (course total 21,168,128); TEST (256 games from the real start): win 100%, won games take 74 steps (shortest 46, limit 92), died 0%
+[2026-12-21 15:50] recheck after tut6b_hold: all 10 lessons OK
+[2026-12-21 15:50] c_s2_mappo_11_tut6_elevator: tut6_elevator.txt, up to 10,000,000 steps, from c_s2_mappo_10_tut6b_hold
+[2026-12-21 16:00] c_s2_mappo_11_tut6_elevator: PASSED after 1,310,720 steps (course total 22,478,848); TEST (256 games from the real start): win 100%, won games take 90 steps (shortest 60, limit 120), died 0%
+[2026-12-21 16:01] recheck after tut6_elevator: all 11 lessons OK
+[2026-12-21 16:01] c_s2_mappo_12_tutg1_gems_path: tutg1_gems_path.txt, up to 4,000,000 steps, from c_s2_mappo_11_tut6_elevator
+[2026-12-21 16:03] c_s2_mappo_12_tutg1_gems_path: PASSED after 294,912 steps (course total 22,773,760); TEST (256 games from the real start): win 100%, won games take 40 steps (shortest 21, limit 42), died 0%, gems 96% (need 90%)
+[2026-12-21 16:04] recheck after tutg1_gems_path: all 12 lessons OK
+[2026-12-21 16:04] c_s2_mappo_13_tutg2_gems_jump: tutg2_gems_jump.txt, up to 4,000,000 steps, from c_s2_mappo_12_tutg1_gems_path
+[2026-12-21 16:06] c_s2_mappo_13_tutg2_gems_jump: PASSED after 294,912 steps (course total 23,068,672); TEST (256 games from the real start): win 100%, won games take 41 steps (shortest 21, limit 42), died 0%, gems 95% (need 90%)
+[2026-12-21 16:08] recheck after tutg2_gems_jump round 1: broken sampled ['tut6a0_walk_on.txt']; broken greedy ['tut6a0_walk_on.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-21 16:08] c_s2_mappo_fix_tutg2_gems_jump_tut6a0_walk_on_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_mappo_13_tutg2_gems_jump
+[2026-12-21 16:24] c_s2_mappo_fix_tutg2_gems_jump_tut6a0_walk_on_r1: PASSED after 2,326,528 steps (course total 25,395,200); TEST (256 games from the real start): win 100%, won games take 35 steps (shortest 28, limit 56), died 0%
+[2026-12-21 16:26] recheck after tutg2_gems_jump round 2: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-21 16:26] c_s2_mappo_fix_tutg2_gems_jump_tut6a_board_r2: tut6a_board.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutg2_gems_jump_tut6a0_walk_on_r1
+[2026-12-21 16:29] c_s2_mappo_fix_tutg2_gems_jump_tut6a_board_r2: PASSED after 294,912 steps (course total 25,690,112); TEST (256 games from the real start): win 100%, won games take 44 steps (shortest 31, limit 62), died 0%
+[2026-12-21 16:29] c_s2_mappo_fix_tutg2_gems_jump_tut6b_hold_r2: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutg2_gems_jump_tut6a_board_r2
+[2026-12-21 16:50] c_s2_mappo_fix_tutg2_gems_jump_tut6b_hold_r2: PASSED after 2,457,600 steps (course total 28,147,712); TEST (256 games from the real start): win 100%, won games take 71 steps (shortest 46, limit 92), died 0%
+[2026-12-21 16:50] c_s2_mappo_fix_tutg2_gems_jump_tut6_elevator_r2: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutg2_gems_jump_tut6b_hold_r2
+[2026-12-21 17:12] c_s2_mappo_fix_tutg2_gems_jump_tut6_elevator_r2: PASSED after 2,752,512 steps (course total 30,900,224); TEST (256 games from the real start): win 100%, won games take 76 steps (shortest 60, limit 120), died 0%
+[2026-12-21 17:13] recheck after tutg2_gems_jump: all 13 lessons OK
+[2026-12-21 17:13] c_s2_mappo_14_tutg3a_gem_one_back: tutg3a_gem_one_back.txt, up to 4,000,000 steps, from c_s2_mappo_fix_tutg2_gems_jump_tut6_elevator_r2
+[2026-12-21 17:19] c_s2_mappo_14_tutg3a_gem_one_back: PASSED after 753,664 steps (course total 31,653,888); TEST (256 games from the real start): win 100%, won games take 31 steps (shortest 16, limit 32), died 0%, gems 100% (need 90%)
+[2026-12-21 17:21] recheck after tutg3a_gem_one_back round 1: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-21 17:21] c_s2_mappo_fix_tutg3a_gem_one_back_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_mappo_14_tutg3a_gem_one_back
+[2026-12-21 17:27] c_s2_mappo_fix_tutg3a_gem_one_back_tut6a_board_r1: PASSED after 655,360 steps (course total 32,309,248); TEST (256 games from the real start): win 90%, won games take 44 steps (shortest 31, limit 62), died 0%
+[2026-12-21 17:27] c_s2_mappo_fix_tutg3a_gem_one_back_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutg3a_gem_one_back_tut6a_board_r1
+[2026-12-21 17:47] c_s2_mappo_fix_tutg3a_gem_one_back_tut6b_hold_r1: PASSED after 2,621,440 steps (course total 34,930,688); TEST (256 games from the real start): win 100%, won games take 63 steps (shortest 46, limit 92), died 0%
+[2026-12-21 17:47] c_s2_mappo_fix_tutg3a_gem_one_back_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutg3a_gem_one_back_tut6b_hold_r1
+[2026-12-21 18:01] c_s2_mappo_fix_tutg3a_gem_one_back_tut6_elevator_r1: PASSED after 1,900,544 steps (course total 36,831,232); TEST (256 games from the real start): win 100%, won games take 72 steps (shortest 60, limit 120), died 0%
+[2026-12-21 18:02] recheck after tutg3a_gem_one_back: all 14 lessons OK
+[2026-12-21 18:02] c_s2_mappo_15_tutg3b_gem_three_back: tutg3b_gem_three_back.txt, up to 4,000,000 steps, from c_s2_mappo_fix_tutg3a_gem_one_back_tut6_elevator_r1
+[2026-12-21 18:13] c_s2_mappo_15_tutg3b_gem_three_back: PASSED after 819,200 steps (course total 37,650,432); TEST (256 games from the real start): win 100%, won games take 35 steps (shortest 20, limit 40), died 0%, gems 100% (need 90%)
+[2026-12-21 18:16] recheck after tutg3b_gem_three_back round 1: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-21 18:16] c_s2_mappo_fix_tutg3b_gem_three_back_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_mappo_15_tutg3b_gem_three_back
+[2026-12-21 18:26] c_s2_mappo_fix_tutg3b_gem_three_back_tut6a_board_r1: PASSED after 1,540,096 steps (course total 39,190,528); TEST (256 games from the real start): win 100%, won games take 49 steps (shortest 31, limit 62), died 0%
+[2026-12-21 18:26] c_s2_mappo_fix_tutg3b_gem_three_back_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutg3b_gem_three_back_tut6a_board_r1
+[2026-12-21 18:40] c_s2_mappo_fix_tutg3b_gem_three_back_tut6b_hold_r1: PASSED after 1,671,168 steps (course total 40,861,696); TEST (256 games from the real start): win 100%, won games take 66 steps (shortest 46, limit 92), died 0%
+[2026-12-21 18:40] c_s2_mappo_fix_tutg3b_gem_three_back_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutg3b_gem_three_back_tut6b_hold_r1
+[2026-12-21 18:54] c_s2_mappo_fix_tutg3b_gem_three_back_tut6_elevator_r1: PASSED after 2,064,384 steps (course total 42,926,080); TEST (256 games from the real start): win 100%, won games take 72 steps (shortest 60, limit 120), died 0%
+[2026-12-21 18:55] recheck after tutg3b_gem_three_back: all 15 lessons OK
+[2026-12-21 18:55] c_s2_mappo_16_tutg3_gems_behind: tutg3_gems_behind.txt, up to 4,000,000 steps, from c_s2_mappo_fix_tutg3b_gem_three_back_tut6_elevator_r1
+[2026-12-21 18:57] c_s2_mappo_16_tutg3_gems_behind: PASSED after 327,680 steps (course total 43,253,760); TEST (256 games from the real start): win 100%, won games take 50 steps (shortest 26, limit 52), died 0%, gems 100% (need 90%)
+[2026-12-21 19:00] recheck after tutg3_gems_behind: all 16 lessons OK
+[2026-12-21 19:00] c_s2_mappo_17_tutg4_gems_fire: tutg4_gems_fire.txt, up to 4,000,000 steps, from c_s2_mappo_16_tutg3_gems_behind
+[2026-12-21 19:02] c_s2_mappo_17_tutg4_gems_fire: PASSED after 294,912 steps (course total 43,548,672); TEST (256 games from the real start): win 98%, won games take 36 steps (shortest 24, limit 48), died 2%, gems 98% (need 90%)
+[2026-12-21 19:05] recheck after tutg4_gems_fire round 1: broken sampled ['tut6a_board.txt']; broken greedy -
+[2026-12-21 19:05] c_s2_mappo_fix_tutg4_gems_fire_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_mappo_17_tutg4_gems_fire
+[2026-12-21 19:24] c_s2_mappo_fix_tutg4_gems_fire_tut6a_board_r1: PASSED after 2,752,512 steps (course total 46,301,184); TEST (256 games from the real start): win 100%, won games take 49 steps (shortest 31, limit 62), died 0%
+[2026-12-21 19:25] recheck after tutg4_gems_fire: all 17 lessons OK
+[2026-12-21 19:25] c_s2_mappo_18_tutz1_two_floors_zigzag: tutz1_two_floors_zigzag.txt, up to 6,000,000 steps, from c_s2_mappo_fix_tutg4_gems_fire_tut6a_board_r1
+[2026-12-21 19:31] c_s2_mappo_18_tutz1_two_floors_zigzag: PASSED after 851,968 steps (course total 47,153,152); TEST (256 games from the real start): win 100%, won games take 67 steps (shortest 44, limit 88), died 0%
+[2026-12-21 19:33] recheck after tutz1_two_floors_zigzag round 1: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy -
+[2026-12-21 19:33] c_s2_mappo_fix_tutz1_two_floors_zigzag_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_mappo_18_tutz1_two_floors_zigzag
+[2026-12-21 19:54] c_s2_mappo_fix_tutz1_two_floors_zigzag_tut6a_board_r1: PASSED after 2,719,744 steps (course total 49,872,896); TEST (256 games from the real start): win 100%, won games take 51 steps (shortest 31, limit 62), died 0%
+[2026-12-21 19:54] c_s2_mappo_fix_tutz1_two_floors_zigzag_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutz1_two_floors_zigzag_tut6a_board_r1
+[2026-12-21 20:06] c_s2_mappo_fix_tutz1_two_floors_zigzag_tut6b_hold_r1: PASSED after 1,703,936 steps (course total 51,576,832); TEST (256 games from the real start): win 100%, won games take 81 steps (shortest 46, limit 92), died 0%
+[2026-12-21 20:06] c_s2_mappo_fix_tutz1_two_floors_zigzag_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutz1_two_floors_zigzag_tut6b_hold_r1
+[2026-12-21 20:23] c_s2_mappo_fix_tutz1_two_floors_zigzag_tut6_elevator_r1: PASSED after 2,195,456 steps (course total 53,772,288); TEST (256 games from the real start): win 100%, won games take 85 steps (shortest 60, limit 120), died 0%
+[2026-12-21 20:25] recheck after tutz1_two_floors_zigzag: all 18 lessons OK
+[2026-12-21 20:25] c_s2_mappo_19_tutf2_zigzag_left: tutf2_zigzag_left.txt, up to 6,000,000 steps, from c_s2_mappo_fix_tutz1_two_floors_zigzag_tut6_elevator_r1
+[2026-12-21 20:36] c_s2_mappo_19_tutf2_zigzag_left: PASSED after 1,638,400 steps (course total 55,410,688); TEST (256 games from the real start): win 100%, won games take 56 steps (shortest 44, limit 88), died 0%
+[2026-12-21 20:37] recheck after tutf2_zigzag_left: all 19 lessons OK
+[2026-12-21 20:37] c_s2_mappo_20_tutz2_three_floors_zigzag: tutz2_three_floors_zigzag.txt, up to 6,000,000 steps, from c_s2_mappo_19_tutf2_zigzag_left
+[2026-12-21 20:56] c_s2_mappo_20_tutz2_three_floors_zigzag: PASSED after 2,981,888 steps (course total 58,392,576); TEST (256 games from the real start): win 100%, won games take 89 steps (shortest 63, limit 126), died 0%
+[2026-12-21 20:58] recheck after tutz2_three_floors_zigzag: all 20 lessons OK
+[2026-12-21 20:58] c_s2_mappo_21_tutd2_down: tutd2_down.txt, up to 6,000,000 steps, from c_s2_mappo_20_tutz2_three_floors_zigzag
+[2026-12-21 21:00] c_s2_mappo_21_tutd2_down: PASSED after 294,912 steps (course total 58,687,488); TEST (256 games from the real start): win 100%, won games take 39 steps (shortest 35, limit 70), died 0%
+[2026-12-21 21:05] recheck after tutd2_down round 1: broken sampled -; broken greedy ['tut4_button.txt', 'tut6a_board.txt', 'tut6_elevator.txt']
+[2026-12-21 21:05] c_s2_mappo_cons_tutd2_down_r1: tut4_button.txt, up to 3,000,000 steps, from c_s2_mappo_21_tutd2_down
+[2026-12-21 21:24] c_s2_mappo_cons_tutd2_down_r1: did not pass after 3,014,656 steps (course total 61,702,144)
+[2026-12-21 21:25] recheck after tutd2_down: all 21 lessons OK
+[2026-12-21 21:25] c_s2_mappo_22_tutd2_down_left: tutd2_down_left.txt, up to 6,000,000 steps, from c_s2_mappo_cons_tutd2_down_r1
+[2026-12-21 21:28] c_s2_mappo_22_tutd2_down_left: PASSED after 458,752 steps (course total 62,160,896); TEST (256 games from the real start): win 100%, won games take 50 steps (shortest 35, limit 70), died 0%
+[2026-12-21 21:31] recheck after tutd2_down_left round 1: broken sampled ['tut6a0_walk_on.txt']; broken greedy -
+[2026-12-21 21:31] c_s2_mappo_fix_tutd2_down_left_tut6a0_walk_on_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_mappo_22_tutd2_down_left
+[2026-12-21 21:39] c_s2_mappo_fix_tutd2_down_left_tut6a0_walk_on_r1: PASSED after 1,114,112 steps (course total 63,275,008); TEST (256 games from the real start): win 100%, won games take 48 steps (shortest 28, limit 56), died 0%
+[2026-12-21 21:41] recheck after tutd2_down_left: all 22 lessons OK
+[2026-12-21 21:41] c_s2_mappo_23_tutd3_down: tutd3_down.txt, up to 6,000,000 steps, from c_s2_mappo_fix_tutd2_down_left_tut6a0_walk_on_r1
+[2026-12-21 21:44] c_s2_mappo_23_tutd3_down: PASSED after 393,216 steps (course total 63,668,224); TEST (256 games from the real start): win 100%, won games take 60 steps (shortest 48, limit 96), died 0%
+[2026-12-21 21:46] recheck after tutd3_down: all 23 lessons OK
+[2026-12-21 21:46] c_s2_mappo_24_tutf3_same_side: tutf3_same_side.txt, up to 6,000,000 steps, from c_s2_mappo_23_tutd3_down
+[2026-12-21 21:54] c_s2_mappo_24_tutf3_same_side: PASSED after 1,114,112 steps (course total 64,782,336); TEST (256 games from the real start): win 100%, won games take 85 steps (shortest 51, limit 102), died 0%
+[2026-12-21 21:57] recheck after tutf3_same_side round 1: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy ['tut6a_board.txt', 'tut6b_hold.txt']
+[2026-12-21 21:57] c_s2_mappo_fix_tutf3_same_side_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_mappo_24_tutf3_same_side
+[2026-12-21 22:14] c_s2_mappo_fix_tutf3_same_side_tut6a_board_r1: PASSED after 2,359,296 steps (course total 67,141,632); TEST (256 games from the real start): win 100%, won games take 62 steps (shortest 31, limit 62), died 0%
+[2026-12-21 22:14] c_s2_mappo_fix_tutf3_same_side_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutf3_same_side_tut6a_board_r1
+[2026-12-21 22:26] c_s2_mappo_fix_tutf3_same_side_tut6b_hold_r1: PASSED after 1,507,328 steps (course total 68,648,960); TEST (256 games from the real start): win 100%, won games take 70 steps (shortest 46, limit 92), died 0%
+[2026-12-21 22:26] c_s2_mappo_fix_tutf3_same_side_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutf3_same_side_tut6b_hold_r1
+[2026-12-21 22:44] c_s2_mappo_fix_tutf3_same_side_tut6_elevator_r1: PASSED after 2,359,296 steps (course total 71,008,256); TEST (256 games from the real start): win 100%, won games take 79 steps (shortest 60, limit 120), died 0%
+[2026-12-21 22:46] recheck after tutf3_same_side: all 24 lessons OK
+[2026-12-21 22:46] c_s2_mappo_25_tutf3_same_side_left: tutf3_same_side_left.txt, up to 6,000,000 steps, from c_s2_mappo_fix_tutf3_same_side_tut6_elevator_r1
+[2026-12-21 22:57] c_s2_mappo_25_tutf3_same_side_left: PASSED after 884,736 steps (course total 71,892,992); TEST (256 games from the real start): win 100%, won games take 78 steps (shortest 51, limit 102), died 0%
+[2026-12-21 22:59] recheck after tutf3_same_side_left: all 25 lessons OK
+[2026-12-21 22:59] c_s2_mappo_26_tutf3_zigzag_left: tutf3_zigzag_left.txt, up to 6,000,000 steps, from c_s2_mappo_25_tutf3_same_side_left
+[2026-12-21 23:11] c_s2_mappo_26_tutf3_zigzag_left: PASSED after 917,504 steps (course total 72,810,496); TEST (256 games from the real start): win 100%, won games take 113 steps (shortest 63, limit 126), died 0%
+[2026-12-21 23:16] recheck after tutf3_zigzag_left round 1: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-21 23:16] c_s2_mappo_fix_tutf3_zigzag_left_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_mappo_26_tutf3_zigzag_left
+[2026-12-21 23:50] c_s2_mappo_fix_tutf3_zigzag_left_tut6a_board_r1: PASSED after 2,588,672 steps (course total 75,399,168); TEST (256 games from the real start): win 100%, won games take 47 steps (shortest 31, limit 62), died 0%
+[2026-12-21 23:50] c_s2_mappo_fix_tutf3_zigzag_left_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutf3_zigzag_left_tut6a_board_r1
+[2026-12-22 00:15] c_s2_mappo_fix_tutf3_zigzag_left_tut6b_hold_r1: PASSED after 2,588,672 steps (course total 77,987,840); TEST (256 games from the real start): win 100%, won games take 83 steps (shortest 46, limit 92), died 0%
+[2026-12-22 00:15] c_s2_mappo_fix_tutf3_zigzag_left_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutf3_zigzag_left_tut6b_hold_r1
+[2026-12-22 00:27] c_s2_mappo_fix_tutf3_zigzag_left_tut6_elevator_r1: PASSED after 1,376,256 steps (course total 79,364,096); TEST (256 games from the real start): win 100%, won games take 111 steps (shortest 60, limit 120), died 0%
+[2026-12-22 00:30] recheck after tutf3_zigzag_left round 2: broken sampled ['tutf3_same_side.txt']; broken greedy ['tutf3_same_side.txt']
+[2026-12-22 00:30] c_s2_mappo_fix_tutf3_zigzag_left_tutf3_same_side_r2: tutf3_same_side.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutf3_zigzag_left_tut6_elevator_r1
+[2026-12-22 00:35] c_s2_mappo_fix_tutf3_zigzag_left_tutf3_same_side_r2: PASSED after 720,896 steps (course total 80,084,992); TEST (256 games from the real start): win 100%, won games take 88 steps (shortest 51, limit 102), died 0%
+[2026-12-22 00:38] recheck after tutf3_zigzag_left round 3: broken sampled -; broken greedy ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-22 00:38] c_s2_mappo_cons_tutf3_zigzag_left_r3: tut6a_board.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tutf3_zigzag_left_tutf3_same_side_r2
+[2026-12-22 00:57] c_s2_mappo_cons_tutf3_zigzag_left_r3: did not pass after 3,014,656 steps (course total 83,099,648)
+[2026-12-22 00:57] !!! recheck after tutf3_zigzag_left: still broken after 3 rounds; going on
+[2026-12-22 00:57] c_s2_mappo_27_tutd3_down_left: tutd3_down_left.txt, up to 6,000,000 steps, from c_s2_mappo_cons_tutf3_zigzag_left_r3
+[2026-12-22 01:01] c_s2_mappo_27_tutd3_down_left: PASSED after 491,520 steps (course total 83,591,168); TEST (256 games from the real start): win 100%, won games take 80 steps (shortest 48, limit 96), died 0%
+[2026-12-22 01:04] recheck after tutd3_down_left: all 27 lessons OK
+[2026-12-22 01:04] c_s2_mappo_28_tutf4_mixed: tutf4_mixed.txt, up to 8,000,000 steps, from c_s2_mappo_27_tutd3_down_left
+[2026-12-22 01:17] c_s2_mappo_28_tutf4_mixed: PASSED after 1,998,848 steps (course total 85,590,016); TEST (256 games from the real start): win 100%, won games take 106 steps (shortest 68, limit 136), died 0%
+[2026-12-22 01:18] recheck after tutf4_mixed: all 28 lessons OK
+[2026-12-22 01:18] c_s2_mappo_29_tutf4_mixed_left: tutf4_mixed_left.txt, up to 8,000,000 steps, from c_s2_mappo_28_tutf4_mixed
+[2026-12-22 01:30] c_s2_mappo_29_tutf4_mixed_left: PASSED after 1,802,240 steps (course total 87,392,256); TEST (256 games from the real start): win 100%, won games take 92 steps (shortest 68, limit 136), died 0%
+[2026-12-22 01:31] recheck after tutf4_mixed_left: all 29 lessons OK
+[2026-12-22 01:31] c_s2_mappo_30_tutz_zigzag_tower: tutz_zigzag_tower.txt, up to 6,000,000 steps, from c_s2_mappo_29_tutf4_mixed_left
+[2026-12-22 01:35] c_s2_mappo_30_tutz_zigzag_tower: PASSED after 524,288 steps (course total 87,916,544); TEST (256 games from the real start): win 100%, won games take 94 steps (shortest 86, limit 172), died 0%
+[2026-12-22 01:37] recheck after tutz_zigzag_tower: all 30 lessons OK
+[2026-12-22 01:37] c_s2_mappo_31_tutf4_zigzag_left: tutf4_zigzag_left.txt, up to 6,000,000 steps, from c_s2_mappo_30_tutz_zigzag_tower
+[2026-12-22 01:43] c_s2_mappo_31_tutf4_zigzag_left: PASSED after 917,504 steps (course total 88,834,048); TEST (256 games from the real start): win 100%, won games take 97 steps (shortest 86, limit 172), died 0%
+[2026-12-22 01:44] recheck after tutf4_zigzag_left: all 31 lessons OK
+[2026-12-22 01:44] c_s2_mappo_32_tutb0_push_tunnel: tutb0_push_tunnel.txt, up to 4,000,000 steps, from c_s2_mappo_31_tutf4_zigzag_left
+[2026-12-22 01:51] c_s2_mappo_32_tutb0_push_tunnel: PASSED after 983,040 steps (course total 89,817,088); TEST (256 games from the real start): win 100%, won games take 41 steps (shortest 27, limit 54), died 0%
+[2026-12-22 01:53] recheck after tutb0_push_tunnel: all 32 lessons OK
+[2026-12-22 01:53] c_s2_mappo_33_tutb1_box_step: tutb1_box_step.txt, up to 4,000,000 steps, from c_s2_mappo_32_tutb0_push_tunnel
+[2026-12-22 01:56] c_s2_mappo_33_tutb1_box_step: PASSED after 360,448 steps (course total 90,177,536); TEST (256 games from the real start): win 100%, won games take 50 steps (shortest 26, limit 52), died 0%
+[2026-12-22 01:58] recheck after tutb1_box_step: all 33 lessons OK
+[2026-12-22 01:58] c_s2_mappo_34_tutb2_box_drop: tutb2_box_drop.txt, up to 4,000,000 steps, from c_s2_mappo_33_tutb1_box_step
+[2026-12-22 02:23] c_s2_mappo_34_tutb2_box_drop: did not pass after 4,030,464 steps (course total 94,208,000)
+[2026-12-22 02:23] c_s2_mappo_34_tutb2_box_drop_try2: tutb2_box_drop.txt, up to 6,000,000 steps, from c_s2_mappo_34_tutb2_box_drop
+[2026-12-22 02:53] c_s2_mappo_34_tutb2_box_drop_try2: PASSED after 4,751,360 steps (course total 98,959,360); TEST (256 games from the real start): win 100%, won games take 45 steps (shortest 27, limit 54), died 0%
+[2026-12-22 02:56] recheck after tutb2_box_drop: all 34 lessons OK
+[2026-12-22 02:56] c_s2_mappo_35_tuth00_on_the_step: tuth00_on_the_step.txt, up to 4,000,000 steps, from c_s2_mappo_34_tutb2_box_drop_try2
+[2026-12-22 03:02] c_s2_mappo_35_tuth00_on_the_step: PASSED after 851,968 steps (course total 99,811,328); TEST (256 games from the real start): win 100%, won games take 28 steps (shortest 24, limit 48), died 0%
+[2026-12-22 03:05] recheck after tuth00_on_the_step: all 35 lessons OK
+[2026-12-22 03:05] c_s2_mappo_36_tuth0_hole_drill: tuth0_hole_drill.txt, up to 4,000,000 steps, from c_s2_mappo_35_tuth00_on_the_step
+[2026-12-22 03:07] c_s2_mappo_36_tuth0_hole_drill: PASSED after 262,144 steps (course total 100,073,472); TEST (256 games from the real start): win 100%, won games take 34 steps (shortest 27, limit 54), died 0%
+[2026-12-22 03:11] recheck after tuth0_hole_drill: all 36 lessons OK
+[2026-12-22 03:11] c_s2_mappo_37_tuth1_hole_climb: tuth1_hole_climb.txt, up to 4,000,000 steps, from c_s2_mappo_36_tuth0_hole_drill
+[2026-12-22 03:14] c_s2_mappo_37_tuth1_hole_climb: PASSED after 262,144 steps (course total 100,335,616); TEST (256 games from the real start): win 100%, won games take 40 steps (shortest 27, limit 54), died 0%
+[2026-12-22 03:20] recheck after tuth1_hole_climb round 1: broken sampled ['tut6a0_walk_on.txt']; broken greedy ['tut6a0_walk_on.txt']
+[2026-12-22 03:20] c_s2_mappo_fix_tuth1_hole_climb_tut6a0_walk_on_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_mappo_37_tuth1_hole_climb
+[2026-12-22 03:31] c_s2_mappo_fix_tuth1_hole_climb_tut6a0_walk_on_r1: PASSED after 1,507,328 steps (course total 101,842,944); TEST (256 games from the real start): win 100%, won games take 48 steps (shortest 28, limit 56), died 0%
+[2026-12-22 03:35] recheck after tuth1_hole_climb: all 37 lessons OK
+[2026-12-22 03:35] c_s2_mappo_38_tutl1a_bottom: tutl1a_bottom.txt, up to 6,000,000 steps, from c_s2_mappo_fix_tuth1_hole_climb_tut6a0_walk_on_r1
+[2026-12-22 03:42] c_s2_mappo_38_tutl1a_bottom: PASSED after 1,015,808 steps (course total 102,858,752); TEST (256 games from the real start): win 100%, won games take 43 steps (shortest 33, limit 66), died 0%
+[2026-12-22 03:45] recheck after tutl1a_bottom round 1: broken sampled ['tutd3_down_left.txt']; broken greedy ['tutd3_down_left.txt', 'tutz_zigzag_tower.txt']
+[2026-12-22 03:45] c_s2_mappo_fix_tutl1a_bottom_tutd3_down_left_r1: tutd3_down_left.txt, up to 3,000,000 steps, from c_s2_mappo_38_tutl1a_bottom
+[2026-12-22 03:49] c_s2_mappo_fix_tutl1a_bottom_tutd3_down_left_r1: PASSED after 557,056 steps (course total 103,415,808); TEST (256 games from the real start): win 100%, won games take 77 steps (shortest 48, limit 96), died 0%
+[2026-12-22 03:52] recheck after tutl1a_bottom: all 38 lessons OK
+[2026-12-22 03:52] c_s2_mappo_39_tutl1b_lever: tutl1b_lever.txt, up to 8,000,000 steps, from c_s2_mappo_fix_tutl1a_bottom_tutd3_down_left_r1
+[2026-12-22 04:02] c_s2_mappo_39_tutl1b_lever: PASSED after 1,441,792 steps (course total 104,857,600); TEST (256 games from the real start): win 100%, won games take 60 steps (shortest 48, limit 96), died 0%
+[2026-12-22 04:04] recheck after tutl1b_lever: all 38 lessons OK
+[2026-12-22 04:04] c_s2_mappo_40_tutl1c_platforms: tutl1c_platforms.txt, up to 10,000,000 steps, from c_s2_mappo_39_tutl1b_lever
+[2026-12-22 04:37] c_s2_mappo_40_tutl1c_platforms: PASSED after 5,013,504 steps (course total 109,871,104); TEST (256 games from the real start): win 99%, won games take 128 steps (shortest 94, limit 188), died 0%
+[2026-12-22 04:40] recheck after tutl1c_platforms: all 38 lessons OK
+[2026-12-22 04:40] c_s2_mappo_41_tuth2_hole_right: tuth2_hole_right.txt, up to 3,000,000 steps, from c_s2_mappo_40_tutl1c_platforms
+[2026-12-22 04:46] c_s2_mappo_41_tuth2_hole_right: PASSED after 983,040 steps (course total 110,854,144); TEST (256 games from the real start): win 100%, won games take 33 steps (shortest 27, limit 54), died 0%
+[2026-12-22 04:49] recheck after tuth2_hole_right round 1: broken sampled ['tutl1c_platforms.txt']; broken greedy -
+[2026-12-22 04:49] c_s2_mappo_fix_tuth2_hole_right_tutl1c_platforms_r1: tutl1c_platforms.txt, up to 3,000,000 steps, from c_s2_mappo_41_tuth2_hole_right
+[2026-12-22 04:55] c_s2_mappo_fix_tuth2_hole_right_tutl1c_platforms_r1: PASSED after 655,360 steps (course total 111,509,504); TEST (256 games from the real start): win 99%, won games take 142 steps (shortest 94, limit 188), died 0%
+[2026-12-22 04:56] recheck after tuth2_hole_right: all 39 lessons OK
+[2026-12-22 04:56] c_s2_mappo_42_tuth2_hole_middle: tuth2_hole_middle.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tuth2_hole_right_tutl1c_platforms_r1
+[2026-12-22 05:00] c_s2_mappo_42_tuth2_hole_middle: PASSED after 524,288 steps (course total 112,033,792); TEST (256 games from the real start): win 100%, won games take 23 steps (shortest 17, limit 34), died 0%
+[2026-12-22 05:04] recheck after tuth2_hole_middle round 1: broken sampled ['tutf4_mixed.txt', 'tuth2_hole_right.txt']; broken greedy ['tuth2_hole_right.txt']
+[2026-12-22 05:04] c_s2_mappo_fix_tuth2_hole_middle_tutf4_mixed_r1: tutf4_mixed.txt, up to 3,000,000 steps, from c_s2_mappo_42_tuth2_hole_middle
+[2026-12-22 05:08] c_s2_mappo_fix_tuth2_hole_middle_tutf4_mixed_r1: PASSED after 458,752 steps (course total 112,492,544); TEST (256 games from the real start): win 100%, won games take 85 steps (shortest 68, limit 136), died 0%
+[2026-12-22 05:08] c_s2_mappo_fix_tuth2_hole_middle_tuth2_hole_right_r1: tuth2_hole_right.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tuth2_hole_middle_tutf4_mixed_r1
+[2026-12-22 05:10] c_s2_mappo_fix_tuth2_hole_middle_tuth2_hole_right_r1: PASSED after 262,144 steps (course total 112,754,688); TEST (256 games from the real start): win 100%, won games take 40 steps (shortest 27, limit 54), died 0%
+[2026-12-22 05:13] recheck after tuth2_hole_middle round 2: broken sampled ['tutl1c_platforms.txt']; broken greedy ['tutl1c_platforms.txt']
+[2026-12-22 05:13] c_s2_mappo_fix_tuth2_hole_middle_tutl1c_platforms_r2: tutl1c_platforms.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tuth2_hole_middle_tuth2_hole_right_r1
+[2026-12-22 05:19] c_s2_mappo_fix_tuth2_hole_middle_tutl1c_platforms_r2: PASSED after 622,592 steps (course total 113,377,280); TEST (256 games from the real start): win 100%, won games take 139 steps (shortest 94, limit 188), died 0%
+[2026-12-22 05:22] recheck after tuth2_hole_middle round 3: broken sampled ['tut6a0_walk_on.txt']; broken greedy ['tut6a0_walk_on.txt', 'tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-22 05:22] c_s2_mappo_fix_tuth2_hole_middle_tut6a0_walk_on_r3: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tuth2_hole_middle_tutl1c_platforms_r2
+[2026-12-22 05:26] c_s2_mappo_fix_tuth2_hole_middle_tut6a0_walk_on_r3: PASSED after 425,984 steps (course total 113,803,264); TEST (256 games from the real start): win 100%, won games take 54 steps (shortest 28, limit 56), died 0%
+[2026-12-22 05:26] !!! recheck after tuth2_hole_middle: still broken after 3 rounds; going on
+[2026-12-22 05:26] c_s2_mappo_43_tuth2_hole_low: tuth2_hole_low.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tuth2_hole_middle_tut6a0_walk_on_r3
+[2026-12-22 05:30] c_s2_mappo_43_tuth2_hole_low: PASSED after 655,360 steps (course total 114,458,624); TEST (256 games from the real start): win 100%, won games take 38 steps (shortest 27, limit 54), died 0%
+[2026-12-22 05:34] recheck after tuth2_hole_low round 1: broken sampled ['tutg4_gems_fire.txt', 'tutf4_zigzag_left.txt', 'tutl1c_platforms.txt']; broken greedy ['tutl1c_platforms.txt']
+[2026-12-22 05:34] c_s2_mappo_fix_tuth2_hole_low_tutg4_gems_fire_r1: tutg4_gems_fire.txt, up to 3,000,000 steps, from c_s2_mappo_43_tuth2_hole_low
+[2026-12-22 05:36] c_s2_mappo_fix_tuth2_hole_low_tutg4_gems_fire_r1: PASSED after 262,144 steps (course total 114,720,768); TEST (256 games from the real start): win 100%, won games take 36 steps (shortest 24, limit 48), died 0%, gems 100% (need 90%)
+[2026-12-22 05:36] c_s2_mappo_fix_tuth2_hole_low_tutf4_zigzag_left_r1: tutf4_zigzag_left.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tuth2_hole_low_tutg4_gems_fire_r1
+[2026-12-22 05:40] c_s2_mappo_fix_tuth2_hole_low_tutf4_zigzag_left_r1: PASSED after 589,824 steps (course total 115,310,592); TEST (256 games from the real start): win 100%, won games take 108 steps (shortest 86, limit 172), died 0%
+[2026-12-22 05:40] c_s2_mappo_fix_tuth2_hole_low_tutl1c_platforms_r1: tutl1c_platforms.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tuth2_hole_low_tutf4_zigzag_left_r1
+[2026-12-22 05:59] c_s2_mappo_fix_tuth2_hole_low_tutl1c_platforms_r1: PASSED after 884,736 steps (course total 116,195,328); TEST (256 games from the real start): win 98%, won games take 134 steps (shortest 94, limit 188), died 0%
+[2026-12-22 06:01] recheck after tuth2_hole_low: all 41 lessons OK
+[2026-12-22 06:01] c_s2_mappo_44_tuth2_hole_low_right: tuth2_hole_low_right.txt, up to 3,000,000 steps, from c_s2_mappo_fix_tuth2_hole_low_tutl1c_platforms_r1
+[2026-12-22 06:05] c_s2_mappo_44_tuth2_hole_low_right: PASSED after 458,752 steps (course total 116,654,080); TEST (256 games from the real start): win 100%, won games take 45 steps (shortest 30, limit 60), died 0%
+[2026-12-22 06:08] recheck after tuth2_hole_low_right: all 42 lessons OK
+[2026-12-22 06:08] c_s2_mappo_45_tutb3_box_to_hole: tutb3_box_to_hole.txt, up to 6,000,000 steps, from c_s2_mappo_44_tuth2_hole_low_right
+[2026-12-22 06:23] c_s2_mappo_45_tutb3_box_to_hole: PASSED after 1,867,776 steps (course total 118,521,856); TEST (256 games from the real start): win 100%, won games take 56 steps (shortest 41, limit 82), died 0%
+[2026-12-22 06:26] recheck after tutb3_box_to_hole round 1: broken sampled ['tutl1c_platforms.txt']; broken greedy ['tutl1c_platforms.txt']
+[2026-12-22 06:26] c_s2_mappo_fix_tutb3_box_to_hole_tutl1c_platforms_r1: tutl1c_platforms.txt, up to 3,000,000 steps, from c_s2_mappo_45_tutb3_box_to_hole
+[2026-12-22 06:36] c_s2_mappo_fix_tutb3_box_to_hole_tutl1c_platforms_r1: PASSED after 1,212,416 steps (course total 119,734,272); TEST (256 games from the real start): win 100%, won games take 122 steps (shortest 94, limit 188), died 0%
+[2026-12-22 06:37] recheck after tutb3_box_to_hole: all 43 lessons OK
+[2026-12-22 06:37] c_s2_mappo_46_01: 01.txt, up to 20,000,000 steps, from c_s2_mappo_fix_tutb3_box_to_hole_tutl1c_platforms_r1
+[2026-12-22 07:16] c_s2_mappo_46_01: PASSED after 5,701,632 steps (course total 125,435,904); TEST (256 games from the real start): win 100%, won games take 170 steps (shortest 248, limit 496), died 0%
+[2026-12-22 07:18] recheck after 01: all 43 lessons OK
+[2026-12-22 07:18] *** 01.txt PASSED: total training steps so far 125,435,904
+[2026-12-22 07:18] c_s2_mappo_47_tutl2a_right: tutl2a_right.txt, up to 6,000,000 steps, from c_s2_mappo_46_01
+[2026-12-22 07:24] c_s2_mappo_47_tutl2a_right: PASSED after 851,968 steps (course total 126,287,872); TEST (256 games from the real start): win 100%, won games take 44 steps (shortest 34, limit 68), died 0%
+[2026-12-22 07:27] recheck after tutl2a_right round 1: broken sampled ['01.txt']; broken greedy -
+[2026-12-22 07:27] c_s2_mappo_fix_tutl2a_right_01_r1: 01.txt, up to 3,000,000 steps, from c_s2_mappo_47_tutl2a_right
+[2026-12-22 08:43] c_s2_mappo_fix_tutl2a_right_01_r1: PASSED after 2,129,920 steps (course total 128,417,792); TEST (256 games from the real start): win 98%, won games take 180 steps (shortest 248, limit 496), died 0%
+[2026-12-22 08:45] recheck after tutl2a_right: all 44 lessons OK
+[2026-12-22 08:45] c_s2_mappo_48_tutl2b_gate: tutl2b_gate.txt, up to 8,000,000 steps, from c_s2_mappo_fix_tutl2a_right_01_r1
+[2026-12-22 08:51] c_s2_mappo_48_tutl2b_gate: PASSED after 819,200 steps (course total 129,236,992); TEST (256 games from the real start): win 99%, won games take 77 steps (shortest 51, limit 102), died 1%
+[2026-12-22 08:53] recheck after tutl2b_gate round 1: broken sampled ['01.txt']; broken greedy -
+[2026-12-22 08:53] c_s2_mappo_fix_tutl2b_gate_01_r1: 01.txt, up to 3,000,000 steps, from c_s2_mappo_48_tutl2b_gate
+[2026-12-22 09:03] c_s2_mappo_fix_tutl2b_gate_01_r1: PASSED after 950,272 steps (course total 130,187,264); TEST (256 games from the real start): win 100%, won games take 190 steps (shortest 248, limit 496), died 0%
+[2026-12-22 09:05] recheck after tutl2b_gate: all 44 lessons OK
+[2026-12-22 09:05] c_s2_mappo_49_tutl2c_block: tutl2c_block.txt, up to 10,000,000 steps, from c_s2_mappo_fix_tutl2b_gate_01_r1
+[2026-12-22 09:15] c_s2_mappo_49_tutl2c_block: PASSED after 1,507,328 steps (course total 131,694,592); TEST (256 games from the real start): win 99%, won games take 92 steps (shortest 67, limit 134), died 1%
+[2026-12-22 09:18] recheck after tutl2c_block round 1: broken sampled -; broken greedy ['01.txt']
+[2026-12-22 09:18] c_s2_mappo_cons_tutl2c_block_r1: 01.txt, up to 3,000,000 steps, from c_s2_mappo_49_tutl2c_block
+[2026-12-22 09:37] c_s2_mappo_cons_tutl2c_block_r1: did not pass after 3,014,656 steps (course total 134,709,248)
+[2026-12-22 09:40] recheck after tutl2c_block: all 44 lessons OK
+[2026-12-22 09:40] c_s2_mappo_50_tutl2d_stairs: tutl2d_stairs.txt, up to 10,000,000 steps, from c_s2_mappo_cons_tutl2c_block_r1
+[2026-12-22 09:58] c_s2_mappo_50_tutl2d_stairs: PASSED after 2,752,512 steps (course total 137,461,760); TEST (256 games from the real start): win 95%, won games take 138 steps (shortest 90, limit 180), died 3%
+[2026-12-22 10:01] recheck after tutl2d_stairs round 1: broken sampled ['01.txt']; broken greedy ['01.txt']
+[2026-12-22 10:01] c_s2_mappo_fix_tutl2d_stairs_01_r1: 01.txt, up to 3,000,000 steps, from c_s2_mappo_50_tutl2d_stairs
+[2026-12-22 10:10] c_s2_mappo_fix_tutl2d_stairs_01_r1: PASSED after 851,968 steps (course total 138,313,728); TEST (256 games from the real start): win 100%, won games take 176 steps (shortest 248, limit 496), died 0%
+[2026-12-22 10:12] recheck after tutl2d_stairs: all 44 lessons OK
+[2026-12-22 10:12] c_s2_mappo_51_02: 02.txt, up to 20,000,000 steps, from c_s2_mappo_fix_tutl2d_stairs_01_r1
+[2026-12-22 10:42] c_s2_mappo_51_02: PASSED after 4,456,448 steps (course total 142,770,176); TEST (256 games from the real start): win 100%, won games take 146 steps (shortest 111, limit 222), died 0%
+[2026-12-22 10:44] recheck after 02 round 1: broken sampled ['01.txt']; broken greedy ['01.txt']
+[2026-12-22 10:44] c_s2_mappo_fix_02_01_r1: 01.txt, up to 3,000,000 steps, from c_s2_mappo_51_02
+[2026-12-22 10:53] c_s2_mappo_fix_02_01_r1: PASSED after 851,968 steps (course total 143,622,144); TEST (256 games from the real start): win 100%, won games take 166 steps (shortest 248, limit 496), died 0%
+[2026-12-22 10:55] recheck after 02 round 2: broken sampled -; broken greedy ['02.txt']
+[2026-12-22 10:55] c_s2_mappo_cons_02_r2: 02.txt, up to 3,000,000 steps, from c_s2_mappo_fix_02_01_r1
+[2026-12-22 11:16] c_s2_mappo_cons_02_r2: did not pass after 3,014,656 steps (course total 146,636,800)
+[2026-12-22 11:19] recheck after 02: all 44 lessons OK
+[2026-12-22 11:19] *** 02.txt PASSED: total training steps so far 146,636,800
+[2026-12-22 11:19] final network copied to checkpoints\FINAL_c_s2_mappo\latest.pt
+[2026-12-22 11:19] FINAL TEST 01.txt sampled: win 98.8%, won games take 171 steps, died 0.8%
+[2026-12-22 11:20] FINAL TEST 01.txt greedy: win 100.0%, won games take 169 steps, died 0.0%
+[2026-12-22 11:20] FINAL TEST 02.txt sampled: win 99.6%, won games take 195 steps, died 0.4%
+[2026-12-22 11:20] FINAL TEST 02.txt greedy: win 100.0%, won games take 213 steps, died 0.0%
+[2026-12-22 11:20] === course done ===
+[2026-12-22 11:20] === course started: algo ippo, seed 2, runs c_s2_ippo_*, python 3.12.10
+[2026-12-22 11:20] code: d50d0600f6833f6840171e056239cfaaa8c0f077/course.py 453b40b39f
+[2026-12-22 11:20] rules: max tries 3 (x1.5 steps each, ent >= 0.02), recheck 64 games >= 90% sampled and greedy, repair 3 rounds (3,000,000 steps per refresh), consolidation 3,000,000 steps: --rehearse-share 0.75 --ent-coef 0.003 --lr 0.0001 --stop-at-win 0 --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --envs 4096 --rollout 8, step scale 1.0, trial False
+[2026-12-22 11:20] lesson  1 tut0a_doors_middle.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson  2 tut0b_two_floors.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson  3 tut1_walk.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-22 11:20] lesson  4 tut2_jumps.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-22 11:20] lesson  5 tut3_fires.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-22 11:20] lesson  6 tut4_button.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-22 11:20] lesson  7 tut5_lever.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-22 11:20] lesson  8 tut6a0_walk_on.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-22 11:20] lesson  9 tut6a_board.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-22 11:20] lesson 10 tut6b_hold.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-22 11:20] lesson 11 tut6_elevator.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03
+[2026-12-22 11:20] lesson 12 tutg1_gems_path.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-22 11:20] lesson 13 tutg2_gems_jump.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-22 11:20] lesson 14 tutg3a_gem_one_back.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-22 11:20] lesson 15 tutg3b_gem_three_back.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-22 11:20] lesson 16 tutg3_gems_behind.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-22 11:20] lesson 17 tutg4_gems_fire.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --ent-coef 0.03 --gem-reward 3.0 --collect-gems true --random-start 0.5
+[2026-12-22 11:20] lesson 18 tutz1_two_floors_zigzag.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson 19 tutf2_zigzag_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson 20 tutz2_three_floors_zigzag.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson 21 tutd2_down.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson 22 tutd2_down_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson 23 tutd3_down.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson 24 tutf3_same_side.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson 25 tutf3_same_side_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson 26 tutf3_zigzag_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson 27 tutd3_down_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8
+[2026-12-22 11:20] lesson 28 tutf4_mixed.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 29 tutf4_mixed_left.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 30 tutz_zigzag_tower.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 31 tutf4_zigzag_left.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --curriculum false --random-start 0.8 --random-door 1.0 --pass-random 0.8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 32 tutb0_push_tunnel.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-22 11:20] lesson 33 tutb1_box_step.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-22 11:20] lesson 34 tutb2_box_drop.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-22 11:20] lesson 35 tuth00_on_the_step.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.3
+[2026-12-22 11:20] lesson 36 tuth0_hole_drill.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-22 11:20] lesson 37 tuth1_hole_climb.txt 4,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-22 11:20] lesson 38 tutl1a_bottom.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 39 tutl1b_lever.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 40 tutl1c_platforms.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 41 tuth2_hole_right.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-22 11:20] lesson 42 tuth2_hole_middle.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-22 11:20] lesson 43 tuth2_hole_low.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-22 11:20] lesson 44 tuth2_hole_low_right.txt 3,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --random-start 0.5
+[2026-12-22 11:20] lesson 45 tutb3_box_to_hole.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8
+[2026-12-22 11:20] lesson 46 01.txt 20,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03 --curriculum-start 100
+[2026-12-22 11:20] lesson 47 tutl2a_right.txt 6,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 48 tutl2b_gate.txt 8,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 49 tutl2c_block.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 50 tutl2d_stairs.txt 10,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03
+[2026-12-22 11:20] lesson 51 02.txt 20,000,000 steps: --shaping 0.02 --first-use-reward 0.5 --gem-reward 0.5 --box-shaping 0.1 --rehearse-share 0.5 --stop-at-win 0.9 --envs 4096 --rollout 8 --shaping 0.05 --explore-bonus 0.03 --curriculum-start 100
+[2026-12-22 11:20] c_s2_ippo_01_tut0a_doors_middle: tut0a_doors_middle.txt, up to 8,000,000 steps, from scratch
+[2026-12-22 11:29] c_s2_ippo_01_tut0a_doors_middle: PASSED after 1,310,720 steps (course total 1,310,720); TEST (256 games from the real start): win 94%, won games take 18 steps (shortest 17, limit 34), died 0%
+[2026-12-22 11:30] recheck after tut0a_doors_middle: all 1 lessons OK
+[2026-12-22 11:30] c_s2_ippo_02_tut0b_two_floors: tut0b_two_floors.txt, up to 8,000,000 steps, from c_s2_ippo_01_tut0a_doors_middle
+[2026-12-22 11:40] c_s2_ippo_02_tut0b_two_floors: PASSED after 1,474,560 steps (course total 2,785,280); TEST (256 games from the real start): win 100%, won games take 25 steps (shortest 20, limit 40), died 0%
+[2026-12-22 11:40] recheck after tut0b_two_floors: all 2 lessons OK
+[2026-12-22 11:40] c_s2_ippo_03_tut1_walk: tut1_walk.txt, up to 4,000,000 steps, from c_s2_ippo_02_tut0b_two_floors
+[2026-12-22 11:42] c_s2_ippo_03_tut1_walk: PASSED after 229,376 steps (course total 3,014,656); TEST (256 games from the real start): win 100%, won games take 26 steps (shortest 21, limit 42), died 0%
+[2026-12-22 11:42] recheck after tut1_walk: all 3 lessons OK
+[2026-12-22 11:42] c_s2_ippo_04_tut2_jumps: tut2_jumps.txt, up to 4,000,000 steps, from c_s2_ippo_03_tut1_walk
+[2026-12-22 11:56] c_s2_ippo_04_tut2_jumps: PASSED after 2,064,384 steps (course total 5,079,040); TEST (256 games from the real start): win 100%, won games take 36 steps (shortest 24, limit 48), died 0%
+[2026-12-22 11:56] recheck after tut2_jumps: all 4 lessons OK
+[2026-12-22 11:56] c_s2_ippo_05_tut3_fires: tut3_fires.txt, up to 4,000,000 steps, from c_s2_ippo_04_tut2_jumps
+[2026-12-22 12:07] c_s2_ippo_05_tut3_fires: PASSED after 1,769,472 steps (course total 6,848,512); TEST (256 games from the real start): win 91%, won games take 25 steps (shortest 24, limit 48), died 9%
+[2026-12-22 12:08] recheck after tut3_fires: all 5 lessons OK
+[2026-12-22 12:08] c_s2_ippo_06_tut4_button: tut4_button.txt, up to 4,000,000 steps, from c_s2_ippo_05_tut3_fires
+[2026-12-22 12:33] c_s2_ippo_06_tut4_button: did not pass after 4,030,464 steps (course total 10,878,976)
+[2026-12-22 12:33] c_s2_ippo_06_tut4_button_try2: tut4_button.txt, up to 6,000,000 steps, from c_s2_ippo_06_tut4_button
+[2026-12-22 12:55] c_s2_ippo_06_tut4_button_try2: PASSED after 3,604,480 steps (course total 14,483,456); TEST (256 games from the real start): win 100%, won games take 48 steps (shortest 29, limit 58), died 0%
+[2026-12-22 12:55] recheck after tut4_button: all 6 lessons OK
+[2026-12-22 12:55] c_s2_ippo_07_tut5_lever: tut5_lever.txt, up to 4,000,000 steps, from c_s2_ippo_06_tut4_button_try2
+[2026-12-22 12:58] c_s2_ippo_07_tut5_lever: PASSED after 294,912 steps (course total 14,778,368); TEST (256 games from the real start): win 100%, won games take 36 steps (shortest 22, limit 44), died 0%
+[2026-12-22 12:58] recheck after tut5_lever: all 7 lessons OK
+[2026-12-22 12:58] c_s2_ippo_08_tut6a0_walk_on: tut6a0_walk_on.txt, up to 6,000,000 steps, from c_s2_ippo_07_tut5_lever
+[2026-12-22 13:23] c_s2_ippo_08_tut6a0_walk_on: PASSED after 4,390,912 steps (course total 19,169,280); TEST (256 games from the real start): win 100%, won games take 40 steps (shortest 28, limit 56), died 0%
+[2026-12-22 13:24] recheck after tut6a0_walk_on: all 8 lessons OK
+[2026-12-22 13:24] c_s2_ippo_09_tut6a_board: tut6a_board.txt, up to 6,000,000 steps, from c_s2_ippo_08_tut6a0_walk_on
+[2026-12-22 13:28] c_s2_ippo_09_tut6a_board: PASSED after 720,896 steps (course total 19,890,176); TEST (256 games from the real start): win 100%, won games take 49 steps (shortest 31, limit 62), died 0%
+[2026-12-22 13:29] recheck after tut6a_board round 1: broken sampled -; broken greedy ['tut6a0_walk_on.txt', 'tut6a_board.txt']
+[2026-12-22 13:29] c_s2_ippo_cons_tut6a_board_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_ippo_09_tut6a_board
+[2026-12-22 13:47] c_s2_ippo_cons_tut6a_board_r1: did not pass after 3,014,656 steps (course total 22,904,832)
+[2026-12-22 13:48] recheck after tut6a_board: all 9 lessons OK
+[2026-12-22 13:48] c_s2_ippo_10_tut6b_hold: tut6b_hold.txt, up to 6,000,000 steps, from c_s2_ippo_cons_tut6a_board_r1
+[2026-12-22 14:21] c_s2_ippo_10_tut6b_hold: PASSED after 5,799,936 steps (course total 28,704,768); TEST (256 games from the real start): win 100%, won games take 69 steps (shortest 46, limit 92), died 0%
+[2026-12-22 14:21] recheck after tut6b_hold: all 10 lessons OK
+[2026-12-22 14:21] c_s2_ippo_11_tut6_elevator: tut6_elevator.txt, up to 10,000,000 steps, from c_s2_ippo_10_tut6b_hold
+[2026-12-22 14:38] c_s2_ippo_11_tut6_elevator: PASSED after 2,850,816 steps (course total 31,555,584); TEST (256 games from the real start): win 100%, won games take 88 steps (shortest 60, limit 120), died 0%
+[2026-12-22 14:39] recheck after tut6_elevator: all 11 lessons OK
+[2026-12-22 14:39] c_s2_ippo_12_tutg1_gems_path: tutg1_gems_path.txt, up to 4,000,000 steps, from c_s2_ippo_11_tut6_elevator
+[2026-12-22 14:41] c_s2_ippo_12_tutg1_gems_path: PASSED after 425,984 steps (course total 31,981,568); TEST (256 games from the real start): win 100%, won games take 28 steps (shortest 21, limit 42), died 0%, gems 99% (need 90%)
+[2026-12-22 14:42] recheck after tutg1_gems_path: all 12 lessons OK
+[2026-12-22 14:42] c_s2_ippo_13_tutg2_gems_jump: tutg2_gems_jump.txt, up to 4,000,000 steps, from c_s2_ippo_12_tutg1_gems_path
+[2026-12-22 14:45] c_s2_ippo_13_tutg2_gems_jump: PASSED after 458,752 steps (course total 32,440,320); TEST (256 games from the real start): win 100%, won games take 35 steps (shortest 21, limit 42), died 0%, gems 99% (need 90%)
+[2026-12-22 14:47] recheck after tutg2_gems_jump: all 13 lessons OK
+[2026-12-22 14:47] c_s2_ippo_14_tutg3a_gem_one_back: tutg3a_gem_one_back.txt, up to 4,000,000 steps, from c_s2_ippo_13_tutg2_gems_jump
+[2026-12-22 14:50] c_s2_ippo_14_tutg3a_gem_one_back: PASSED after 491,520 steps (course total 32,931,840); TEST (256 games from the real start): win 100%, won games take 31 steps (shortest 16, limit 32), died 0%, gems 100% (need 90%)
+[2026-12-22 14:52] recheck after tutg3a_gem_one_back: all 14 lessons OK
+[2026-12-22 14:52] c_s2_ippo_15_tutg3b_gem_three_back: tutg3b_gem_three_back.txt, up to 4,000,000 steps, from c_s2_ippo_14_tutg3a_gem_one_back
+[2026-12-22 14:54] c_s2_ippo_15_tutg3b_gem_three_back: PASSED after 229,376 steps (course total 33,161,216); TEST (256 games from the real start): win 100%, won games take 32 steps (shortest 20, limit 40), died 0%, gems 100% (need 90%)
+[2026-12-22 14:56] recheck after tutg3b_gem_three_back: all 15 lessons OK
+[2026-12-22 14:56] c_s2_ippo_16_tutg3_gems_behind: tutg3_gems_behind.txt, up to 4,000,000 steps, from c_s2_ippo_15_tutg3b_gem_three_back
+[2026-12-22 14:58] c_s2_ippo_16_tutg3_gems_behind: PASSED after 294,912 steps (course total 33,456,128); TEST (256 games from the real start): win 100%, won games take 44 steps (shortest 26, limit 52), died 0%, gems 100% (need 90%)
+[2026-12-22 15:00] recheck after tutg3_gems_behind round 1: broken sampled -; broken greedy ['tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-22 15:00] c_s2_ippo_cons_tutg3_gems_behind_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_ippo_16_tutg3_gems_behind
+[2026-12-22 15:24] c_s2_ippo_cons_tutg3_gems_behind_r1: did not pass after 3,014,656 steps (course total 36,470,784)
+[2026-12-22 15:25] recheck after tutg3_gems_behind: all 16 lessons OK
+[2026-12-22 15:25] c_s2_ippo_17_tutg4_gems_fire: tutg4_gems_fire.txt, up to 4,000,000 steps, from c_s2_ippo_cons_tutg3_gems_behind_r1
+[2026-12-22 15:35] c_s2_ippo_17_tutg4_gems_fire: PASSED after 1,540,096 steps (course total 38,010,880); TEST (256 games from the real start): win 96%, won games take 28 steps (shortest 24, limit 48), died 4%, gems 96% (need 90%)
+[2026-12-22 15:37] recheck after tutg4_gems_fire round 1: broken sampled ['tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy ['tut4_button.txt']
+[2026-12-22 15:37] c_s2_ippo_fix_tutg4_gems_fire_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_ippo_17_tutg4_gems_fire
+[2026-12-22 15:50] c_s2_ippo_fix_tutg4_gems_fire_tut6b_hold_r1: PASSED after 1,572,864 steps (course total 39,583,744); TEST (256 games from the real start): win 100%, won games take 69 steps (shortest 46, limit 92), died 0%
+[2026-12-22 15:50] c_s2_ippo_fix_tutg4_gems_fire_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutg4_gems_fire_tut6b_hold_r1
+[2026-12-22 16:10] c_s2_ippo_fix_tutg4_gems_fire_tut6_elevator_r1: PASSED after 2,588,672 steps (course total 42,172,416); TEST (256 games from the real start): win 100%, won games take 73 steps (shortest 60, limit 120), died 0%
+[2026-12-22 16:11] recheck after tutg4_gems_fire: all 17 lessons OK
+[2026-12-22 16:11] c_s2_ippo_18_tutz1_two_floors_zigzag: tutz1_two_floors_zigzag.txt, up to 6,000,000 steps, from c_s2_ippo_fix_tutg4_gems_fire_tut6_elevator_r1
+[2026-12-22 16:25] c_s2_ippo_18_tutz1_two_floors_zigzag: PASSED after 2,293,760 steps (course total 44,466,176); TEST (256 games from the real start): win 100%, won games take 67 steps (shortest 44, limit 88), died 0%
+[2026-12-22 16:26] recheck after tutz1_two_floors_zigzag: all 18 lessons OK
+[2026-12-22 16:26] c_s2_ippo_19_tutf2_zigzag_left: tutf2_zigzag_left.txt, up to 6,000,000 steps, from c_s2_ippo_18_tutz1_two_floors_zigzag
+[2026-12-22 16:47] c_s2_ippo_19_tutf2_zigzag_left: PASSED after 3,375,104 steps (course total 47,841,280); TEST (256 games from the real start): win 100%, won games take 70 steps (shortest 44, limit 88), died 0%
+[2026-12-22 16:49] recheck after tutf2_zigzag_left: all 19 lessons OK
+[2026-12-22 16:49] c_s2_ippo_20_tutz2_three_floors_zigzag: tutz2_three_floors_zigzag.txt, up to 6,000,000 steps, from c_s2_ippo_19_tutf2_zigzag_left
+[2026-12-22 17:11] c_s2_ippo_20_tutz2_three_floors_zigzag: PASSED after 3,604,480 steps (course total 51,445,760); TEST (256 games from the real start): win 100%, won games take 96 steps (shortest 63, limit 126), died 0%
+[2026-12-22 17:12] recheck after tutz2_three_floors_zigzag: all 20 lessons OK
+[2026-12-22 17:12] c_s2_ippo_21_tutd2_down: tutd2_down.txt, up to 6,000,000 steps, from c_s2_ippo_20_tutz2_three_floors_zigzag
+[2026-12-22 17:14] c_s2_ippo_21_tutd2_down: PASSED after 327,680 steps (course total 51,773,440); TEST (256 games from the real start): win 100%, won games take 47 steps (shortest 35, limit 70), died 0%
+[2026-12-22 17:17] recheck after tutd2_down: all 21 lessons OK
+[2026-12-22 17:17] c_s2_ippo_22_tutd2_down_left: tutd2_down_left.txt, up to 6,000,000 steps, from c_s2_ippo_21_tutd2_down
+[2026-12-22 17:19] c_s2_ippo_22_tutd2_down_left: PASSED after 360,448 steps (course total 52,133,888); TEST (256 games from the real start): win 100%, won games take 58 steps (shortest 35, limit 70), died 0%
+[2026-12-22 17:21] recheck after tutd2_down_left: all 22 lessons OK
+[2026-12-22 17:21] c_s2_ippo_23_tutd3_down: tutd3_down.txt, up to 6,000,000 steps, from c_s2_ippo_22_tutd2_down_left
+[2026-12-22 17:25] c_s2_ippo_23_tutd3_down: PASSED after 557,056 steps (course total 52,690,944); TEST (256 games from the real start): win 100%, won games take 71 steps (shortest 48, limit 96), died 0%
+[2026-12-22 17:28] recheck after tutd3_down: all 23 lessons OK
+[2026-12-22 17:28] c_s2_ippo_24_tutf3_same_side: tutf3_same_side.txt, up to 6,000,000 steps, from c_s2_ippo_23_tutd3_down
+[2026-12-22 17:48] c_s2_ippo_24_tutf3_same_side: PASSED after 3,309,568 steps (course total 56,000,512); TEST (256 games from the real start): win 100%, won games take 71 steps (shortest 51, limit 102), died 0%
+[2026-12-22 17:50] recheck after tutf3_same_side round 1: broken sampled ['tutz2_three_floors_zigzag.txt']; broken greedy ['tutz2_three_floors_zigzag.txt']
+[2026-12-22 17:50] c_s2_ippo_fix_tutf3_same_side_tutz2_three_floors_zigzag_r1: tutz2_three_floors_zigzag.txt, up to 3,000,000 steps, from c_s2_ippo_24_tutf3_same_side
+[2026-12-22 17:54] c_s2_ippo_fix_tutf3_same_side_tutz2_three_floors_zigzag_r1: PASSED after 557,056 steps (course total 56,557,568); TEST (256 games from the real start): win 100%, won games take 97 steps (shortest 63, limit 126), died 0%
+[2026-12-22 17:58] recheck after tutf3_same_side round 2: broken sampled ['tut6a0_walk_on.txt']; broken greedy -
+[2026-12-22 17:58] c_s2_ippo_fix_tutf3_same_side_tut6a0_walk_on_r2: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_same_side_tutz2_three_floors_zigzag_r1
+[2026-12-22 18:17] c_s2_ippo_fix_tutf3_same_side_tut6a0_walk_on_r2: PASSED after 2,654,208 steps (course total 59,211,776); TEST (256 games from the real start): win 100%, won games take 33 steps (shortest 28, limit 56), died 0%
+[2026-12-22 18:20] recheck after tutf3_same_side round 3: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']; broken greedy ['tut6_elevator.txt']
+[2026-12-22 18:20] c_s2_ippo_fix_tutf3_same_side_tut6a_board_r3: tut6a_board.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_same_side_tut6a0_walk_on_r2
+[2026-12-22 18:22] c_s2_ippo_fix_tutf3_same_side_tut6a_board_r3: PASSED after 294,912 steps (course total 59,506,688); TEST (256 games from the real start): win 100%, won games take 43 steps (shortest 31, limit 62), died 0%
+[2026-12-22 18:22] c_s2_ippo_fix_tutf3_same_side_tut6b_hold_r3: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_same_side_tut6a_board_r3
+[2026-12-22 18:38] c_s2_ippo_fix_tutf3_same_side_tut6b_hold_r3: PASSED after 2,686,976 steps (course total 62,193,664); TEST (256 games from the real start): win 100%, won games take 61 steps (shortest 46, limit 92), died 0%
+[2026-12-22 18:38] c_s2_ippo_fix_tutf3_same_side_tut6_elevator_r3: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_same_side_tut6b_hold_r3
+[2026-12-22 18:56] c_s2_ippo_fix_tutf3_same_side_tut6_elevator_r3: PASSED after 2,818,048 steps (course total 65,011,712); TEST (256 games from the real start): win 100%, won games take 76 steps (shortest 60, limit 120), died 0%
+[2026-12-22 18:56] !!! recheck after tutf3_same_side: still broken after 3 rounds; going on
+[2026-12-22 18:56] c_s2_ippo_25_tutf3_same_side_left: tutf3_same_side_left.txt, up to 6,000,000 steps, from c_s2_ippo_fix_tutf3_same_side_tut6_elevator_r3
+[2026-12-22 19:05] c_s2_ippo_25_tutf3_same_side_left: PASSED after 1,507,328 steps (course total 66,519,040); TEST (256 games from the real start): win 100%, won games take 85 steps (shortest 51, limit 102), died 0%
+[2026-12-22 19:09] recheck after tutf3_same_side_left round 1: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt', 'tutz1_two_floors_zigzag.txt']; broken greedy ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt', 'tutz1_two_floors_zigzag.txt']
+[2026-12-22 19:09] c_s2_ippo_fix_tutf3_same_side_left_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_ippo_25_tutf3_same_side_left
+[2026-12-22 19:14] c_s2_ippo_fix_tutf3_same_side_left_tut6a_board_r1: PASSED after 753,664 steps (course total 67,272,704); TEST (256 games from the real start): win 100%, won games take 59 steps (shortest 31, limit 62), died 0%
+[2026-12-22 19:14] c_s2_ippo_fix_tutf3_same_side_left_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_same_side_left_tut6a_board_r1
+[2026-12-22 19:26] c_s2_ippo_fix_tutf3_same_side_left_tut6b_hold_r1: PASSED after 1,507,328 steps (course total 68,780,032); TEST (256 games from the real start): win 100%, won games take 67 steps (shortest 46, limit 92), died 0%
+[2026-12-22 19:26] c_s2_ippo_fix_tutf3_same_side_left_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_same_side_left_tut6b_hold_r1
+[2026-12-22 19:44] c_s2_ippo_fix_tutf3_same_side_left_tut6_elevator_r1: PASSED after 2,719,744 steps (course total 71,499,776); TEST (256 games from the real start): win 100%, won games take 78 steps (shortest 60, limit 120), died 0%
+[2026-12-22 19:44] c_s2_ippo_fix_tutf3_same_side_left_tutz1_two_floors_zigzag_r1: tutz1_two_floors_zigzag.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_same_side_left_tut6_elevator_r1
+[2026-12-22 19:47] c_s2_ippo_fix_tutf3_same_side_left_tutz1_two_floors_zigzag_r1: PASSED after 425,984 steps (course total 71,925,760); TEST (256 games from the real start): win 100%, won games take 78 steps (shortest 44, limit 88), died 0%
+[2026-12-22 19:51] recheck after tutf3_same_side_left: all 25 lessons OK
+[2026-12-22 19:51] c_s2_ippo_26_tutf3_zigzag_left: tutf3_zigzag_left.txt, up to 6,000,000 steps, from c_s2_ippo_fix_tutf3_same_side_left_tutz1_two_floors_zigzag_r1
+[2026-12-22 19:58] c_s2_ippo_26_tutf3_zigzag_left: PASSED after 1,048,576 steps (course total 72,974,336); TEST (256 games from the real start): win 100%, won games take 124 steps (shortest 63, limit 126), died 0%
+[2026-12-22 20:01] recheck after tutf3_zigzag_left round 1: broken sampled ['tut6a0_walk_on.txt', 'tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt', 'tutz2_three_floors_zigzag.txt']; broken greedy ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-22 20:01] c_s2_ippo_fix_tutf3_zigzag_left_tut6a0_walk_on_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_ippo_26_tutf3_zigzag_left
+[2026-12-22 20:05] c_s2_ippo_fix_tutf3_zigzag_left_tut6a0_walk_on_r1: PASSED after 458,752 steps (course total 73,433,088); TEST (256 games from the real start): win 100%, won games take 45 steps (shortest 28, limit 56), died 0%
+[2026-12-22 20:05] c_s2_ippo_fix_tutf3_zigzag_left_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6a0_walk_on_r1
+[2026-12-22 20:20] c_s2_ippo_fix_tutf3_zigzag_left_tut6a_board_r1: PASSED after 1,900,544 steps (course total 75,333,632); TEST (256 games from the real start): win 100%, won games take 53 steps (shortest 31, limit 62), died 0%
+[2026-12-22 20:20] c_s2_ippo_fix_tutf3_zigzag_left_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6a_board_r1
+[2026-12-22 20:40] c_s2_ippo_fix_tutf3_zigzag_left_tut6b_hold_r1: PASSED after 2,719,744 steps (course total 78,053,376); TEST (256 games from the real start): win 100%, won games take 55 steps (shortest 46, limit 92), died 0%
+[2026-12-22 20:40] c_s2_ippo_fix_tutf3_zigzag_left_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6b_hold_r1
+[2026-12-22 21:00] c_s2_ippo_fix_tutf3_zigzag_left_tut6_elevator_r1: PASSED after 2,785,280 steps (course total 80,838,656); TEST (256 games from the real start): win 100%, won games take 72 steps (shortest 60, limit 120), died 0%
+[2026-12-22 21:00] c_s2_ippo_fix_tutf3_zigzag_left_tutz2_three_floors_zigzag_r1: tutz2_three_floors_zigzag.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6_elevator_r1
+[2026-12-22 21:08] c_s2_ippo_fix_tutf3_zigzag_left_tutz2_three_floors_zigzag_r1: PASSED after 1,277,952 steps (course total 82,116,608); TEST (256 games from the real start): win 100%, won games take 122 steps (shortest 63, limit 126), died 0%
+[2026-12-22 21:13] recheck after tutf3_zigzag_left round 2: broken sampled ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt', 'tutf3_zigzag_left.txt']; broken greedy ['tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt', 'tutf3_zigzag_left.txt']
+[2026-12-22 21:13] c_s2_ippo_fix_tutf3_zigzag_left_tut6a_board_r2: tut6a_board.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tutz2_three_floors_zigzag_r1
+[2026-12-22 21:31] c_s2_ippo_fix_tutf3_zigzag_left_tut6a_board_r2: PASSED after 2,392,064 steps (course total 84,508,672); TEST (256 games from the real start): win 98%, won games take 42 steps (shortest 31, limit 62), died 0%
+[2026-12-22 21:31] c_s2_ippo_fix_tutf3_zigzag_left_tut6b_hold_r2: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6a_board_r2
+[2026-12-22 21:50] c_s2_ippo_fix_tutf3_zigzag_left_tut6b_hold_r2: PASSED after 2,752,512 steps (course total 87,261,184); TEST (256 games from the real start): win 100%, won games take 60 steps (shortest 46, limit 92), died 0%
+[2026-12-22 21:50] c_s2_ippo_fix_tutf3_zigzag_left_tut6_elevator_r2: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6b_hold_r2
+[2026-12-22 22:08] c_s2_ippo_fix_tutf3_zigzag_left_tut6_elevator_r2: PASSED after 2,523,136 steps (course total 89,784,320); TEST (256 games from the real start): win 100%, won games take 68 steps (shortest 60, limit 120), died 0%
+[2026-12-22 22:08] c_s2_ippo_fix_tutf3_zigzag_left_tutf3_zigzag_left_r2: tutf3_zigzag_left.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6_elevator_r2
+[2026-12-22 22:14] c_s2_ippo_fix_tutf3_zigzag_left_tutf3_zigzag_left_r2: PASSED after 819,200 steps (course total 90,603,520); TEST (256 games from the real start): win 100%, won games take 111 steps (shortest 63, limit 126), died 0%
+[2026-12-22 22:18] recheck after tutf3_zigzag_left round 3: broken sampled ['tut6a0_walk_on.txt', 'tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt', 'tutz2_three_floors_zigzag.txt']; broken greedy ['tut6a0_walk_on.txt', 'tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-22 22:18] c_s2_ippo_fix_tutf3_zigzag_left_tut6a0_walk_on_r3: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tutf3_zigzag_left_r2
+[2026-12-22 22:38] c_s2_ippo_fix_tutf3_zigzag_left_tut6a0_walk_on_r3: PASSED after 2,588,672 steps (course total 93,192,192); TEST (256 games from the real start): win 100%, won games take 55 steps (shortest 28, limit 56), died 0%
+[2026-12-22 22:38] c_s2_ippo_fix_tutf3_zigzag_left_tut6a_board_r3: tut6a_board.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6a0_walk_on_r3
+[2026-12-22 22:58] c_s2_ippo_fix_tutf3_zigzag_left_tut6a_board_r3: PASSED after 2,424,832 steps (course total 95,617,024); TEST (256 games from the real start): win 100%, won games take 37 steps (shortest 31, limit 62), died 0%
+[2026-12-22 22:58] c_s2_ippo_fix_tutf3_zigzag_left_tut6b_hold_r3: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6a_board_r3
+[2026-12-22 23:18] c_s2_ippo_fix_tutf3_zigzag_left_tut6b_hold_r3: PASSED after 2,719,744 steps (course total 98,336,768); TEST (256 games from the real start): win 100%, won games take 57 steps (shortest 46, limit 92), died 0%
+[2026-12-22 23:18] c_s2_ippo_fix_tutf3_zigzag_left_tut6_elevator_r3: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6b_hold_r3
+[2026-12-22 23:35] c_s2_ippo_fix_tutf3_zigzag_left_tut6_elevator_r3: PASSED after 2,523,136 steps (course total 100,859,904); TEST (256 games from the real start): win 100%, won games take 69 steps (shortest 60, limit 120), died 0%
+[2026-12-22 23:35] c_s2_ippo_fix_tutf3_zigzag_left_tutz2_three_floors_zigzag_r3: tutz2_three_floors_zigzag.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tut6_elevator_r3
+[2026-12-22 23:42] c_s2_ippo_fix_tutf3_zigzag_left_tutz2_three_floors_zigzag_r3: PASSED after 1,146,880 steps (course total 102,006,784); TEST (256 games from the real start): win 100%, won games take 118 steps (shortest 63, limit 126), died 0%
+[2026-12-22 23:42] !!! recheck after tutf3_zigzag_left: still broken after 3 rounds; going on
+[2026-12-22 23:42] c_s2_ippo_27_tutd3_down_left: tutd3_down_left.txt, up to 6,000,000 steps, from c_s2_ippo_fix_tutf3_zigzag_left_tutz2_three_floors_zigzag_r3
+[2026-12-22 23:46] c_s2_ippo_27_tutd3_down_left: PASSED after 557,056 steps (course total 102,563,840); TEST (256 games from the real start): win 100%, won games take 85 steps (shortest 48, limit 96), died 0%
+[2026-12-22 23:49] recheck after tutd3_down_left: all 27 lessons OK
+[2026-12-22 23:49] c_s2_ippo_28_tutf4_mixed: tutf4_mixed.txt, up to 8,000,000 steps, from c_s2_ippo_27_tutd3_down_left
+[2026-12-23 00:07] c_s2_ippo_28_tutf4_mixed: PASSED after 3,080,192 steps (course total 105,644,032); TEST (256 games from the real start): win 100%, won games take 95 steps (shortest 68, limit 136), died 0%
+[2026-12-23 00:09] recheck after tutf4_mixed: all 28 lessons OK
+[2026-12-23 00:09] c_s2_ippo_29_tutf4_mixed_left: tutf4_mixed_left.txt, up to 8,000,000 steps, from c_s2_ippo_28_tutf4_mixed
+[2026-12-23 00:29] c_s2_ippo_29_tutf4_mixed_left: PASSED after 3,309,568 steps (course total 108,953,600); TEST (256 games from the real start): win 100%, won games take 84 steps (shortest 68, limit 136), died 0%
+[2026-12-23 00:30] recheck after tutf4_mixed_left round 1: broken sampled ['tutf4_mixed.txt']; broken greedy ['tutf4_mixed.txt']
+[2026-12-23 00:30] c_s2_ippo_fix_tutf4_mixed_left_tutf4_mixed_r1: tutf4_mixed.txt, up to 3,000,000 steps, from c_s2_ippo_29_tutf4_mixed_left
+[2026-12-23 00:35] c_s2_ippo_fix_tutf4_mixed_left_tutf4_mixed_r1: PASSED after 688,128 steps (course total 109,641,728); TEST (256 games from the real start): win 100%, won games take 100 steps (shortest 68, limit 136), died 0%
+[2026-12-23 00:36] recheck after tutf4_mixed_left: all 29 lessons OK
+[2026-12-23 00:36] c_s2_ippo_30_tutz_zigzag_tower: tutz_zigzag_tower.txt, up to 6,000,000 steps, from c_s2_ippo_fix_tutf4_mixed_left_tutf4_mixed_r1
+[2026-12-23 00:42] c_s2_ippo_30_tutz_zigzag_tower: PASSED after 950,272 steps (course total 110,592,000); TEST (256 games from the real start): win 100%, won games take 112 steps (shortest 86, limit 172), died 0%
+[2026-12-23 00:43] recheck after tutz_zigzag_tower: all 30 lessons OK
+[2026-12-23 00:43] c_s2_ippo_31_tutf4_zigzag_left: tutf4_zigzag_left.txt, up to 6,000,000 steps, from c_s2_ippo_30_tutz_zigzag_tower
+[2026-12-23 00:50] c_s2_ippo_31_tutf4_zigzag_left: PASSED after 1,114,112 steps (course total 111,706,112); TEST (256 games from the real start): win 100%, won games take 105 steps (shortest 86, limit 172), died 0%
+[2026-12-23 00:53] recheck after tutf4_zigzag_left round 1: broken sampled -; broken greedy ['tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-23 00:53] c_s2_ippo_cons_tutf4_zigzag_left_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_ippo_31_tutf4_zigzag_left
+[2026-12-23 01:09] c_s2_ippo_cons_tutf4_zigzag_left_r1: did not pass after 3,014,656 steps (course total 114,720,768)
+[2026-12-23 01:12] recheck after tutf4_zigzag_left: all 31 lessons OK
+[2026-12-23 01:12] c_s2_ippo_32_tutb0_push_tunnel: tutb0_push_tunnel.txt, up to 4,000,000 steps, from c_s2_ippo_cons_tutf4_zigzag_left_r1
+[2026-12-23 01:34] c_s2_ippo_32_tutb0_push_tunnel: did not pass after 4,030,464 steps (course total 118,751,232)
+[2026-12-23 01:34] c_s2_ippo_32_tutb0_push_tunnel_try2: tutb0_push_tunnel.txt, up to 6,000,000 steps, from c_s2_ippo_32_tutb0_push_tunnel
+[2026-12-23 01:39] c_s2_ippo_32_tutb0_push_tunnel_try2: PASSED after 851,968 steps (course total 119,603,200); TEST (256 games from the real start): win 100%, won games take 39 steps (shortest 27, limit 54), died 0%
+[2026-12-23 01:43] recheck after tutb0_push_tunnel round 1: broken sampled ['tutf4_mixed_left.txt', 'tutz_zigzag_tower.txt']; broken greedy ['tutf4_mixed_left.txt', 'tutz_zigzag_tower.txt']
+[2026-12-23 01:43] c_s2_ippo_fix_tutb0_push_tunnel_tutf4_mixed_left_r1: tutf4_mixed_left.txt, up to 3,000,000 steps, from c_s2_ippo_32_tutb0_push_tunnel_try2
+[2026-12-23 01:49] c_s2_ippo_fix_tutb0_push_tunnel_tutf4_mixed_left_r1: PASSED after 884,736 steps (course total 120,487,936); TEST (256 games from the real start): win 100%, won games take 106 steps (shortest 68, limit 136), died 0%
+[2026-12-23 01:49] c_s2_ippo_fix_tutb0_push_tunnel_tutz_zigzag_tower_r1: tutz_zigzag_tower.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutb0_push_tunnel_tutf4_mixed_left_r1
+[2026-12-23 01:53] c_s2_ippo_fix_tutb0_push_tunnel_tutz_zigzag_tower_r1: PASSED after 622,592 steps (course total 121,110,528); TEST (256 games from the real start): win 100%, won games take 112 steps (shortest 86, limit 172), died 0%
+[2026-12-23 01:55] recheck after tutb0_push_tunnel round 2: broken sampled ['tutf4_zigzag_left.txt']; broken greedy -
+[2026-12-23 01:55] c_s2_ippo_fix_tutb0_push_tunnel_tutf4_zigzag_left_r2: tutf4_zigzag_left.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutb0_push_tunnel_tutz_zigzag_tower_r1
+[2026-12-23 01:59] c_s2_ippo_fix_tutb0_push_tunnel_tutf4_zigzag_left_r2: PASSED after 589,824 steps (course total 121,700,352); TEST (256 games from the real start): win 100%, won games take 105 steps (shortest 86, limit 172), died 0%
+[2026-12-23 02:00] recheck after tutb0_push_tunnel: all 32 lessons OK
+[2026-12-23 02:00] c_s2_ippo_33_tutb1_box_step: tutb1_box_step.txt, up to 4,000,000 steps, from c_s2_ippo_fix_tutb0_push_tunnel_tutf4_zigzag_left_r2
+[2026-12-23 02:05] c_s2_ippo_33_tutb1_box_step: PASSED after 720,896 steps (course total 122,421,248); TEST (256 games from the real start): win 100%, won games take 34 steps (shortest 26, limit 52), died 0%
+[2026-12-23 02:07] recheck after tutb1_box_step: all 33 lessons OK
+[2026-12-23 02:07] c_s2_ippo_34_tutb2_box_drop: tutb2_box_drop.txt, up to 4,000,000 steps, from c_s2_ippo_33_tutb1_box_step
+[2026-12-23 02:30] c_s2_ippo_34_tutb2_box_drop: did not pass after 4,030,464 steps (course total 126,451,712)
+[2026-12-23 02:30] c_s2_ippo_34_tutb2_box_drop_try2: tutb2_box_drop.txt, up to 6,000,000 steps, from c_s2_ippo_34_tutb2_box_drop
+[2026-12-23 02:44] c_s2_ippo_34_tutb2_box_drop_try2: PASSED after 2,457,600 steps (course total 128,909,312); TEST (256 games from the real start): win 100%, won games take 37 steps (shortest 27, limit 54), died 0%
+[2026-12-23 02:47] recheck after tutb2_box_drop round 1: broken sampled ['tutf4_zigzag_left.txt', 'tutb0_push_tunnel.txt']; broken greedy ['tutf4_zigzag_left.txt']
+[2026-12-23 02:47] c_s2_ippo_fix_tutb2_box_drop_tutf4_zigzag_left_r1: tutf4_zigzag_left.txt, up to 3,000,000 steps, from c_s2_ippo_34_tutb2_box_drop_try2
+[2026-12-23 02:52] c_s2_ippo_fix_tutb2_box_drop_tutf4_zigzag_left_r1: PASSED after 688,128 steps (course total 129,597,440); TEST (256 games from the real start): win 100%, won games take 122 steps (shortest 86, limit 172), died 0%
+[2026-12-23 02:52] c_s2_ippo_fix_tutb2_box_drop_tutb0_push_tunnel_r1: tutb0_push_tunnel.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutb2_box_drop_tutf4_zigzag_left_r1
+[2026-12-23 02:54] c_s2_ippo_fix_tutb2_box_drop_tutb0_push_tunnel_r1: PASSED after 294,912 steps (course total 129,892,352); TEST (256 games from the real start): win 100%, won games take 43 steps (shortest 27, limit 54), died 0%
+[2026-12-23 02:57] recheck after tutb2_box_drop: all 34 lessons OK
+[2026-12-23 02:57] c_s2_ippo_35_tuth00_on_the_step: tuth00_on_the_step.txt, up to 4,000,000 steps, from c_s2_ippo_fix_tutb2_box_drop_tutb0_push_tunnel_r1
+[2026-12-23 03:11] c_s2_ippo_35_tuth00_on_the_step: PASSED after 2,490,368 steps (course total 132,382,720); TEST (256 games from the real start): win 100%, won games take 32 steps (shortest 24, limit 48), died 0%
+[2026-12-23 03:14] recheck after tuth00_on_the_step round 1: broken sampled ['tutb2_box_drop.txt']; broken greedy ['tutb2_box_drop.txt']
+[2026-12-23 03:14] c_s2_ippo_fix_tuth00_on_the_step_tutb2_box_drop_r1: tutb2_box_drop.txt, up to 3,000,000 steps, from c_s2_ippo_35_tuth00_on_the_step
+[2026-12-23 03:18] c_s2_ippo_fix_tuth00_on_the_step_tutb2_box_drop_r1: PASSED after 524,288 steps (course total 132,907,008); TEST (256 games from the real start): win 100%, won games take 36 steps (shortest 27, limit 54), died 0%
+[2026-12-23 03:22] recheck after tuth00_on_the_step round 2: broken sampled ['tutz_zigzag_tower.txt', 'tutb0_push_tunnel.txt']; broken greedy ['tutz_zigzag_tower.txt']
+[2026-12-23 03:22] c_s2_ippo_fix_tuth00_on_the_step_tutz_zigzag_tower_r2: tutz_zigzag_tower.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth00_on_the_step_tutb2_box_drop_r1
+[2026-12-23 03:27] c_s2_ippo_fix_tuth00_on_the_step_tutz_zigzag_tower_r2: PASSED after 851,968 steps (course total 133,758,976); TEST (256 games from the real start): win 100%, won games take 112 steps (shortest 86, limit 172), died 0%
+[2026-12-23 03:27] c_s2_ippo_fix_tuth00_on_the_step_tutb0_push_tunnel_r2: tutb0_push_tunnel.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth00_on_the_step_tutz_zigzag_tower_r2
+[2026-12-23 03:29] c_s2_ippo_fix_tuth00_on_the_step_tutb0_push_tunnel_r2: PASSED after 294,912 steps (course total 134,053,888); TEST (256 games from the real start): win 100%, won games take 40 steps (shortest 27, limit 54), died 0%
+[2026-12-23 03:32] recheck after tuth00_on_the_step round 3: broken sampled ['tutb2_box_drop.txt']; broken greedy -
+[2026-12-23 03:32] c_s2_ippo_fix_tuth00_on_the_step_tutb2_box_drop_r3: tutb2_box_drop.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth00_on_the_step_tutb0_push_tunnel_r2
+[2026-12-23 03:35] c_s2_ippo_fix_tuth00_on_the_step_tutb2_box_drop_r3: PASSED after 458,752 steps (course total 134,512,640); TEST (256 games from the real start): win 99%, won games take 36 steps (shortest 27, limit 54), died 0%
+[2026-12-23 03:35] !!! recheck after tuth00_on_the_step: still broken after 3 rounds; going on
+[2026-12-23 03:35] c_s2_ippo_36_tuth0_hole_drill: tuth0_hole_drill.txt, up to 4,000,000 steps, from c_s2_ippo_fix_tuth00_on_the_step_tutb2_box_drop_r3
+[2026-12-23 03:39] c_s2_ippo_36_tuth0_hole_drill: PASSED after 655,360 steps (course total 135,168,000); TEST (256 games from the real start): win 100%, won games take 52 steps (shortest 27, limit 54), died 0%
+[2026-12-23 03:43] recheck after tuth0_hole_drill round 1: broken sampled ['tut6a0_walk_on.txt', 'tutf3_same_side.txt', 'tutf4_mixed_left.txt', 'tutz_zigzag_tower.txt']; broken greedy ['tut6a0_walk_on.txt', 'tutf3_same_side.txt', 'tutf4_mixed_left.txt', 'tutz_zigzag_tower.txt']
+[2026-12-23 03:43] c_s2_ippo_fix_tuth0_hole_drill_tut6a0_walk_on_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_ippo_36_tuth0_hole_drill
+[2026-12-23 04:00] c_s2_ippo_fix_tuth0_hole_drill_tut6a0_walk_on_r1: PASSED after 2,457,600 steps (course total 137,625,600); TEST (256 games from the real start): win 100%, won games take 34 steps (shortest 28, limit 56), died 0%
+[2026-12-23 04:00] c_s2_ippo_fix_tuth0_hole_drill_tutf3_same_side_r1: tutf3_same_side.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth0_hole_drill_tut6a0_walk_on_r1
+[2026-12-23 04:07] c_s2_ippo_fix_tuth0_hole_drill_tutf3_same_side_r1: PASSED after 1,015,808 steps (course total 138,641,408); TEST (256 games from the real start): win 100%, won games take 80 steps (shortest 51, limit 102), died 0%
+[2026-12-23 04:07] c_s2_ippo_fix_tuth0_hole_drill_tutf4_mixed_left_r1: tutf4_mixed_left.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth0_hole_drill_tutf3_same_side_r1
+[2026-12-23 04:11] c_s2_ippo_fix_tuth0_hole_drill_tutf4_mixed_left_r1: PASSED after 655,360 steps (course total 139,296,768); TEST (256 games from the real start): win 100%, won games take 104 steps (shortest 68, limit 136), died 0%
+[2026-12-23 04:11] c_s2_ippo_fix_tuth0_hole_drill_tutz_zigzag_tower_r1: tutz_zigzag_tower.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth0_hole_drill_tutf4_mixed_left_r1
+[2026-12-23 04:15] c_s2_ippo_fix_tuth0_hole_drill_tutz_zigzag_tower_r1: PASSED after 589,824 steps (course total 139,886,592); TEST (256 games from the real start): win 100%, won games take 109 steps (shortest 86, limit 172), died 0%
+[2026-12-23 04:18] recheck after tuth0_hole_drill round 2: broken sampled ['tut6a_board.txt', 'tut6_elevator.txt']; broken greedy -
+[2026-12-23 04:18] c_s2_ippo_fix_tuth0_hole_drill_tut6a_board_r2: tut6a_board.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth0_hole_drill_tutz_zigzag_tower_r1
+[2026-12-23 04:21] c_s2_ippo_fix_tuth0_hole_drill_tut6a_board_r2: PASSED after 425,984 steps (course total 140,312,576); TEST (256 games from the real start): win 100%, won games take 55 steps (shortest 31, limit 62), died 0%
+[2026-12-23 04:21] c_s2_ippo_fix_tuth0_hole_drill_tut6_elevator_r2: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth0_hole_drill_tut6a_board_r2
+[2026-12-23 04:41] c_s2_ippo_fix_tuth0_hole_drill_tut6_elevator_r2: PASSED after 2,850,816 steps (course total 143,163,392); TEST (256 games from the real start): win 100%, won games take 70 steps (shortest 60, limit 120), died 0%
+[2026-12-23 04:43] recheck after tuth0_hole_drill: all 36 lessons OK
+[2026-12-23 04:43] c_s2_ippo_37_tuth1_hole_climb: tuth1_hole_climb.txt, up to 4,000,000 steps, from c_s2_ippo_fix_tuth0_hole_drill_tut6_elevator_r2
+[2026-12-23 04:46] c_s2_ippo_37_tuth1_hole_climb: PASSED after 294,912 steps (course total 143,458,304); TEST (256 games from the real start): win 100%, won games take 50 steps (shortest 27, limit 54), died 0%
+[2026-12-23 04:50] recheck after tuth1_hole_climb round 1: broken sampled -; broken greedy ['tut6a0_walk_on.txt']
+[2026-12-23 04:50] c_s2_ippo_cons_tuth1_hole_climb_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_ippo_37_tuth1_hole_climb
+[2026-12-23 05:07] c_s2_ippo_cons_tuth1_hole_climb_r1: did not pass after 3,014,656 steps (course total 146,472,960)
+[2026-12-23 05:09] recheck after tuth1_hole_climb: all 37 lessons OK
+[2026-12-23 05:09] c_s2_ippo_38_tutl1a_bottom: tutl1a_bottom.txt, up to 6,000,000 steps, from c_s2_ippo_cons_tuth1_hole_climb_r1
+[2026-12-23 05:16] c_s2_ippo_38_tutl1a_bottom: PASSED after 1,048,576 steps (course total 147,521,536); TEST (256 games from the real start): win 99%, won games take 50 steps (shortest 33, limit 66), died 1%
+[2026-12-23 05:18] recheck after tutl1a_bottom: all 38 lessons OK
+[2026-12-23 05:18] c_s2_ippo_39_tutl1b_lever: tutl1b_lever.txt, up to 8,000,000 steps, from c_s2_ippo_38_tutl1a_bottom
+[2026-12-23 05:46] c_s2_ippo_39_tutl1b_lever: PASSED after 4,980,736 steps (course total 152,502,272); TEST (256 games from the real start): win 98%, won games take 78 steps (shortest 48, limit 96), died 2%
+[2026-12-23 05:47] recheck after tutl1b_lever: all 38 lessons OK
+[2026-12-23 05:47] c_s2_ippo_40_tutl1c_platforms: tutl1c_platforms.txt, up to 10,000,000 steps, from c_s2_ippo_39_tutl1b_lever
+[2026-12-23 06:35] c_s2_ippo_40_tutl1c_platforms: PASSED after 8,192,000 steps (course total 160,694,272); TEST (256 games from the real start): win 99%, won games take 128 steps (shortest 94, limit 188), died 1%
+[2026-12-23 06:36] recheck after tutl1c_platforms: all 38 lessons OK
+[2026-12-23 06:36] c_s2_ippo_41_tuth2_hole_right: tuth2_hole_right.txt, up to 3,000,000 steps, from c_s2_ippo_40_tutl1c_platforms
+[2026-12-23 06:43] c_s2_ippo_41_tuth2_hole_right: PASSED after 1,114,112 steps (course total 161,808,384); TEST (256 games from the real start): win 100%, won games take 31 steps (shortest 27, limit 54), died 0%
+[2026-12-23 06:47] recheck after tuth2_hole_right round 1: broken sampled ['tut6a0_walk_on.txt', 'tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt', 'tutl1c_platforms.txt']; broken greedy ['tut6a0_walk_on.txt', 'tut6a_board.txt', 'tut6b_hold.txt', 'tut6_elevator.txt']
+[2026-12-23 06:47] c_s2_ippo_fix_tuth2_hole_right_tut6a0_walk_on_r1: tut6a0_walk_on.txt, up to 3,000,000 steps, from c_s2_ippo_41_tuth2_hole_right
+[2026-12-23 06:49] c_s2_ippo_fix_tuth2_hole_right_tut6a0_walk_on_r1: PASSED after 262,144 steps (course total 162,070,528); TEST (256 games from the real start): win 100%, won games take 54 steps (shortest 28, limit 56), died 0%
+[2026-12-23 06:49] c_s2_ippo_fix_tuth2_hole_right_tut6a_board_r1: tut6a_board.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth2_hole_right_tut6a0_walk_on_r1
+[2026-12-23 07:00] c_s2_ippo_fix_tuth2_hole_right_tut6a_board_r1: PASSED after 1,441,792 steps (course total 163,512,320); TEST (256 games from the real start): win 100%, won games take 47 steps (shortest 31, limit 62), died 0%
+[2026-12-23 07:00] c_s2_ippo_fix_tuth2_hole_right_tut6b_hold_r1: tut6b_hold.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth2_hole_right_tut6a_board_r1
+[2026-12-23 07:18] c_s2_ippo_fix_tuth2_hole_right_tut6b_hold_r1: PASSED after 2,523,136 steps (course total 166,035,456); TEST (256 games from the real start): win 100%, won games take 59 steps (shortest 46, limit 92), died 0%
+[2026-12-23 07:18] c_s2_ippo_fix_tuth2_hole_right_tut6_elevator_r1: tut6_elevator.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth2_hole_right_tut6b_hold_r1
+[2026-12-23 07:28] c_s2_ippo_fix_tuth2_hole_right_tut6_elevator_r1: PASSED after 1,376,256 steps (course total 167,411,712); TEST (256 games from the real start): win 93%, won games take 102 steps (shortest 60, limit 120), died 0%
+[2026-12-23 07:28] c_s2_ippo_fix_tuth2_hole_right_tutl1c_platforms_r1: tutl1c_platforms.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth2_hole_right_tut6_elevator_r1
+[2026-12-23 07:33] c_s2_ippo_fix_tuth2_hole_right_tutl1c_platforms_r1: PASSED after 655,360 steps (course total 168,067,072); TEST (256 games from the real start): win 99%, won games take 122 steps (shortest 94, limit 188), died 1%
+[2026-12-23 07:36] recheck after tuth2_hole_right: all 39 lessons OK
+[2026-12-23 07:36] c_s2_ippo_42_tuth2_hole_middle: tuth2_hole_middle.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tuth2_hole_right_tutl1c_platforms_r1
+[2026-12-23 07:38] c_s2_ippo_42_tuth2_hole_middle: PASSED after 360,448 steps (course total 168,427,520); TEST (256 games from the real start): win 100%, won games take 26 steps (shortest 17, limit 34), died 0%
+[2026-12-23 07:41] recheck after tuth2_hole_middle: all 40 lessons OK
+[2026-12-23 07:41] c_s2_ippo_43_tuth2_hole_low: tuth2_hole_low.txt, up to 3,000,000 steps, from c_s2_ippo_42_tuth2_hole_middle
+[2026-12-23 07:44] c_s2_ippo_43_tuth2_hole_low: PASSED after 425,984 steps (course total 168,853,504); TEST (256 games from the real start): win 100%, won games take 52 steps (shortest 27, limit 54), died 0%
+[2026-12-23 07:48] recheck after tuth2_hole_low: all 41 lessons OK
+[2026-12-23 07:48] c_s2_ippo_44_tuth2_hole_low_right: tuth2_hole_low_right.txt, up to 3,000,000 steps, from c_s2_ippo_43_tuth2_hole_low
+[2026-12-23 07:59] c_s2_ippo_44_tuth2_hole_low_right: PASSED after 1,703,936 steps (course total 170,557,440); TEST (256 games from the real start): win 100%, won games take 43 steps (shortest 30, limit 60), died 0%
+[2026-12-23 08:02] recheck after tuth2_hole_low_right round 1: broken sampled ['tutl1c_platforms.txt']; broken greedy -
+[2026-12-23 08:02] c_s2_ippo_fix_tuth2_hole_low_right_tutl1c_platforms_r1: tutl1c_platforms.txt, up to 3,000,000 steps, from c_s2_ippo_44_tuth2_hole_low_right
+[2026-12-23 08:08] c_s2_ippo_fix_tuth2_hole_low_right_tutl1c_platforms_r1: PASSED after 688,128 steps (course total 171,245,568); TEST (256 games from the real start): win 98%, won games take 127 steps (shortest 94, limit 188), died 2%
+[2026-12-23 08:11] recheck after tuth2_hole_low_right: all 42 lessons OK
+[2026-12-23 08:11] c_s2_ippo_45_tutb3_box_to_hole: tutb3_box_to_hole.txt, up to 6,000,000 steps, from c_s2_ippo_fix_tuth2_hole_low_right_tutl1c_platforms_r1
+[2026-12-23 08:23] c_s2_ippo_45_tutb3_box_to_hole: PASSED after 1,605,632 steps (course total 172,851,200); TEST (256 games from the real start): win 100%, won games take 77 steps (shortest 41, limit 82), died 0%
+[2026-12-23 08:27] recheck after tutb3_box_to_hole round 1: broken sampled ['tutf3_same_side.txt', 'tutl1c_platforms.txt']; broken greedy ['tutf3_same_side.txt', 'tutl1c_platforms.txt']
+[2026-12-23 08:27] c_s2_ippo_fix_tutb3_box_to_hole_tutf3_same_side_r1: tutf3_same_side.txt, up to 3,000,000 steps, from c_s2_ippo_45_tutb3_box_to_hole
+[2026-12-23 08:30] c_s2_ippo_fix_tutb3_box_to_hole_tutf3_same_side_r1: PASSED after 491,520 steps (course total 173,342,720); TEST (256 games from the real start): win 100%, won games take 94 steps (shortest 51, limit 102), died 0%
+[2026-12-23 08:30] c_s2_ippo_fix_tutb3_box_to_hole_tutl1c_platforms_r1: tutl1c_platforms.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutb3_box_to_hole_tutf3_same_side_r1
+[2026-12-23 08:48] c_s2_ippo_fix_tutb3_box_to_hole_tutl1c_platforms_r1: PASSED after 2,850,816 steps (course total 176,193,536); TEST (256 games from the real start): win 100%, won games take 126 steps (shortest 94, limit 188), died 0%
+[2026-12-23 08:50] recheck after tutb3_box_to_hole: all 43 lessons OK
+[2026-12-23 08:50] c_s2_ippo_46_01: 01.txt, up to 20,000,000 steps, from c_s2_ippo_fix_tutb3_box_to_hole_tutl1c_platforms_r1
+[2026-12-23 09:28] c_s2_ippo_46_01: PASSED after 6,160,384 steps (course total 182,353,920); TEST (256 games from the real start): win 99%, won games take 177 steps (shortest 248, limit 496), died 0%
+[2026-12-23 09:30] recheck after 01: all 43 lessons OK
+[2026-12-23 09:30] *** 01.txt PASSED: total training steps so far 182,353,920
+[2026-12-23 09:30] c_s2_ippo_47_tutl2a_right: tutl2a_right.txt, up to 6,000,000 steps, from c_s2_ippo_46_01
+[2026-12-23 09:34] c_s2_ippo_47_tutl2a_right: PASSED after 655,360 steps (course total 183,009,280); TEST (256 games from the real start): win 98%, won games take 64 steps (shortest 34, limit 68), died 2%
+[2026-12-23 09:37] recheck after tutl2a_right round 1: broken sampled ['01.txt']; broken greedy -
+[2026-12-23 09:37] c_s2_ippo_fix_tutl2a_right_01_r1: 01.txt, up to 3,000,000 steps, from c_s2_ippo_47_tutl2a_right
+[2026-12-23 09:45] c_s2_ippo_fix_tutl2a_right_01_r1: PASSED after 851,968 steps (course total 183,861,248); TEST (256 games from the real start): win 92%, won games take 379 steps (shortest 248, limit 496), died 0%
+[2026-12-23 09:48] recheck after tutl2a_right round 2: broken sampled ['01.txt', 'tutl2a_right.txt']; broken greedy ['01.txt', 'tutl2a_right.txt']
+[2026-12-23 09:48] c_s2_ippo_fix_tutl2a_right_01_r2: 01.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutl2a_right_01_r1
+[2026-12-23 09:57] c_s2_ippo_fix_tutl2a_right_01_r2: PASSED after 1,015,808 steps (course total 184,877,056); TEST (256 games from the real start): win 99%, won games take 180 steps (shortest 248, limit 496), died 1%
+[2026-12-23 09:57] c_s2_ippo_fix_tutl2a_right_tutl2a_right_r2: tutl2a_right.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutl2a_right_01_r2
+[2026-12-23 10:00] c_s2_ippo_fix_tutl2a_right_tutl2a_right_r2: PASSED after 327,680 steps (course total 185,204,736); TEST (256 games from the real start): win 100%, won games take 39 steps (shortest 34, limit 68), died 0%
+[2026-12-23 10:03] recheck after tutl2a_right round 3: broken sampled ['tutb2_box_drop.txt']; broken greedy -
+[2026-12-23 10:03] c_s2_ippo_fix_tutl2a_right_tutb2_box_drop_r3: tutb2_box_drop.txt, up to 3,000,000 steps, from c_s2_ippo_fix_tutl2a_right_tutl2a_right_r2
+[2026-12-23 10:05] c_s2_ippo_fix_tutl2a_right_tutb2_box_drop_r3: PASSED after 262,144 steps (course total 185,466,880); TEST (256 games from the real start): win 100%, won games take 32 steps (shortest 27, limit 54), died 0%
+[2026-12-23 10:05] !!! recheck after tutl2a_right: still broken after 3 rounds; going on
+[2026-12-23 10:05] c_s2_ippo_48_tutl2b_gate: tutl2b_gate.txt, up to 8,000,000 steps, from c_s2_ippo_fix_tutl2a_right_tutb2_box_drop_r3
+[2026-12-23 10:44] c_s2_ippo_48_tutl2b_gate: PASSED after 6,914,048 steps (course total 192,380,928); TEST (256 games from the real start): win 98%, won games take 71 steps (shortest 51, limit 102), died 2%
+[2026-12-23 10:47] recheck after tutl2b_gate round 1: broken sampled -; broken greedy ['tutl2b_gate.txt']
+[2026-12-23 10:47] c_s2_ippo_cons_tutl2b_gate_r1: tutl2b_gate.txt, up to 3,000,000 steps, from c_s2_ippo_48_tutl2b_gate
+[2026-12-23 11:04] c_s2_ippo_cons_tutl2b_gate_r1: did not pass after 3,014,656 steps (course total 195,395,584)
+[2026-12-23 11:07] recheck after tutl2b_gate: all 44 lessons OK
+[2026-12-23 11:07] c_s2_ippo_49_tutl2c_block: tutl2c_block.txt, up to 10,000,000 steps, from c_s2_ippo_cons_tutl2b_gate_r1
+[2026-12-23 11:24] c_s2_ippo_49_tutl2c_block: PASSED after 2,785,280 steps (course total 198,180,864); TEST (256 games from the real start): win 96%, won games take 92 steps (shortest 67, limit 134), died 2%
+[2026-12-23 11:26] recheck after tutl2c_block round 1: broken sampled ['01.txt']; broken greedy ['01.txt']
+[2026-12-23 11:26] c_s2_ippo_fix_tutl2c_block_01_r1: 01.txt, up to 3,000,000 steps, from c_s2_ippo_49_tutl2c_block
+[2026-12-23 11:36] c_s2_ippo_fix_tutl2c_block_01_r1: PASSED after 1,081,344 steps (course total 199,262,208); TEST (256 games from the real start): win 99%, won games take 215 steps (shortest 248, limit 496), died 1%
+[2026-12-23 11:38] recheck after tutl2c_block: all 44 lessons OK
+[2026-12-23 11:38] c_s2_ippo_50_tutl2d_stairs: tutl2d_stairs.txt, up to 10,000,000 steps, from c_s2_ippo_fix_tutl2c_block_01_r1
+[2026-12-23 13:08] c_s2_ippo_50_tutl2d_stairs: did not pass after 10,027,008 steps (course total 209,289,216)
+[2026-12-23 13:08] c_s2_ippo_50_tutl2d_stairs_try2: tutl2d_stairs.txt, up to 15,000,000 steps, from c_s2_ippo_50_tutl2d_stairs
+[2026-12-23 14:34] c_s2_ippo_50_tutl2d_stairs_try2: did not pass after 15,007,744 steps (course total 224,296,960)
+[2026-12-23 14:34] c_s2_ippo_50_tutl2d_stairs_try3: tutl2d_stairs.txt, up to 20,000,000 steps, from c_s2_ippo_50_tutl2d_stairs_try2
+[2026-12-23 16:35] c_s2_ippo_50_tutl2d_stairs_try3: did not pass after 20,021,248 steps (course total 244,318,208)
+[2026-12-23 16:35] !!! tutl2d_stairs.txt did not pass after 3 tries; going on without it
+[2026-12-23 16:37] recheck after tutl2d_stairs round 1: broken sampled ['01.txt']; broken greedy ['01.txt']
+[2026-12-23 16:37] c_s2_ippo_fix_tutl2d_stairs_01_r1: 01.txt, up to 3,000,000 steps, from c_s2_ippo_50_tutl2d_stairs_try3
+[2026-12-23 16:50] c_s2_ippo_fix_tutl2d_stairs_01_r1: PASSED after 1,671,168 steps (course total 245,989,376); TEST (256 games from the real start): win 100%, won games take 185 steps (shortest 248, limit 496), died 0%
+[2026-12-23 16:52] recheck after tutl2d_stairs: all 44 lessons OK
+[2026-12-23 16:52] c_s2_ippo_51_02: 02.txt, up to 20,000,000 steps, from c_s2_ippo_fix_tutl2d_stairs_01_r1
+[2026-12-23 19:00] c_s2_ippo_51_02: did not pass after 20,021,248 steps (course total 266,010,624)
+[2026-12-23 19:00] c_s2_ippo_51_02_try2: 02.txt, up to 30,000,000 steps, from c_s2_ippo_51_02
+[2026-12-23 22:12] c_s2_ippo_51_02_try2: did not pass after 30,015,488 steps (course total 296,026,112)
+[2026-12-23 22:12] c_s2_ippo_51_02_try3: 02.txt, up to 40,000,000 steps, from c_s2_ippo_51_02_try2
+[2026-12-23 22:35] c_s2_ippo_51_02_try3: PASSED after 2,621,440 steps (course total 298,647,552); TEST (256 games from the real start): win 100%, won games take 144 steps (shortest 111, limit 222), died 0%
+[2026-12-23 22:38] recheck after 02: all 44 lessons OK
+[2026-12-23 22:38] *** 02.txt PASSED: total training steps so far 298,647,552
+[2026-12-23 22:38] final network copied to checkpoints\FINAL_c_s2_ippo\latest.pt
+[2026-12-23 22:38] FINAL TEST 01.txt sampled: win 89.1%, won games take 198 steps, died 8.6%
+[2026-12-23 22:38] FINAL TEST 01.txt greedy: win 100.0%, won games take 185 steps, died 0.0%
+[2026-12-23 22:39] FINAL TEST 02.txt sampled: win 99.6%, won games take 143 steps, died 0.4%
+[2026-12-23 22:39] FINAL TEST 02.txt greedy: win 100.0%, won games take 138 steps, died 0.0%
+[2026-12-23 22:39] === course done ===

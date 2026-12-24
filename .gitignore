@@ -10,3 +10,4 @@ runs/
 checkpoints/
 .ruff_cache/
 cache/
+study_guide/
