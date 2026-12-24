@@ -1,0 +1,12 @@
+shared level 01: 7 gems; won 256/256; gems collected per won game: mean 6.00, min 6, max 7; won games with ALL gems: 1
+   each gem collected in won games: (2,1,Dude) 0%, (2,7,Pink) 100%, (2,17,Dude) 100%, (10,3,Pink) 100%, (11,15,Dude) 100%, (23,14,Pink) 100%, (23,21,Dude) 100%
+shared level 02: 12 gems; won 256/256; gems collected per won game: mean 10.05, min 10, max 12; won games with ALL gems: 1
+   each gem collected in won games: (3,12,Pink) 4%, (3,14,Dude) 1%, (10,12,Pink) 100%, (10,14,Dude) 100%, (19,4,Dude) 100%, (19,6,Dude) 100%, (19,18,Pink) 100%, (19,20,Pink) 100%, (22,4,Pink) 100%, (22,6,Pink) 100%, (22,18,Dude) 100%, (22,20,Dude) 100%
+ippo   level 01: 7 gems; won 256/256; gems collected per won game: mean 6.00, min 5, max 6; won games with ALL gems: 0
+   each gem collected in won games: (2,1,Dude) 0%, (2,7,Pink) 100%, (2,17,Dude) 100%, (10,3,Pink) 100%, (11,15,Dude) 100%, (23,14,Pink) 100%, (23,21,Dude) 100%
+ippo   level 02: 12 gems; won 248/256; gems collected per won game: mean 11.29, min 10, max 12; won games with ALL gems: 73
+   each gem collected in won games: (3,12,Pink) 29%, (3,14,Dude) 100%, (10,12,Pink) 100%, (10,14,Dude) 100%, (19,4,Dude) 100%, (19,6,Dude) 100%, (19,18,Pink) 100%, (19,20,Pink) 100%, (22,4,Pink) 100%, (22,6,Pink) 100%, (22,18,Dude) 100%, (22,20,Dude) 100%
+mappo  level 01: 7 gems; won 253/256; gems collected per won game: mean 6.00, min 6, max 6; won games with ALL gems: 0
+   each gem collected in won games: (2,1,Dude) 0%, (2,7,Pink) 100%, (2,17,Dude) 100%, (10,3,Pink) 100%, (11,15,Dude) 100%, (23,14,Pink) 100%, (23,21,Dude) 100%
+mappo  level 02: 12 gems; won 246/256; gems collected per won game: mean 9.57, min 8, max 11; won games with ALL gems: 0
+   each gem collected in won games: (3,12,Pink) 8%, (3,14,Dude) 5%, (10,12,Pink) 94%, (10,14,Dude) 51%, (19,4,Dude) 100%, (19,6,Dude) 100%, (19,18,Pink) 100%, (19,20,Pink) 100%, (22,4,Pink) 100%, (22,6,Pink) 100%, (22,18,Dude) 100%, (22,20,Dude) 100%

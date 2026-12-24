@@ -9,9 +9,8 @@ Ask your agent "what needs human input?" to get this list.
 - **Commit and push** everything in the working tree. Agents may not commit or push.
   E6 seed 2 is done, so `results/logs/e6_queue.log` and `results/data/e6_results.csv` can go in too.
   E1 seed 2 is done too, so `results/logs/e1_seed2_queue.log` and `results/data/course_s2_*.csv` (copied from `runs/`) can go in.
-  Aya's 20-page report version (24 Dec): `report/sections/`, `report/tables/`, `report/report_draft.md`,
-  `tools/build_report.py`, `tools/report_pdf.py` (new), `requirements.txt` and `README.md`. Mohamed waits for this push
-  before he edits `report/sections/` again.
+  New on 24 Dec: the report PDF (`report/report_draft.pdf`) and the gem counts (`tools/count_gems.py`,
+  `results/data/t15/gems.txt`).
 - **Put the physics networks in the GitHub release** (`checkpoints/` and `runs/` are not in git): the
   laptop's `checkpoints/phys_*` and `runs/phys_*`, also in `physics_results_for_training_PC.zip` on its Desktop.
 - **Review the E4 section** (Mohamed): `report/sections/E4_draft.md`, its table and figure, and the E4

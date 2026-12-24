@@ -481,7 +481,8 @@ methods use and get stuck away from their doors (seen in 64 sampled games of see
 
 <!-- About 0.75 page plus two figures. Owner: Aya. Cut on 20 Dec (agent); the longer version is in git
      history. Figures: report/figures/t15_01.png (H1), t15_02.png (H2). Table: report/tables/T15_behaviour.md.
-     Made by `python tools/record_games.py` and `python tools/t15_heatmaps.py`.
+     Made by `python tools/record_games.py` and `python tools/t15_heatmaps.py`. Gems: results/data/t15/gems.txt
+     from `python tools/count_gems.py`.
      24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
 
 ### 7.5 Behaviour of the trained agents
