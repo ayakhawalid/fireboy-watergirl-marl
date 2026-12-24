@@ -297,8 +297,8 @@ lessons in both seeds, with the fewest extra tries (4 and 2, against 7 and 7 for
 shared PPO).
 
 **Learning curves.** On both main levels, the win rate from the real start stays near zero for most of the
-training and then rises quickly, once the reverse curriculum has moved the training starts back to the real
-start (Figure 2).
+training and then rises quickly, before the training starts reach the real start: the course lets the
+level's pieces teach the start and the curriculum the end (Figure 2).
 
 **Final performance.** All six final agents win both main levels: 89–100% of the sampled test games, and
 the greedy game. Which method won most changed with the seed. In seed 1, shared PPO and IPPO won 100% on
