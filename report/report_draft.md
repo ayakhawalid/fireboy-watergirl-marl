@@ -215,7 +215,7 @@ of level 2 (lessons 47–50) before level 2 itself (lesson 51).
 
 - **Passing:** at least 90% wins from the real start, both with sampled actions (each move drawn from the
   policy) and with greedy actions (always the most likely move), in games at most twice as long as the
-  solver's route. A failed lesson gets up to 3 tries, each with 1.5 times the steps.
+  solver's route. A failed lesson gets up to 2 more tries, with 1.5 and 2 times the steps.
 - **Rehearsal:** half of the training games are earlier lessons. Without it, an agent that had just learned
   to walk on flat ground stopped jumping.
 - **Recheck and repair:** after each lesson, every earlier lesson is tested again (64 games); a forgotten

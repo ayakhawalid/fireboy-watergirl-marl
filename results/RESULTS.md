@@ -36,7 +36,7 @@ To watch an agent live: `python tools/showcase.py checkpoints/FINAL_c_mappo/late
   solver's route); **every test starts from the real start**.
 - **Rules:**
   - A lesson passes at ≥ 90% wins (sampled and greedy) and ≤ 2× the shortest route.
-  - Up to 3 tries per lesson, each with 1.5× the steps.
+  - Up to 3 tries per lesson, with 1×, 1.5× and 2× the steps.
   - After each lesson, all earlier lessons are rechecked (64 games, 90% rule).
   - Broken lessons get repair runs (3,000,000 steps each, up to 3 rounds), then a consolidation run.
   - A lesson that fails 3 tries is skipped ("going on without it"); a lesson still broken after
