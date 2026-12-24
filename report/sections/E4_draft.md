@@ -9,7 +9,7 @@
 
 **Setup.** E4 asks how much harder the physics version is than the grid version of the same levels. The three
 grid networks after the course (E1, seed 1) play the physics version unchanged.
-We test them, then train them further there with E1's PPO settings on a laptop
+We test them, then train them further there with E1's PPO settings, but smaller batches (64 games × 64 steps per update, minibatch 1,024), on a laptop
 CPU (172–275 steps per second on level 1 and its first piece, 411–447 on the walk and elevator lessons). The physics version has none of the course's help: no reverse curriculum,
 rehearsal, random starts or exploration bonus; the rewards are the course's level-1 rewards. Table 11 and
 Figure 9 give the results.
