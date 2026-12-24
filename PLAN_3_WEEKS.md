@@ -23,7 +23,7 @@ Everyone works with an AI agent.
 | **Tue 22 Dec** | Review your own sections: problem formulation, training course, E3, reproducibility | Review E1, E2, E6, behaviour, discussion; write the conclusion | – | Every section reviewed by its owner |
 | **Wed 23 Dec** | Put the sections into one document; check every number against the CSV files | Edit the whole report: same terms everywhere, no repeats | – | **Full draft**, sent to everyone |
 | **Thu 24 Dec** | E4 section or second E1 seed into the report (from the GPU queue); GitHub release with the networks and `runs.zip` | ✅ Last edit with Mohamed's results (both E1 seeds and E4; the text fits 20 pages); ✅ the main results for the slides: the slides are updated in `slides/slides_draft.pptx` (what changed and what is still open: `slides/slide_changes_24_dec.md`) | – | Report text final except small fixes |
-| **Fri 25 Dec** | Help with the slides and the demo clips | **Slides with Boshra in a Zoom meeting** (T19) | **Boshra:** slides (T19), together with Aya in a Zoom meeting: work on `slides/slides_draft.pptx` (updated 24 Dec with both E1 seeds, E6 and E4), not on older copies; the open points are at the end of `slides/slide_changes_24_dec.md`; one person edits and pushes the .pptx at a time. Review related work, methods, limitations. **Firas:** final figures and captions (T18); follow the README on a fresh copy of the repository (T31) | Slides done. **Rehearsal in the evening, everyone (T21)** |
+| **Fri 25 Dec** | **Fact-check the whole report on his PC (T33, see below)**; help with the slides and the demo clips | **Slides with Boshra in a Zoom meeting** (T19) | **Boshra:** slides (T19), together with Aya in a Zoom meeting: work on `slides/slides_draft.pptx` (updated 24 Dec with both E1 seeds, E6 and E4), not on older copies; the open points are at the end of `slides/slide_changes_24_dec.md`; one person edits and pushes the .pptx at a time. Review related work, methods, limitations. **Firas:** final figures and captions (T18); follow the README on a fresh copy of the repository (T31) | Slides done. **Rehearsal in the evening, everyone (T21)** |
 | **Sat 26 Dec** | Final check: tests pass, numbers match, PDF and page count (T22) | Last read of the PDF | **Boshra:** fixes from the rehearsal. **Firas:** fixes from the README test | Repository sorted and clean (T32, see the end of this plan). **Submitted** |
 
 ---
@@ -60,6 +60,38 @@ About 8,000 words of text plus figures and tables = 20 pages. Every draft is in 
 | E4 (physics) | Mohamed | 400 | draft by an agent (24 Dec); table and figure: `python tools/e4_report.py` |
 | Discussion and conclusion | Aya | 800 | discussion drafted; conclusion Tue 22 Dec |
 | Limitations, reproducibility | Boshra, Mohamed | 650 | drafts, cut |
+
+---
+
+## Fact-check the report on Mohamed's PC (T33)
+
+On 24 Dec, Aya's reading found several sentences that did not match the code or the data. They are fixed, but
+there may be more. Mohamed's PC has all the runs, networks and logs, and the faster GPU, so he checks the whole
+report there on Fri 25 Dec, before the final check (T22).
+
+Found on 24 Dec (all fixed):
+
+- "Up to 3 tries, each with 1.5 times the steps": the tries get 1, 1.5 and 2 times the steps
+  (`lesson()` in `tools/course.py`).
+- "E4 trains with E1's PPO settings": E4 used 64 games × 64 steps per update and minibatches of 1,024
+  (`PHYS_DEFAULTS` in `train_physics.py`).
+- "The E1 curves rise once the reverse curriculum reaches the real start": in 5 of 6 runs they rise before it
+  does (`win_rate_full` and `curriculum` in `runs/c_*/log.csv`).
+- After E4 moved before E6, one figure reference kept its old number.
+
+How to check:
+
+- **Every number and every claim about how the code works:** go section by section through
+  `report/report_draft.pdf` and find each one's source: `results/data/`, `runs/*/log.csv`, `experiments/configs/`
+  or the code (`tools/course.py`, `marl/`, `fbwg/`, `train_physics.py`).
+- **Run again what makes the tables and figures**, and compare with the report: for example `python plot.py --e1`,
+  `python tools/e4_report.py`, `python tools/e6_report.py`, `python tools/count_gems.py`, and the final tests of
+  both E1 seeds (`python train.py --test checkpoints/FINAL_c_<algo>/latest.pt --level-file 01.txt --eval-games 256`,
+  also `02.txt` and the seed 2 networks). Table 12 (Section 10) lists the other commands.
+- **Fix wrong sentences in `report/sections/`** and keep the main text within 20 pages
+  (`python tools/build_report.py`, then `python tools/report_pdf.py`). Questions that need a person go to
+  `HUMAN_INPUT.md`.
+- **Pull first, and tell the team which sections you edit**, so nobody edits the same file.
 
 ---
 

@@ -2,7 +2,7 @@
      table and figure from `python tools/e6_report.py`. HUMAN REVIEW: agent-written.
      24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
 
-### 7.4 E6: a level that needs teamwork vs a level each hero can finish alone
+### 7.5 E6: a level that needs teamwork vs a level each hero can finish alone
 
 E6 asks whether a level that needs the two heroes to help each other is harder to learn than the same level
 when each hero can finish it alone. We compare the normal level 1, where a hero must stand on a button or
@@ -11,7 +11,7 @@ its door without help. Every run starts from the method's network after lesson 3
 use buttons but has never seen level 1 or its pieces. The rewards and the reverse curriculum are the
 course's, and no earlier lessons are mixed in.
 
-<p class="cap">Table 9. E6: test wins (256 games) for seed 1 / seed 2, after 20M steps.</p>
+<p class="cap">Table 10. E6: test wins (256 games) for seed 1 / seed 2, after 20M steps.</p>
 
 | | Shared PPO | IPPO | MAPPO |
 |---|---|---|---|
@@ -33,7 +33,7 @@ go. IPPO failed both versions with both seeds, so for IPPO we cannot separate th
 IPPO learning this level badly in general. On the solo level its heroes never pull the lever the other
 methods use and get stuck away from their doors (seen in 64 sampled games of seed 1).
 
-<figure class="w85"><img src="../figures/e6.png"><figcaption>Figure 6. E6: how far the reverse curriculum moved the start back from the door (100% = the real start).</figcaption></figure>
+<figure class="w85"><img src="../figures/e6.png"><figcaption>Figure 7. E6: how far the reverse curriculum moved the start back from the door (100% = the real start).</figcaption></figure>
 
 <!-- Notes kept from the earlier draft: -->
 <!-- CHECK: 2 seeds is still few; the 1-of-4 co-op success shows how much the seed matters. -->

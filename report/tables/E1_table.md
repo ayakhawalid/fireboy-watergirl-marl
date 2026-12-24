@@ -56,7 +56,7 @@ level 2 on its third try.
   from the real start, with no help.
 - The greedy game (D) is one fixed game per level, so it shows only that the agent's best-move route wins;
   the sampled test (C) gives the real win rates.
-- The behaviour recordings (Section 7.5) and the gem counts use the seed 1 networks.
+- The behaviour recordings (Section 7.6) and the gem counts use the seed 1 networks.
 
 Source: seed 1 `results/data/course_<method>_summary.csv` and `course_<method>_runs.csv`; seed 2
 `results/data/course_s2_<method>_summary.csv` and `course_s2_<method>_runs.csv`; the level 1 test results at

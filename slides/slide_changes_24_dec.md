@@ -29,7 +29,7 @@ The speaker notes are updated on slides 4, 7, 8, 9, 11, 13, 14 and 16.
 - **Slide 1:** the subtitle names the original game. The report never does; it says "a two-hero puzzle game".
 - **Slide 5:** "Every game trains it twice" may sound like two separate trainings. Clearer: "Every game step gives
   it two training examples, one from each hero's view".
-- **Order:** the slides go E1, E3, behaviour, E2, E6, E4. The report goes E1, E2, E3, E6, behaviour, E4.
+- **Order:** the slides go E1, E3, behaviour, E2, E6, E4. The report goes E1, E2, E3, E4, E6, behaviour.
 - **Slide 14:** the figure comes from the report, and its small text is hard to read on a screen. A bigger
   version could help (Firas, T18).
 - **Slide 15 (demo):** it has still pictures, not moving clips.

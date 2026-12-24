@@ -28,7 +28,7 @@ curriculum make it reachable early, and the course's pieces teach each half of t
 
 The agents also learned what the rewards ask for, not more: they finish rather than collect, leaving gems
 that lie away from their route, since a gem is worth less than the time it costs, and shared PPO and MAPPO
-found on their own that two of level 2's buttons are not needed (Section 7.5).
+found on their own that two of level 2's buttons are not needed (Section 7.6).
 
 E2 suggests that the course settings were too cautious: with a learning rate of 6·10⁻⁴ the test lesson was
 learned in every run, against 2 of 6. The course was trained before E2, so a higher learning rate might have

@@ -24,9 +24,9 @@ SECTIONS = [
     ("E1_draft.md", "Aya"),
     ("E2_draft.md", "Aya"),
     ("E3_draft.md", "Mohamed"),
+    ("E4_draft.md", "Mohamed"),
     ("E6_draft.md", "Aya"),
     ("behaviour_draft.md", "Aya"),
-    ("E4_draft.md", "Mohamed"),
     ("discussion_draft.md", "Aya"),
     ("limitations_draft.md", "Boshra"),
     ("conclusion_draft.md", "Aya"),  # next steps and the conclusion

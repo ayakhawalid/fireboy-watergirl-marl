@@ -4,11 +4,11 @@
      from `python tools/count_gems.py`.
      24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
 
-### 7.5 Behaviour of the trained agents
+### 7.6 Behaviour of the trained agents
 
 The win rates say whether the agents finish a level, not how. Each final network of seed 1 played 256 games
 of each main level from the real start (sampled actions), and we recorded both heroes' positions: where each hero
-spends its time and dies (Figures 7 and 8), and who stands on each button, for how long. A hero counts as
+spends its time and dies (Figures 8 and 9), and who stands on each button, for how long. A hero counts as
 using a button if it stands on it for at least 3 steps; running across one takes 1–2.
 
 **Level 1: fixed or shared roles.** Every method uses both buttons in almost every game, but the work is
@@ -23,7 +23,7 @@ steps per won game, against 175 for shared PPO).
 not needed, and that one button of the lower pair is enough, because both buttons of a pair move the same
 platform.
 
-<p class="cap">Table 10. Level 2: games in which no hero used a button.</p>
+<p class="cap">Table 11. Level 2: games in which no hero used a button.</p>
 
 <div class="keep" markdown="1">
 
@@ -46,13 +46,13 @@ MAPPO left level 2's two top gems in at least 92% of their won games. IPPO, whic
 collected Dude's top gem in all of its won games.
 
 **Deaths** are rare in these recordings: none for shared PPO, at most 3.5% of games for IPPO and MAPPO. On
-level 2, every death happens in the two green pools in the middle of the level (Figure 8).
+level 2, every death happens in the two green pools in the middle of the level (Figure 9).
 
 These counts show what the agents do, not why: from positions alone we cannot tell whether a hero waits on a
 button because it expects its partner to pass, or because standing there was part of a route that worked.
 
-<figure class="w80"><img src="../figures/t15_01.png"><figcaption>Figure 7. Level 1: share of all steps each hero
+<figure class="w80"><img src="../figures/t15_01.png"><figcaption>Figure 8. Level 1: share of all steps each hero
 spends on each tile (256 sampled games per method).</figcaption></figure>
 
-<figure class="w80"><img src="../figures/t15_02.png"><figcaption>Figure 8. Level 2: as Figure 7; crosses mark
+<figure class="w80"><img src="../figures/t15_02.png"><figcaption>Figure 9. Level 2: as Figure 8; crosses mark
 deaths.</figcaption></figure>

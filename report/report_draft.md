@@ -439,105 +439,6 @@ would probably be larger.
 
 <figure class="w60"><img src="figures/e3.png"><figcaption>Figure 5. E3: win rate from the real start for the four variants (3 seeds each).</figcaption></figure>
 
-<!-- Draft (plan task T12b), 2 seeds. Numbers from results/data/e6_results.csv and runs/e6_*/log.csv;
-     table and figure from `python tools/e6_report.py`. HUMAN REVIEW: agent-written.
-     24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
-
-### 7.4 E6: a level that needs teamwork vs a level each hero can finish alone
-
-E6 asks whether a level that needs the two heroes to help each other is harder to learn than the same level
-when each hero can finish it alone. We compare the normal level 1, where a hero must stand on a button or
-pull a lever so the other can pass, with a solo version made in the level editor, where each hero can reach
-its door without help. Every run starts from the method's network after lesson 37, which can walk, jump and
-use buttons but has never seen level 1 or its pieces. The rewards and the reverse curriculum are the
-course's, and no earlier lessons are mixed in.
-
-<p class="cap">Table 9. E6: test wins (256 games) for seed 1 / seed 2, after 20M steps.</p>
-
-| | Shared PPO | IPPO | MAPPO |
-|---|---|---|---|
-| Cooperative level 1 | 0% (92%) / **99.6%** (16.1M) | 0% (56%) / 0% (85%) | 0% (88%) / 0% (100%) |
-| Solo level 1 | **100%** (12.8M) / **100%** (3.4M) | 0% (88%) / 0% (94%) | **100%** (3.4M) / **100%** (2.8M) |
-
-<p class="tnote">In brackets: the steps until 90% wins or, for failed runs, how far the reverse curriculum
-had moved the start back (100% = the real start).</p>
-
-The cooperative level was learned by 1 run of 6: shared PPO with seed 2. MAPPO with seed 2 moved the start
-all the way back but still could not win from the real start. The solo level was learned by 4 runs of 6,
-both seeds of shared PPO and of MAPPO, which win all test games in 94–109 steps. In the course (E1), all
-three methods win cooperative level 1, because they first learn its pieces one at a time.
-
-For shared PPO and MAPPO, the need for teamwork makes the level much harder to learn from scratch: without
-it, all four runs learned the level in 3–13M steps; with it, one run of four learned it, and only after 16M
-steps. This supports the course design: cooperative levels are learned through smaller pieces, not in one
-go. IPPO failed both versions with both seeds, so for IPPO we cannot separate the effect of teamwork from
-IPPO learning this level badly in general. On the solo level its heroes never pull the lever the other
-methods use and get stuck away from their doors (seen in 64 sampled games of seed 1).
-
-<figure class="w85"><img src="figures/e6.png"><figcaption>Figure 6. E6: how far the reverse curriculum moved the start back from the door (100% = the real start).</figcaption></figure>
-
-<!-- Notes kept from the earlier draft: -->
-<!-- CHECK: 2 seeds is still few; the 1-of-4 co-op success shows how much the seed matters. -->
-
-<!-- About 0.75 page plus two figures. Owner: Aya. Cut on 20 Dec (agent); the longer version is in git
-     history. Figures: report/figures/t15_01.png (H1), t15_02.png (H2). Table: report/tables/T15_behaviour.md.
-     Made by `python tools/record_games.py` and `python tools/t15_heatmaps.py`. Gems: results/data/t15/gems.txt
-     from `python tools/count_gems.py`.
-     24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
-
-### 7.5 Behaviour of the trained agents
-
-The win rates say whether the agents finish a level, not how. Each final network of seed 1 played 256 games
-of each main level from the real start (sampled actions), and we recorded both heroes' positions: where each hero
-spends its time and dies (Figures 7 and 8), and who stands on each button, for how long. A hero counts as
-using a button if it stands on it for at least 3 steps; running across one takes 1–2.
-
-**Level 1: fixed or shared roles.** Every method uses both buttons in almost every game, but the work is
-split differently. **Shared PPO** has fixed roles: Pink takes the upper button and Dude the lower one in 100%
-of the games, so one network learned two different roles from the input that says which hero it controls.
-**IPPO**'s heroes both visit both buttons in most games (92–100%); usually one waits and the other passes
-over. **MAPPO** splits the roles between games (Pink takes the upper button in 67%, Dude in 33%), and its
-heroes wait longest (35–40 steps on the upper button, against 5–18), which explains its longer games (199
-steps per won game, against 175 for shared PPO).
-
-**Level 2: skipping buttons that are not needed.** Our solver shows that level 2's upper pair of buttons is
-not needed, and that one button of the lower pair is enough, because both buttons of a pair move the same
-platform.
-
-<p class="cap">Table 10. Level 2: games in which no hero used a button.</p>
-
-<div class="keep" markdown="1">
-
-| | Each upper button (not needed) | The lower pair |
-|---|---|---|
-| Shared PPO | 77% and 100% | 0% |
-| IPPO | 3% and 4% | 0% |
-| MAPPO | 54% and 93% | 0% |
-
-</div>
-
-Shared PPO and MAPPO learned to skip the upper buttons, which is one reason shared PPO's games are shortest
-(144 steps); MAPPO's stay long (190) because its heroes wait longer on the lower buttons (18–27 steps). IPPO
-still uses both upper buttons in almost every game, possibly a habit from earlier lessons where such buttons
-were needed.
-
-**Gems.** The agents also leave gems that lie away from their route. In a further 256 sampled games per
-level, Dude's gem in the top-left corner of level 1 was left in 764 of the 765 won games, and shared PPO and
-MAPPO left level 2's two top gems in at least 92% of their won games. IPPO, which uses the upper buttons,
-collected Dude's top gem in all of its won games.
-
-**Deaths** are rare in these recordings: none for shared PPO, at most 3.5% of games for IPPO and MAPPO. On
-level 2, every death happens in the two green pools in the middle of the level (Figure 8).
-
-These counts show what the agents do, not why: from positions alone we cannot tell whether a hero waits on a
-button because it expects its partner to pass, or because standing there was part of a route that worked.
-
-<figure class="w80"><img src="figures/t15_01.png"><figcaption>Figure 7. Level 1: share of all steps each hero
-spends on each tile (256 sampled games per method).</figcaption></figure>
-
-<figure class="w80"><img src="figures/t15_02.png"><figcaption>Figure 8. Level 2: as Figure 7; crosses mark
-deaths.</figcaption></figure>
-
 <!-- Draft (plan tasks T10, T16), written 24 Dec by an AI agent on the laptop that ran the physics training.
      Numbers from results/data/physics_results.csv, physics_lesson_tests.csv and physics_curves/; table and
      figure from `python tools/e4_report.py`. HUMAN REVIEW: agent-written; owner Mohamed.
@@ -545,30 +446,30 @@ deaths.</figcaption></figure>
      use the laptop's spare time: the team decides whether they stay (HUMAN_INPUT.md).
      24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
 
-### 7.6 E4: the physics version vs the grid version
+### 7.4 E4: the physics version vs the grid version
 
 **Setup.** E4 asks how much harder the physics version is than the grid version of the same levels. The three
 grid networks after the course (E1, seed 1) play the physics version unchanged.
 We test them, then train them further there with E1's PPO settings, but smaller batches (64 games × 64 steps per update, minibatch 1,024), on a laptop
 CPU (172–275 steps per second on level 1 and its first piece, 411–447 on the walk and elevator lessons). The physics version has none of the course's help: no reverse curriculum,
-rehearsal, random starts or exploration bonus; the rewards are the course's level-1 rewards. Table 11 and
-Figure 9 give the results.
+rehearsal, random starts or exploration bonus; the rewards are the course's level-1 rewards. Table 9 and
+Figure 6 give the results.
+
+<figure><img src="figures/e4.png"><figcaption>Figure 6. E4: (a) the grid networks on 12 lessons of the physics
+version, with no physics training (64 sampled games per lesson; circles: the same network on the grid);
+(b) win rate from the real start while training on the physics version.</figcaption></figure>
 
 - **Level 1 does not carry over, and physics training does not fix it.** All three networks win 0% of level
   1 (with sampled actions they die in 98–100% of the games), and still 0% after 10M physics steps, now with
   no deaths: each collects the same two gems and waits until the 500-step limit.
 
-<figure><img src="figures/e4.png"><figcaption>Figure 9. E4: (a) the grid networks on 12 lessons of the physics
-version, with no physics training (64 sampled games per lesson; circles: the same network on the grid);
-(b) win rate from the real start while training on the physics version.</figcaption></figure>
-
-- **Skills carry over unevenly** (Figure 9a). Walking, jumping and gems carry over completely; levers, boxes,
+- **Skills carry over unevenly** (Figure 6a). Walking, jumping and gems carry over completely; levers, boxes,
   buttons and fires partly; holes mostly fail and elevators fail completely (0% against 100% on the grid).
-- **Single lessons are relearned quickly** (Figure 9b). On the first piece of level 1, all three methods
+- **Single lessons are relearned quickly** (Figure 6b). On the first piece of level 1, all three methods
   reach 90% wins after 25,000–29,000 steps and win every test game; shared PPO relearns the elevator in
   45,000 steps.
 
-<p class="cap">Table 11. E4: wins in 128 test games from the real start (sampled = greedy in every run).</p>
+<p class="cap">Table 9. E4: wins in 128 test games from the real start (sampled = greedy in every run).</p>
 
 <div class="keep" markdown="1">
 
@@ -592,6 +493,105 @@ above all the reverse curriculum, as what the physics version would need; it doe
 <!-- Notes kept from the earlier draft: -->
 <!-- CHECK: the 25k steps are not comparable with E3's 2.2M: these networks already knew the lessons on the grid,
      E3's network had never seen piece 1. One seed per run. -->
+
+<!-- Draft (plan task T12b), 2 seeds. Numbers from results/data/e6_results.csv and runs/e6_*/log.csv;
+     table and figure from `python tools/e6_report.py`. HUMAN REVIEW: agent-written.
+     24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
+
+### 7.5 E6: a level that needs teamwork vs a level each hero can finish alone
+
+E6 asks whether a level that needs the two heroes to help each other is harder to learn than the same level
+when each hero can finish it alone. We compare the normal level 1, where a hero must stand on a button or
+pull a lever so the other can pass, with a solo version made in the level editor, where each hero can reach
+its door without help. Every run starts from the method's network after lesson 37, which can walk, jump and
+use buttons but has never seen level 1 or its pieces. The rewards and the reverse curriculum are the
+course's, and no earlier lessons are mixed in.
+
+<p class="cap">Table 10. E6: test wins (256 games) for seed 1 / seed 2, after 20M steps.</p>
+
+| | Shared PPO | IPPO | MAPPO |
+|---|---|---|---|
+| Cooperative level 1 | 0% (92%) / **99.6%** (16.1M) | 0% (56%) / 0% (85%) | 0% (88%) / 0% (100%) |
+| Solo level 1 | **100%** (12.8M) / **100%** (3.4M) | 0% (88%) / 0% (94%) | **100%** (3.4M) / **100%** (2.8M) |
+
+<p class="tnote">In brackets: the steps until 90% wins or, for failed runs, how far the reverse curriculum
+had moved the start back (100% = the real start).</p>
+
+The cooperative level was learned by 1 run of 6: shared PPO with seed 2. MAPPO with seed 2 moved the start
+all the way back but still could not win from the real start. The solo level was learned by 4 runs of 6,
+both seeds of shared PPO and of MAPPO, which win all test games in 94–109 steps. In the course (E1), all
+three methods win cooperative level 1, because they first learn its pieces one at a time.
+
+For shared PPO and MAPPO, the need for teamwork makes the level much harder to learn from scratch: without
+it, all four runs learned the level in 3–13M steps; with it, one run of four learned it, and only after 16M
+steps. This supports the course design: cooperative levels are learned through smaller pieces, not in one
+go. IPPO failed both versions with both seeds, so for IPPO we cannot separate the effect of teamwork from
+IPPO learning this level badly in general. On the solo level its heroes never pull the lever the other
+methods use and get stuck away from their doors (seen in 64 sampled games of seed 1).
+
+<figure class="w85"><img src="figures/e6.png"><figcaption>Figure 7. E6: how far the reverse curriculum moved the start back from the door (100% = the real start).</figcaption></figure>
+
+<!-- Notes kept from the earlier draft: -->
+<!-- CHECK: 2 seeds is still few; the 1-of-4 co-op success shows how much the seed matters. -->
+
+<!-- About 0.75 page plus two figures. Owner: Aya. Cut on 20 Dec (agent); the longer version is in git
+     history. Figures: report/figures/t15_01.png (H1), t15_02.png (H2). Table: report/tables/T15_behaviour.md.
+     Made by `python tools/record_games.py` and `python tools/t15_heatmaps.py`. Gems: results/data/t15/gems.txt
+     from `python tools/count_gems.py`.
+     24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
+
+### 7.6 Behaviour of the trained agents
+
+The win rates say whether the agents finish a level, not how. Each final network of seed 1 played 256 games
+of each main level from the real start (sampled actions), and we recorded both heroes' positions: where each hero
+spends its time and dies (Figures 8 and 9), and who stands on each button, for how long. A hero counts as
+using a button if it stands on it for at least 3 steps; running across one takes 1–2.
+
+**Level 1: fixed or shared roles.** Every method uses both buttons in almost every game, but the work is
+split differently. **Shared PPO** has fixed roles: Pink takes the upper button and Dude the lower one in 100%
+of the games, so one network learned two different roles from the input that says which hero it controls.
+**IPPO**'s heroes both visit both buttons in most games (92–100%); usually one waits and the other passes
+over. **MAPPO** splits the roles between games (Pink takes the upper button in 67%, Dude in 33%), and its
+heroes wait longest (35–40 steps on the upper button, against 5–18), which explains its longer games (199
+steps per won game, against 175 for shared PPO).
+
+**Level 2: skipping buttons that are not needed.** Our solver shows that level 2's upper pair of buttons is
+not needed, and that one button of the lower pair is enough, because both buttons of a pair move the same
+platform.
+
+<p class="cap">Table 11. Level 2: games in which no hero used a button.</p>
+
+<div class="keep" markdown="1">
+
+| | Each upper button (not needed) | The lower pair |
+|---|---|---|
+| Shared PPO | 77% and 100% | 0% |
+| IPPO | 3% and 4% | 0% |
+| MAPPO | 54% and 93% | 0% |
+
+</div>
+
+Shared PPO and MAPPO learned to skip the upper buttons, which is one reason shared PPO's games are shortest
+(144 steps); MAPPO's stay long (190) because its heroes wait longer on the lower buttons (18–27 steps). IPPO
+still uses both upper buttons in almost every game, possibly a habit from earlier lessons where such buttons
+were needed.
+
+**Gems.** The agents also leave gems that lie away from their route. In a further 256 sampled games per
+level, Dude's gem in the top-left corner of level 1 was left in 764 of the 765 won games, and shared PPO and
+MAPPO left level 2's two top gems in at least 92% of their won games. IPPO, which uses the upper buttons,
+collected Dude's top gem in all of its won games.
+
+**Deaths** are rare in these recordings: none for shared PPO, at most 3.5% of games for IPPO and MAPPO. On
+level 2, every death happens in the two green pools in the middle of the level (Figure 9).
+
+These counts show what the agents do, not why: from positions alone we cannot tell whether a hero waits on a
+button because it expects its partner to pass, or because standing there was part of a route that worked.
+
+<figure class="w80"><img src="figures/t15_01.png"><figcaption>Figure 8. Level 1: share of all steps each hero
+spends on each tile (256 sampled games per method).</figcaption></figure>
+
+<figure class="w80"><img src="figures/t15_02.png"><figcaption>Figure 9. Level 2: as Figure 8; crosses mark
+deaths.</figcaption></figure>
 
 <!-- About 1 page. Owner: Aya. First draft by an AI agent on 20 Dec, cut the same day; NEEDS HUMAN REVIEW.
      "Grid and physics" filled from E4 on 24 Dec (agent). Next steps and the conclusion are in conclusion_draft.md.
@@ -623,7 +623,7 @@ curriculum make it reachable early, and the course's pieces teach each half of t
 
 The agents also learned what the rewards ask for, not more: they finish rather than collect, leaving gems
 that lie away from their route, since a gem is worth less than the time it costs, and shared PPO and MAPPO
-found on their own that two of level 2's buttons are not needed (Section 7.5).
+found on their own that two of level 2's buttons are not needed (Section 7.6).
 
 E2 suggests that the course settings were too cautious: with a learning rate of 6·10⁻⁴ the test lesson was
 learned in every run, against 2 of 6. The course was trained before E2, so a higher learning rate might have
