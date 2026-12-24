@@ -24,7 +24,7 @@ Everyone works with an AI agent.
 | **Wed 23 Dec** | Put the sections into one document; check every number against the CSV files | Edit the whole report: same terms everywhere, no repeats | – | **Full draft**, sent to everyone |
 | **Thu 24 Dec** | E4 section or second E1 seed into the report (from the GPU queue); GitHub release with the networks and `runs.zip` | ✅ Last edit with Mohamed's results (both E1 seeds and E4; the text fits 20 pages); ✅ the main results for the slides: the slides are updated in `slides/slides_draft.pptx` (what changed and what is still open: `slides/slide_changes_24_dec.md`) | – | Report text final except small fixes |
 | **Fri 25 Dec** | Help with the slides and the demo clips | **Slides with Boshra in a Zoom meeting** (T19) | **Boshra:** slides (T19), together with Aya in a Zoom meeting: work on `slides/slides_draft.pptx` (updated 24 Dec with both E1 seeds, E6 and E4), not on older copies; the open points are at the end of `slides/slide_changes_24_dec.md`; one person edits and pushes the .pptx at a time. Review related work, methods, limitations. **Firas:** final figures and captions (T18); follow the README on a fresh copy of the repository (T31) | Slides done. **Rehearsal in the evening, everyone (T21)** |
-| **Sat 26 Dec** | Final check: tests pass, numbers match, PDF and page count (T22) | Last read of the PDF | **Boshra:** fixes from the rehearsal. **Firas:** fixes from the README test | **Submitted** |
+| **Sat 26 Dec** | Final check: tests pass, numbers match, PDF and page count (T22) | Last read of the PDF | **Boshra:** fixes from the rehearsal. **Firas:** fixes from the README test | Repository sorted and clean (T32, see the end of this plan). **Submitted** |
 
 ---
 
@@ -60,6 +60,26 @@ About 8,000 words of text plus figures and tables = 20 pages. Every draft is in 
 | E4 (physics) | Mohamed | 400 | draft by an agent (24 Dec); table and figure: `python tools/e4_report.py` |
 | Discussion and conclusion | Aya | 800 | discussion drafted; conclusion Tue 22 Dec |
 | Limitations, reproducibility | Boshra, Mohamed | 650 | drafts, cut |
+
+---
+
+## Last task: sort and clean the repository (T32)
+
+The repository has many files and folders scattered around. Do this before the final check (T22), because moving
+files can break the README commands, the tests and the report build. Who does it: to decide.
+
+- **The root folder** has 20 files. Keep there only what a reader needs first: `README.md`, the requirements, the
+  programs people run (`play.py`, `play_grid.py`, `play_windows.bat`, `edit.py`, `train.py`, `train_physics.py`,
+  `plot.py`), `CLAUDE.md`, `.gitignore` and the licence. Move the team's planning files (`PROJECT_PLAN.md`,
+  `PLAN_3_WEEKS.md`, `HANDOFF.md`, `HUMAN_INPUT.md`, `PHYSICS_LAPTOP.md`, `December_Plan.pdf`, `final_project.pdf`)
+  into one folder, for example `docs/`.
+- **`tools/`** has 31 files. Keep the tools the README and the report use; delete one-off scripts and logs that
+  nobody needs (for example `tools/autopilot2.log`), or move them to `tools/old/`.
+- **Before moving or deleting a file**, search for its name (`git grep -n <name>`) and update every place that
+  uses it: the README, `CLAUDE.md`, `.claude/` (settings and hook), `tools/build_report.py`, the report sections.
+- **Use `git mv`** to move files, so git keeps their history.
+- **After the clean-up**, run `python tests/test_world.py`, `python tests/test_grid.py`,
+  `python tools/build_report.py`, `python tools/report_pdf.py` and the README's first commands. Then commit.
 
 ---
 
