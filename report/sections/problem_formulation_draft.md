@@ -55,7 +55,7 @@ levels and graphics: smooth movement in pixels, gravity, jump arcs, 200 ticks pe
 port tick by tick against the Java game. Its RL wrapper (`fbwg/physenv.py`) gives the agents the same
 actions and observations as the grid version, with one action held for 25 ticks, so grid-trained networks
 run on it unchanged. It runs about 260 steps per second on the CPU, about 12 times slower than the grid
-version on the GPU. [E4: what training on it showed.]
+version on the GPU. E4 tests the grid networks on it and trains them further.
 
 **Grid version.** All results except E4 use a grid version of the same game. A hero fills one tile, and
 one step is the time a hero needs to walk one tile in the physics version (25 ticks), so 500 steps are

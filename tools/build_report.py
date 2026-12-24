@@ -31,7 +31,7 @@ SECTIONS = [
     ("limitations_draft.md", "Boshra"),
     ("reproducibility_draft.md", "Mohamed"),
 ]
-TABLES = {"setup": "setup_table.md", "E1_draft.md": "E1_table.md", "E6_draft.md": "E6_table.md"}
+TABLES = {"setup": "setup_table.md", "E1_draft.md": "E1_table.md", "E6_draft.md": "E6_table.md", "E4_draft.md": "E4_table.md"}
 
 
 def main() -> None:

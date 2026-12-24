@@ -21,6 +21,7 @@ game"; cite it if so) --> Results on other levels may differ, and level 2 can be
 buttons, so it tests cooperation less than its layout suggests.
 
 **A simple world.** The grid version has discrete moves, full observations and no noise. The physics version
-is closer to a real game [E4], but real robots face partial observations, noisy sensors and delays.
+is closer to a real game, and E4 shows it is clearly harder (0% on level 1), but real robots face partial
+observations, noisy sensors and delays. The physics runs in E4 use one seed each.
 
 **Measures of cooperation.** The behaviour analysis shows what the agents do, not why.

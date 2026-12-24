@@ -1,8 +1,7 @@
 # Discussion (DRAFT)
 
 <!-- About 1 page. Owner: Aya. First draft by an AI agent on 20 Dec, cut the same day; NEEDS HUMAN REVIEW.
-     Open: [E4] waits for
-     the physics results; the conclusion is written on Tue 22 Dec. -->
+     "Grid and physics" filled from E4 on 24 Dec (agent). Open: the conclusion (Aya). -->
 
 ## Which method works best?
 
@@ -42,15 +41,17 @@ E2 suggests that the course settings were too cautious: with a learning rate of 
 learned in every run, against 2 of 6. The course was trained before E2, so a higher learning rate might have
 shortened it for all methods and changed the ranking in E1.
 
-**Grid and physics.** [E4. So far: the physics wrapper runs grid networks unchanged at about 260 steps per
-second on the CPU, about 12 times slower than the grid on the GPU; a random agent won 0 of 1,000 games of
-level 1.]
+**Grid and physics.** The grid version made the experiments possible, and E4 shows what it leaves out. The grid
+networks run on the physics version unchanged and keep their simplest skills, but lose the precise ones
+(holes, elevators), and win 0% of level 1 even after 10M steps of physics training. Single lessons, in
+contrast, are relearned in under 50,000 steps. So the grid results are a first step: a physics agent would
+probably need the same course, with a reverse curriculum built for the physics version.
 
 ## What we would do next
 
 More seeds for E1 and E6; retraining the course with the E2 settings; training with less help, to see which
-method needs the least; levels where no part of the cooperation can be skipped; and training on the physics
-version, or moving the grid agents to it (E4).
+method needs the least; levels where no part of the cooperation can be skipped; and the training course on the physics
+version, with its own reverse curriculum (E4).
 
 ## Conclusion
 

@@ -9,10 +9,12 @@ Ask your agent "what needs human input?" to get this list.
 - **Commit and push** everything in the working tree. Agents may not commit or push.
   E6 seed 2 is done, so `results/logs/e6_queue.log` and `results/data/e6_results.csv` can go in too.
   E1 seed 2 is done too, so `results/logs/e1_seed2_queue.log` and `results/data/course_s2_*.csv` (copied from `runs/`) can go in.
-- **Start the physics training on the laptop** (steps in `PHYSICS_LAPTOP.md`): commit and push
-  `train_physics.py`, `tools/physics_queue.py` and `PHYSICS_LAPTOP.md` first, copy
-  `physics_laptop_checkpoints.zip` from this PC's Desktop to the laptop, then start the queue. Bring the
-  results back by Thu 24 Dec noon.
+- **Put the physics networks in the GitHub release** (`checkpoints/` and `runs/` are not in git): the
+  laptop's `checkpoints/phys_*` and `runs/phys_*`, also in `physics_results_for_training_PC.zip` on its Desktop.
+- **Review the E4 section** (Mohamed): `report/sections/E4_draft.md`, its table and figure, and the E4
+  sentences an agent put into the overview, problem formulation, discussion and limitations on 24 Dec. It
+  uses the laptop's extra runs (plan row 2b: the lesson tests and the runs on piece 1 of level 1 and the
+  elevator), which an agent added on 22 Dec; keep them or cut them. Answer its `CHECK` note.
 - **Review the report sections an agent wrote** (`report/sections/`): overview, E2, E6, behaviour,
   discussion, limitations, reproducibility, and the cuts made on 20 Dec. Check the numbers against the
   tables and rewrite in your own words where needed; the report is graded as the team's work.

@@ -1,7 +1,7 @@
 # Overview (DRAFT)
 
 <!-- About 0.75 page. Owners: Aya + Mohamed. Cut on 20 Dec (agent); the longer version is in git history.
-     [E4] waits for that experiment. -->
+     Physics bullet added on 24 Dec from E4 (agent). -->
 
 Two heroes must reach their own doors in a puzzle level. Each hero dies in the other's pools, and some
 paths open only while the other hero stands on a button. Both are rewarded only when both are at their
@@ -27,4 +27,5 @@ curriculum: training games start near the doors, along our solver's route, and t
 - **E6:** a cooperative level was much harder to learn from scratch than a solo version of the same level.
 - **Behaviour:** shared PPO learned fixed roles; shared PPO and MAPPO learned to skip buttons that are not
   needed.
-- **Physics:** [E4].
+- **Physics:** the grid networks carry simple skills (walking, jumping) over to the physics version and relearn
+  single lessons in under 50,000 steps, but win 0% of level 1, also after 10M steps of physics training.

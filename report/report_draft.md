@@ -5,7 +5,7 @@
 # Overview (DRAFT)
 
 <!-- About 0.75 page. Owners: Aya + Mohamed. Cut on 20 Dec (agent); the longer version is in git history.
-     [E4] waits for that experiment. -->
+     Physics bullet added on 24 Dec from E4 (agent). -->
 
 Two heroes must reach their own doors in a puzzle level. Each hero dies in the other's pools, and some
 paths open only while the other hero stands on a button. Both are rewarded only when both are at their
@@ -31,7 +31,8 @@ curriculum: training games start near the doors, along our solver's route, and t
 - **E6:** a cooperative level was much harder to learn from scratch than a solo version of the same level.
 - **Behaviour:** shared PPO learned fixed roles; shared PPO and MAPPO learned to skip buttons that are not
   needed.
-- **Physics:** [E4].
+- **Physics:** the grid networks carry simple skills (walking, jumping) over to the physics version and relearn
+  single lessons in under 50,000 steps, but win 0% of level 1, also after 10M steps of physics training.
 
 # Real-world relevance and related work (DRAFT)
 
@@ -150,7 +151,7 @@ levels and graphics: smooth movement in pixels, gravity, jump arcs, 200 ticks pe
 port tick by tick against the Java game. Its RL wrapper (`fbwg/physenv.py`) gives the agents the same
 actions and observations as the grid version, with one action held for 25 ticks, so grid-trained networks
 run on it unchanged. It runs about 260 steps per second on the CPU, about 12 times slower than the grid
-version on the GPU. [E4: what training on it showed.]
+version on the GPU. E4 tests the grid networks on it and trains them further.
 
 **Grid version.** All results except E4 use a grid version of the same game. A hero fills one tile, and
 one step is the time a hero needs to walk one tile in the physics version (25 ticks), so 500 steps are
@@ -573,13 +574,63 @@ happens in the two green goo pools in the middle of the level (Figure H2).
 These counts show what the agents do, not why: from positions alone we cannot tell whether a hero waits on a
 button because it expects its partner to pass, or because standing there was part of a route that worked.
 
-## [missing: E4, owner Mohamed]
+## E4: the physics version vs the grid version
+
+<!-- Draft (plan tasks T10, T16), written 24 Dec by an AI agent on the laptop that ran the physics training.
+     Numbers from results/data/physics_results.csv, physics_lesson_tests.csv and physics_curves/; table and
+     figure from `python tools/e4_report.py`. HUMAN REVIEW: agent-written; owner Mohamed.
+     The lesson tests and the runs on "piece 1" and the elevator (plan row 2b) were added by the agent to
+     use the laptop's spare time: the team decides whether they stay (HUMAN_INPUT.md). -->
+
+**Question.** How much harder is the physics version than the grid version of the same levels?
+
+**Setup.** The three grid networks after the course (E1) play the physics version unchanged (same observations
+and actions). We test them, then train them further there with E1's PPO settings on a laptop CPU (180–270
+steps per second). The physics version has none of the course's help: no reverse curriculum, rehearsal,
+random starts or exploration bonus; the rewards are the course's level-1 rewards. Tests use 128 games from the
+real start (64 per lesson in the lesson tests).
+
+**Results.**
+
+The full results are in the E4 table (`report/tables/E4_table.md`, placed after this section).
+
+![E4](../figures/e4.png)
+
+- **Level 1 does not carry over, and physics training does not fix it.** All three networks win 0% of level 1
+  (with sampled actions they die in 98–100% of the games), and still 0% after 10M physics steps, now with no
+  deaths: each collects the same two gems and waits until the 500-step limit.
+- **Skills carry over unevenly** (figure, left). Walking, jumping and gems carry over completely; levers,
+  boxes, buttons and fires partly; holes mostly fail and elevators fail completely (0% against 100% on the grid).
+- **Single lessons are relearned quickly** (figure, right). On the first piece of level 1, all three methods
+  reach 90% wins after 25,000–29,000 steps and win every test game; shared PPO relearns the elevator in
+  45,000 steps. Each run on piece 1 collapsed once briefly (0.5–1M steps) and recovered.
+- **Training from scratch works:** shared PPO learns the walking lesson to 100% in 2M steps.
+
+**What this shows.** The grid skills are close to what the physics version needs, but not exact: one lesson at
+a time, physics training closes the gap in tens of thousands of steps. On the whole of level 1 the networks
+never see the win reward, and PPO settles on the safe "collect two gems and wait" behaviour. Our likely
+explanation is that small errors add up along the long route, so a game almost never gets far enough to be
+won. Training directly on level 1 failed on the grid too (training course), so this points to the course's
+tools, above all the reverse curriculum, as what the physics version would need; it does not have them yet.
+<!-- CHECK: the 25k steps are not comparable with E3's 2.2M: these networks already knew the lessons on the grid,
+     E3's network had never seen piece 1. One seed per run. -->
+
+**Physics runs.** Test wins in 128 games from the real start (sampled / greedy actions).
+
+| Run | Level | Physics training | Shared PPO | IPPO | MAPPO |
+|---|---|---|---|---|---|
+| Grid network, no physics training | level 1 | none | 0% / 0% | 0% / 0% | 0% / 0% |
+| Grid network, trained further | level 1 | 10M steps | 0% / 0% | 0% / 0% | 0% / 0% |
+| Grid network, trained further | level 1, piece 1 | 3.5M steps | 100% / 100% | 100% / 100% | 100% / 100% |
+| Grid network, trained further | elevator lesson | 3M steps | 100% / 100% | – | – |
+| From scratch | walk lesson | 2M steps | 100% / 100% | – | – |
+
+Steps to 90% wins (real start, average of 5 updates, as in E3): level 1, piece 1: Shared PPO 25k, IPPO 29k, MAPPO 29k; elevator (shared PPO): 45k. Deaths after training: 0% in every run. On level 1 every trained network collects the same two gems and then waits until the 500-step limit. All lesson numbers behind figure (a): `report/tables/E4_lessons_table.md`.
 
 # Discussion (DRAFT)
 
 <!-- About 1 page. Owner: Aya. First draft by an AI agent on 20 Dec, cut the same day; NEEDS HUMAN REVIEW.
-     Open: [E4] waits for
-     the physics results; the conclusion is written on Tue 22 Dec. -->
+     "Grid and physics" filled from E4 on 24 Dec (agent). Open: the conclusion (Aya). -->
 
 ## Which method works best?
 
@@ -619,15 +670,17 @@ E2 suggests that the course settings were too cautious: with a learning rate of 
 learned in every run, against 2 of 6. The course was trained before E2, so a higher learning rate might have
 shortened it for all methods and changed the ranking in E1.
 
-**Grid and physics.** [E4. So far: the physics wrapper runs grid networks unchanged at about 260 steps per
-second on the CPU, about 12 times slower than the grid on the GPU; a random agent won 0 of 1,000 games of
-level 1.]
+**Grid and physics.** The grid version made the experiments possible, and E4 shows what it leaves out. The grid
+networks run on the physics version unchanged and keep their simplest skills, but lose the precise ones
+(holes, elevators), and win 0% of level 1 even after 10M steps of physics training. Single lessons, in
+contrast, are relearned in under 50,000 steps. So the grid results are a first step: a physics agent would
+probably need the same course, with a reverse curriculum built for the physics version.
 
 ## What we would do next
 
 More seeds for E1 and E6; retraining the course with the E2 settings; training with less help, to see which
-method needs the least; levels where no part of the cooperation can be skipped; and training on the physics
-version, or moving the grid agents to it (E4).
+method needs the least; levels where no part of the cooperation can be skipped; and the training course on the physics
+version, with its own reverse curriculum (E4).
 
 ## Conclusion
 
@@ -658,7 +711,8 @@ game"; cite it if so) --> Results on other levels may differ, and level 2 can be
 buttons, so it tests cooperation less than its layout suggests.
 
 **A simple world.** The grid version has discrete moves, full observations and no noise. The physics version
-is closer to a real game [E4], but real robots face partial observations, noisy sensors and delays.
+is closer to a real game, and E4 shows it is clearly harder (0% on level 1), but real robots face partial
+observations, noisy sensors and delays. The physics runs in E4 use one seed each.
 
 **Measures of cooperation.** The behaviour analysis shows what the agents do, not why.
 
