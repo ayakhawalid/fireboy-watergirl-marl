@@ -68,6 +68,7 @@ python train.py --algo ippo        # or: --algo mappo; --no-view for no window
 python train.py --watch checkpoints/<run>/latest.pt   # watch a trained policy
 python experiments/run.py e3 --list   # experiments: train and test every run of experiments/configs/e3.yaml
 python -m fbwg.solver --level 0    # check that a level can be finished in the grid version
+                                   # (fast with the GPU build; with the CPU build over 15 minutes)
 ```
 
 The grid version (`fbwg/grid.py`) keeps many copies of a level in PyTorch
@@ -92,11 +93,12 @@ its log, and every experiment reads its settings from `experiments/configs/<name
 | E1: the full training course, one method | `python -u tools/course.py --algo shared` (or `ippo`, `mappo`) | about 1–1.5 days each |
 | E1: final test of a trained network | `python train.py --test checkpoints/FINAL_c_mappo/latest.pt --level-file 01.txt --eval-games 256` (and `02.txt`) | 1 minute |
 | E1: the figures | `python plot.py --e1` | 1 minute |
+| E1: steps spent on each lesson (Figure 1) and its table | `python tools/e1_steps_per_lesson.py` | seconds |
 | E2: hyperparameter search | `python experiments/run.py e2` | about 19 h |
 | E2: final runs of the best setting | `python experiments/run.py e2_final` | about 7 h |
 | E2: table and figures | `python tools/e2_report.py` | 1 minute |
 | E3: shaping and curriculum ablation | `python experiments/run.py e3` | about 6.5 h |
-| E3: the figure | `python plot.py "runs/e3_*" --out e3 --title "E3" --label e3_sparse_no_curriculum_shared=Neither ...` (one `--label` per variant) | 1 minute |
+| E3: the figure | `python plot.py "results/data/e3_curves/*.csv" --out e3 --title "E3: shared PPO, first piece of level 1" --label "e3_shaped_curriculum_shared=Shaping + curriculum" --label "e3_shaped_no_curriculum_shared=Shaping only" --label "e3_sparse_curriculum_shared=Curriculum only" --label "e3_sparse_no_curriculum_shared=Neither"` (the copies of the logs in git; `"runs/e3_*"` reads the run folders instead) | 1 minute |
 | E6: solo vs cooperative level | `python experiments/run.py e6` | about 12 h |
 | Level 2 without its last 2 buttons (T29) | `python tools/check_level2_buttons.py` | about 20 minutes |
 | Recordings for heatmaps and behaviour (T15) | `python tools/record_games.py` | a few minutes |

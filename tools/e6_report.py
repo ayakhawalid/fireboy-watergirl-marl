@@ -34,6 +34,7 @@ def read_log(run):
 def table():
     with open(RESULTS, newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["mode"] == "sampled"]
+    missing = False
     lines = ["| Level | Method | Seed | Test wins (256 games) | Steps to 90% wins | Reverse curriculum at the end |",
              "|---|---|---|---|---|---|"]
     for v, vname in VARIANTS:
@@ -46,10 +47,14 @@ def table():
                 to90 = f"{int(r['steps_to_90']) / 1e6:.1f}M" if r["steps_to_90"] else "never (20M)"
                 log = read_log(r["run"])
                 reached = f"{log[1][-1] * 100:.0f}%" if log else "?"
+                missing = missing or log is None
                 lines.append(f"| {vname} | {aname} | {seed} | {float(r['win_rate']) * 100:.0f}% | {to90} | {reached} |")
     lines += ["", "Every run starts from the network its method had after lesson 37 and "
               "trains for 20M steps. \"Reverse curriculum at the end\" is how far the start positions had moved "
               "from the door back to the real start (100% = the real start)."]
+    if missing:  # the last column comes from the training logs: keep the table that is there
+        print("skipped", TABLE.relative_to(ROOT), "(training logs in runs/ are missing)")
+        return
     TABLE.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("wrote", TABLE.relative_to(ROOT))
 

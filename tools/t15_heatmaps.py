@@ -53,14 +53,14 @@ def pools(ax, lv) -> None:
 
 def marks(ax, lv) -> None:
     for k, (r, c, _pid) in enumerate(lv.switches):
-        ax.add_patch(plt.Rectangle((c - 0.5, r + 0.15), 1, 0.35, color="#F4D03F", ec="black", lw=0.6))
-        ax.text(c, r - 0.55, f"B{k}", ha="center", va="center", fontsize=6, color="black",
-                bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
+        ax.add_patch(plt.Rectangle((c - 0.5, r + 0.15), 1, 0.35, color="#F4D03F", ec="black", lw=0.4))
+        ax.text(c, r - 0.75, f"B{k}", ha="center", va="center", fontsize=6, color="black",
+                bbox=dict(boxstyle="round,pad=0.08", fc="white", ec="none", alpha=0.8))
     for r, c, *_ in lv.levers:
-        ax.plot(c, r, marker="^", color="#F4D03F", mec="black", ms=6)
+        ax.plot(c, r, marker="^", color="#F4D03F", mec="black", mew=0.5, ms=4)
     for (r, c), name in zip(lv.doors, ("P", "D")):
-        ax.add_patch(plt.Rectangle((c - 0.5, r - 0.5), 1, 1, fill=False, ec="#00B894", lw=1.8))
-        ax.text(c, r - 1.1, name, ha="center", va="center", fontsize=7, color="#00B894", fontweight="bold")
+        ax.add_patch(plt.Rectangle((c - 0.5, r - 0.5), 1, 1, fill=False, ec="#00B894", lw=1.1))
+        ax.text(c, r - 1.3, name, ha="center", va="center", fontsize=6.5, color="#00B894", fontweight="bold")
 
 
 def heatmap(level_name: str, data: Path, out: Path) -> bool:
@@ -69,7 +69,9 @@ def heatmap(level_name: str, data: Path, out: Path) -> bool:
     if not files:
         return False
     lv = _load_level(f"{level_name}.txt", 0)
-    fig, axes = plt.subplots(2, len(files), figsize=(4.3 * len(files), 7.4), squeeze=False)
+    # about 5.9 in wide, shown 4.7 in wide in the report (w80): 8.5-pt text prints at about 7 pt
+    fig, axes = plt.subplots(2, len(files), figsize=(1.75 * len(files) + 0.7, 3.3), squeeze=False,
+                             layout="constrained")
     counts = {}
     for a, f in files.items():
         d = np.load(f)
@@ -93,15 +95,16 @@ def heatmap(level_name: str, data: Path, out: Path) -> bool:
             pools(ax, lv)
             marks(ax, lv)
             if len(deaths):
-                ax.scatter(deaths[:, 1], deaths[:, 0], marker="x", color="black", s=22, lw=1.2)
+                ax.scatter(deaths[:, 1], deaths[:, 0], marker="x", color="black", s=10, lw=0.8)
             ax.set_title(f"{METHODS[a]}: {HERO_NAME[hero]}" + (f" ({len(deaths)} deaths)" if len(deaths) else ""),
-                         fontsize=9)
+                         fontsize=8.5, pad=3)
             ax.set_xticks([])
             ax.set_yticks([])
-    fig.colorbar(im, ax=axes, shrink=0.6, label="share of all steps spent on the tile (log scale)")
-    fig.suptitle(f"Where the heroes spend their time, level {int(level_name)} "
-                 f"({np.load(next(iter(files.values())))['won'].size} games per method, sampled actions)")
-    fig.savefig(out / f"t15_{level_name}.png", dpi=150, bbox_inches="tight")
+    # no title in the image: the report caption says what it shows (level, games per method)
+    cb = fig.colorbar(im, ax=axes, shrink=0.85, aspect=25, pad=0.02)
+    cb.set_label("share of all steps spent on the tile (log scale)", fontsize=8)
+    cb.ax.tick_params(labelsize=7.5)
+    fig.savefig(out / f"t15_{level_name}.png", dpi=240, bbox_inches="tight")
     plt.close(fig)
     return True
 

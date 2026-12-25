@@ -3,8 +3,8 @@
 
 ### 8.3 Limitations
 
-**Two seeds in E1.** Each method went through the course twice, 1–2 days of GPU per
-course. The second seed changed the order of IPPO and shared PPO and the order of the
+**Two seeds in E1.** Each method went through the course twice, about 1–1.5 days of GPU
+per course. The second seed changed the order of IPPO and shared PPO and the order of the
 final win rates, so only what held in both seeds (MAPPO's fewest steps and fewest extra tries, shared PPO's
 shortest games on level 2) should be read as a finding, and even that needs more seeds.
 

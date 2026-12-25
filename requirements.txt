@@ -4,3 +4,4 @@ numpy  # torch warns at start-up without it
 pyyaml  # experiments/run.py: the settings files
 matplotlib  # plot.py: the figures
 markdown  # tools/report_pdf.py: the report as a PDF
+opencv-python  # tools/record_video.py: the demo videos (MP4)

@@ -6,6 +6,7 @@
     python plot.py runs/e3_* --out e3       choose the name of the figure
     python plot.py runs/e3_* --out e3 --title "E3" --label e3_sparse_no_curriculum_shared=Neither
                                             title and legend text (--label can be repeated)
+    python plot.py "results/data/e3_curves/*.csv" --out e3   the same from the copies of the logs in git
     python plot.py --e1                     shared PPO, IPPO and MAPPO: lessons passed, level 1 and level 2
 
 The curves show the win rate from the real start, averaged over the last 5 updates that have one.
@@ -32,11 +33,20 @@ SMOOTH = 5  # updates, the same as steps_to_90 in experiments/run.py
 
 
 # ------------------------------------------------------------------------------------------------ data
+def log_file(run: Path) -> Path:
+    """A run folder (runs/<name>/log.csv) or a copy of its log (results/data/e3_curves/<name>.csv)."""
+    return run if run.suffix == ".csv" else run / "log.csv"
+
+
+def run_name(run: Path) -> str:
+    return run.stem if run.suffix == ".csv" else run.name
+
+
 def load(run: Path) -> tuple[list[int], list[float]]:
     """Steps and win rates of one run. A resumed run repeats some updates: only the later copy is kept."""
     steps: list[int] = []
     wins: list[float] = []
-    with open(run / "log.csv", newline="") as f:
+    with open(log_file(run), newline="") as f:
         for row in csv.DictReader(f):
             step = int(row["env_steps"])
             while steps and steps[-1] >= step:
@@ -86,11 +96,12 @@ def over_seeds(runs: list[Path]) -> tuple[np.ndarray, np.ndarray, np.ndarray | N
 
 # --------------------------------------------------------------------------------------------- figures
 def group_name(run: Path) -> str:
-    return re.sub(r"_s\d+$", "", run.name)
+    return re.sub(r"_s\d+$", "", run_name(run))
 
 
-def win_rate_axes(title: str):
-    fig, ax = plt.subplots(figsize=(6, 3.5))
+def win_rate_axes(title: str, size: tuple[float, float] = (4.45, 2.45)):
+    # small figure, so the text stays readable when the report shows it 3-3.5 inches wide
+    fig, ax = plt.subplots(figsize=size)
     ax.set(xlabel="Environment steps (millions)", ylabel="Win rate from the real start",
            ylim=(0, 1.02), title=title)
     return fig, ax
@@ -109,15 +120,15 @@ def plot_runs(runs: list[Path], out: str, title: str = "", labels: dict[str, str
     for run in runs:
         groups.setdefault(group_name(run), []).append(run)
     if len(groups) == 1:
-        default = runs[0].name if len(runs) == 1 else group_name(runs[0])
+        default = run_name(runs[0]) if len(runs) == 1 else group_name(runs[0])
     else:  # the part that all names share: e3_a, e3_b -> e3
         default = os.path.commonprefix(list(groups)).rpartition("_")[0] or "runs"
     name = out or default
-    fig, ax = win_rate_axes(title or name)
+    fig, ax = win_rate_axes(title or name, size=(4.95, 2.1))  # wider: the report shows E3 3.45 in x 1.8 in
     for group, members in groups.items():
         steps, mean, std = over_seeds(members)
         shown = (labels or {}).get(group, group)
-        label = f"{shown} ({len(members)} seeds)" if len(members) > 1 else (labels or {}).get(group, members[0].name)
+        label = f"{shown} ({len(members)} seeds)" if len(members) > 1 else (labels or {}).get(group, run_name(members[0]))
         line, = ax.plot(steps / 1e6, mean, label=label)
         if std is not None:
             ax.fill_between(steps / 1e6, np.clip(mean - std, 0, 1), np.clip(mean + std, 0, 1),
@@ -147,11 +158,19 @@ def plot_e1() -> None:
     save(fig, "e1_progress")
 
     for level, lesson in ((1, "46_01"), (2, "51_02")):
-        fig, ax = win_rate_axes(f"Level {level}")
-        for algo, label in METHODS.items():
+        runs = {}
+        for algo in METHODS:
             with open(ROOT / "results" / "data" / f"course_{algo}_runs.csv", newline="") as f:
                 names = [r["run"] for r in csv.DictReader(f)]
-            tries = [ROOT / "runs" / n for n in names if re.fullmatch(rf"c_{algo}_{lesson}(_try\d+)?", n)]
+            runs[algo] = [ROOT / "runs" / n for n in names if re.fullmatch(rf"c_{algo}_{lesson}(_try\d+)?", n)]
+        missing = [log_file(r) for tries in runs.values() for r in tries if not log_file(r).exists()]
+        if missing:  # the training logs are not in git: keep the figure that is there
+            print(f"skipped report/figures/e1_level{level}.png: no {missing[0].relative_to(ROOT)} "
+                  "(training logs are not in git; see the README)")
+            continue
+        fig, ax = win_rate_axes(f"Level {level}")
+        for algo, label in METHODS.items():
+            tries = runs[algo]
             steps, wins = curve(tries)
             ax.plot(steps / 1e6, wins, label=label)
             print(f"level {level}, {label}: {steps[-1] / 1e6:.1f}M steps, {len(tries)} "
@@ -161,17 +180,17 @@ def plot_e1() -> None:
 
 
 def find_runs(patterns: list[str]) -> list[Path]:
-    """The run folders. Expands * itself, because the Windows command line does not."""
+    """The run folders (or log copies). Expands * itself, because the Windows command line does not."""
     runs: list[Path] = []
     for pattern in patterns:
-        found = ([Path(p) for p in sorted(glob.glob(pattern)) if (Path(p) / "log.csv").exists()]  # skips e3_queue.err
+        found = ([Path(p) for p in sorted(glob.glob(pattern)) if log_file(Path(p)).exists()]  # skips e3_queue.err
                  if glob.has_magic(pattern) else [Path(pattern)])
         runs += [r for r in found if r not in runs]
         if not found:
             sys.exit(f"no run matches {pattern}")
     for run in runs:
-        if not (run / "log.csv").exists():
-            sys.exit(f"{run / 'log.csv'} does not exist")
+        if not log_file(run).exists():
+            sys.exit(f"{log_file(run)} does not exist")
     return runs
 
 

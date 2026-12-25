@@ -19,7 +19,7 @@ Table 3.
 
 **Network.** A small convolutional part reads the maps (16, 32 and 32 filters, the last two with stride 2);
 its output is joined with the vector and passed through two fully connected layers of 256 units, with the
-actor and critic as two output layers. The close-up of the cells around the hero was added because networks
+actor and critic as two output layers (MAPPO's critic has a body of its own). The close-up of the cells around the hero was added because networks
 that saw only the whole map did not react to a wall right in front of them.
 
 ### 4.2 The three methods
@@ -27,7 +27,7 @@ that saw only the whole map did not react to a wall right in front of them.
 Both heroes get the same team reward; the methods differ only in how the networks are organised.
 
 - **Shared PPO.** One network controls both heroes; its input says which hero it acts for. Every game
-  trains it twice, once from each hero's view, which is efficient, but two heroes with different roles must
+  step gives it two training examples, one from each hero's view, which is efficient, but two heroes with different roles must
   fit into one set of weights.
 - **IPPO.** Each hero has its own actor and critic and treats the partner as part of the environment (de
   Witt et al., 2020). It is the most decentralised method, but as one hero learns, the other's world

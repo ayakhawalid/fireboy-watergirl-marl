@@ -96,23 +96,23 @@ def figure():
 
     les = {(r["algo"], r["level"], r["version"], r["mode"]): float(r["win_rate"])
            for r in read(DATA / "physics_lesson_tests.csv")}
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.8), gridspec_kw={"width_ratios": [1, 1.15]})
+    # 7.6 in wide, shown 6.3 in wide in the report: 9-pt text prints at about 7.5 pt (same 2.5:1 shape)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.6, 3.04), gridspec_kw={"width_ratios": [1, 1.15]})
 
     # (a) dot plot: physics wins per lesson (sampled); grid wins as small grey rings
     n = len(LESSONS)
     for k, (a, name) in enumerate(ALGOS):
-        y = [n - 1 - i + (k - 1) * 0.22 for i in range(n)]
-        ax1.scatter([les[(a, lv, "grid", "sampled")] * 100 for lv, _ in LESSONS], y, s=36, facecolors="none",
-                    edgecolors="#b0b0b0", linewidths=1.2, zorder=2)
-        ax1.scatter([les[(a, lv, "physics", "sampled")] * 100 for lv, _ in LESSONS], y, s=46, color=COLOURS[a],
-                    marker=MARKERS[a], edgecolors="white", linewidths=1, zorder=3, label=f"{name}, physics")
-    ax1.scatter([], [], s=36, facecolors="none", edgecolors="#b0b0b0", linewidths=1.2, label="same network, grid")
+        y = [n - 1 - i + (k - 1) * 0.25 for i in range(n)]
+        ax1.scatter([les[(a, lv, "grid", "sampled")] * 100 for lv, _ in LESSONS], y, s=16, facecolors="none",
+                    edgecolors="#a0a0a0", linewidths=0.9, zorder=2)
+        ax1.scatter([les[(a, lv, "physics", "sampled")] * 100 for lv, _ in LESSONS], y, s=20, color=COLOURS[a],
+                    marker=MARKERS[a], edgecolors="white", linewidths=0.6, zorder=3)
     ax1.set_yticks(range(n))
     ax1.set_yticklabels([name for _, name in LESSONS][::-1], color=INK)
+    ax1.set_ylim(-0.6, n - 0.4)
     ax1.set_xlim(-5, 105)
-    ax1.set_xlabel("wins from the real start, sampled actions (%)", color=INK2)
-    ax1.set_title("(a) Grid networks on the physics version, no training", color=INK, loc="left", fontsize=11)
-    ax1.legend(loc="upper center", bbox_to_anchor=(0.45, 0.99), fontsize=8, frameon=False)
+    ax1.set_xlabel("wins from the real start, sampled actions (%)", color=INK2, fontsize=9)
+    ax1.set_title("(a) Grid networks on physics, no training", color=INK, loc="left", fontsize=10)
 
     # (b) learning curves: real-start wins while training on physics (5-update average), log steps
     def curve(run):
@@ -131,21 +131,29 @@ def figure():
         for run, style, label, end_y in [(f"phys_l1a_{a}", "-", f"{name}: level 1, piece 1", None),
                                          (f"phys_ft_{a}_01", ":", None, None)]:
             x, y = curve(run)
-            ax2.plot(x, y, color=COLOURS[a], linestyle=style, linewidth=2, solid_capstyle="round")
+            ax2.plot(x, y, color=COLOURS[a], linestyle=style, linewidth=1.5, solid_capstyle="round")
     x, y = curve("phys_elev_shared")
-    ax2.plot(x, y, color=COLOURS["shared"], linestyle="--", linewidth=2)
+    ax2.plot(x, y, color=COLOURS["shared"], linestyle="--", linewidth=1.5)
     ax2.set_xscale("log")
     ax2.set_xlim(4e3, 1.2e7)
     ax2.set_ylim(-4, 104)
-    ax2.set_xlabel("physics training steps (log scale)", color=INK2)
-    ax2.set_ylabel("wins from the real start (%)", color=INK2)
-    ax2.set_title("(b) Training on the physics version", color=INK, loc="left", fontsize=11)
-    ax2.text(1.4e6, 82, "piece 1 of level 1 (solid):\nall 3 methods; short\ncollapses at 0.5-1M steps", color=INK, fontsize=8.5)
-    ax2.text(5.5e4, 38, "elevator lesson,\nshared PPO (dashed)", color=INK, fontsize=8.5)
-    ax2.text(1.5e6, 6, "whole level 1 (dotted):\n0% for all 3 methods,\n10M steps", color=INK, fontsize=8.5)
-    for a, name in ALGOS:
-        ax2.plot([], [], color=COLOURS[a], linewidth=2, label=name)
-    ax2.legend(loc="center right", fontsize=8, frameon=False)
+    ax2.set_xlabel("physics training steps (log scale)", color=INK2, fontsize=9)
+    ax2.set_ylabel("wins from the real start (%)", color=INK2, fontsize=9)
+    ax2.set_title("(b) Training on physics", color=INK, loc="left", fontsize=10)
+    # direct labels in the empty parts of (b): which run each line style is
+    ax2.text(4.6e3, 101, "piece 1\n(solid)", color=INK, fontsize=8.5, va="top")
+    ax2.text(5.5e4, 47, "elevator lesson\n(dashed)", color=INK, fontsize=8.5, va="top")
+    ax2.text(5.5e4, 22, "whole level 1\n(dotted): 0%", color=INK, fontsize=8.5, va="top")
+    ax2.text(1.5e6, 88, "short\ncollapses", color=INK, fontsize=8.5, va="top")
+
+    # one legend for both panels, under them: colours and markers = the methods
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], color=COLOURS[a], marker=MARKERS[a], markersize=5, linewidth=1.5, label=name)
+               for a, name in ALGOS]
+    handles.append(Line2D([], [], color="none", marker="o", markerfacecolor="none", markeredgecolor="#a0a0a0",
+                          markersize=5, label="same network on the grid (a)"))
+    fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8.5, frameon=False,
+               handlelength=2.2, columnspacing=1.4, borderaxespad=0.1)
 
     for ax in (ax1, ax2):
         ax.grid(alpha=0.25, linewidth=0.6)
@@ -154,8 +162,8 @@ def figure():
         for s in ("left", "bottom"):
             ax.spines[s].set_color("#c8c8c8")
         ax.tick_params(colors=INK2, labelsize=8.5)
-    fig.tight_layout()
-    fig.savefig(FIGURE, dpi=150)
+    fig.tight_layout(rect=(0, 0.07, 1, 1), w_pad=1.2)
+    fig.savefig(FIGURE, dpi=240)
     print("wrote", FIGURE.relative_to(ROOT))
 
 

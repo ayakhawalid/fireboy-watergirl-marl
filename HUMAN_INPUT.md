@@ -10,7 +10,9 @@ Ask your agent "what needs human input?" to get this list.
   E6 seed 2 is done, so `results/logs/e6_queue.log` and `results/data/e6_results.csv` can go in too.
   E1 seed 2 is done too, so `results/logs/e1_seed2_queue.log` and `results/data/course_s2_*.csv` (copied from `runs/`) can go in.
   New on 24 Dec: the report PDF (`report/report_draft.pdf`) and the gem counts (`tools/count_gems.py`,
-  `results/data/t15/gems.txt`).
+  `results/data/t15/gems.txt`). New on 25 Dec: the slides, the redrawn figures with the scripts that make
+  them (`plot.py`, `tools/e4_report.py`, `tools/t15_heatmaps.py` and the new `tools/e1_steps_per_lesson.py`),
+  the README and `requirements.txt`.
 - **Put the physics networks in the GitHub release** (`checkpoints/` and `runs/` are not in git): the
   laptop's `checkpoints/phys_*` and `runs/phys_*`, also in `physics_results_for_training_PC.zip` on its Desktop.
 - **Review the E4 section** (Mohamed): `report/sections/E4_draft.md`, its table and figure, and the E4
@@ -23,9 +25,10 @@ Ask your agent "what needs human input?" to get this list.
   tables and rewrite in your own words where needed; the report is graded as the team's work.
 - **Answer the `CHECK` notes** in the drafts: E4 (the 25k steps are not comparable with E3's 2.2M, see above)
   and E6 (2 seeds is still few).
-- **The slides** (`slides/slides_draft.pptx`): the numbers were updated on 24 Dec (both E1 seeds, E6, E4). Aya
-  and Boshra finish them in a Zoom meeting on Fri 25 Dec; the open points are at the end of
-  `slides/slide_changes_24_dec.md`. Only one person edits and pushes the .pptx at a time.
+- **The slides** (`slides/slides_draft.pptx`): the numbers were updated on 24 Dec (both E1 seeds, E6, E4), and
+  on 25 Dec Aya put them in the report's order, added the demo clips and the redrawn E3 and E4 figures. Two
+  points are open, at the end of `slides/slide_changes_24_dec.md`: a sentence on slide 10 (E2), and the time
+  (17 slides in 15 minutes) at the rehearsal. Only one person edits and pushes the .pptx at a time.
 - **Make the GitHub release** with `runs.zip` and the checkpoints; the README points to it.
 - **Turn sleep back on** on JCS's PC after the last GPU run:
   `powercfg /change standby-timeout-ac 30` and `powercfg /change hibernate-timeout-ac 30`.
