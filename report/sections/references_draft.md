@@ -1,6 +1,8 @@
 <!-- Owner: Boshra. Moved here from the end of related_work_draft.md on 24 Dec, so that the references come
      last. Check every reference against the original paper before the final version. -->
 
+<div style="page-break-before: always"></div>
+
 ## References
 
 - Bard, N. et al. (2020). The Hanabi challenge: A new frontier for AI research. *Artificial Intelligence*.

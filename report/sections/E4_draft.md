@@ -48,7 +48,3 @@ never see the win reward, and PPO settles on the safe "collect two gems and wait
 explanation is that small errors add up along the long route, so a game almost never gets far enough to be
 won. Training directly on level 1 failed on the grid too (Section 1), so this points to the course's tools,
 above all the reverse curriculum, as what the physics version would need; it does not have them yet.
-
-<!-- Notes kept from the earlier draft: -->
-<!-- CHECK: the 25k steps are not comparable with E3's 2.2M: these networks already knew the lessons on the grid,
-     E3's network had never seen piece 1. One seed per run. -->

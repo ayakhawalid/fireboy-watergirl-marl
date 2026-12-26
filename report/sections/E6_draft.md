@@ -34,6 +34,3 @@ IPPO learning this level badly in general. On the solo level its heroes never pu
 methods use and get stuck away from their doors (seen in 64 sampled games of seed 1).
 
 <figure class="w85"><img src="../figures/e6.png"><figcaption>Figure 7. E6: how far the reverse curriculum moved the start back from the door (100% = the real start).</figcaption></figure>
-
-<!-- Notes kept from the earlier draft: -->
-<!-- CHECK: 2 seeds is still few; the 1-of-4 co-op success shows how much the seed matters. -->

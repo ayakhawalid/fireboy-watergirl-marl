@@ -39,7 +39,9 @@ TABLES = {"setup": "setup_table.md"}
 
 
 def main() -> None:
-    parts = ["# Cooperative multi-agent reinforcement learning in a two-hero puzzle game (DRAFT)", "",
+    parts = ["# Cooperative multi-agent reinforcement learning in a two-hero puzzle game", "",
+             "<p style=\"text-align:center\">Boshra Dahamshi · Aya Khawaled · Firas Dakwar · Mohamed Shawki<br>"
+             "Reinforcement Learning, University of Haifa · Prof. Teddy Lazebnik · December 2026</p>", "",
              "<!-- Built by `python tools/build_report.py` from report/sections/. Edit the sections, not this file. -->",
              ""]
     missing = []

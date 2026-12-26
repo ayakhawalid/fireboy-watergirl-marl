@@ -41,7 +41,7 @@ The speaker notes are updated on slides 4, 7, 8, 9, 11, 13, 14 and 16.
 
 ## Still open
 
-- **Slide 10 (E2):** "As in the course, where all failed the first try" sits under "Course settings: 2 of 6",
+- **Slide 10 (E2), fixed 26 Dec:** "As in the course, where all failed the first try" sits under "Course settings: 2 of 6",
   but 2 of 6 is not what happened in the course (0 of 3). The report dropped "as in the course" on 23 Dec.
   Suggestion: "The course used these; there, all three failed the button lesson at first."
 - **Time:** 17 slides in 15 minutes is under a minute per slide. Check it at the rehearsal.

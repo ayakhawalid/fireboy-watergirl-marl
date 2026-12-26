@@ -1,4 +1,6 @@
-# Cooperative multi-agent reinforcement learning in a two-hero puzzle game (DRAFT)
+# Cooperative multi-agent reinforcement learning in a two-hero puzzle game
+
+<p style="text-align:center">Boshra Dahamshi · Aya Khawaled · Firas Dakwar · Mohamed Shawki<br>Reinforcement Learning, University of Haifa · Prof. Teddy Lazebnik · December 2026</p>
 
 <!-- Built by `python tools/build_report.py` from report/sections/. Edit the sections, not this file. -->
 
@@ -490,10 +492,6 @@ explanation is that small errors add up along the long route, so a game almost n
 won. Training directly on level 1 failed on the grid too (Section 1), so this points to the course's tools,
 above all the reverse curriculum, as what the physics version would need; it does not have them yet.
 
-<!-- Notes kept from the earlier draft: -->
-<!-- CHECK: the 25k steps are not comparable with E3's 2.2M: these networks already knew the lessons on the grid,
-     E3's network had never seen piece 1. One seed per run. -->
-
 <!-- Draft (plan task T12b), 2 seeds. Numbers from results/data/e6_results.csv and runs/e6_*/log.csv;
      table and figure from `python tools/e6_report.py`. HUMAN REVIEW: agent-written.
      24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
@@ -530,9 +528,6 @@ IPPO learning this level badly in general. On the solo level its heroes never pu
 methods use and get stuck away from their doors (seen in 64 sampled games of seed 1).
 
 <figure class="w85"><img src="figures/e6.png"><figcaption>Figure 7. E6: how far the reverse curriculum moved the start back from the door (100% = the real start).</figcaption></figure>
-
-<!-- Notes kept from the earlier draft: -->
-<!-- CHECK: 2 seeds is still few; the 1-of-4 co-op success shows how much the seed matters. -->
 
 <!-- About 0.75 page plus two figures. Owner: Aya. Cut on 20 Dec (agent); the longer version is in git
      history. Figures: report/figures/t15_01.png (H1), t15_02.png (H2). Table: report/tables/T15_behaviour.md.
@@ -639,7 +634,7 @@ curriculum.
 
 ### 8.3 Limitations
 
-**Two seeds in E1.** Each method went through the course twice, about 1–1.5 days of GPU
+**Two seeds in E1.** Each method went through the course twice, 14–35 hours of GPU
 per course. The second seed changed the order of IPPO and shared PPO and the order of the
 final win rates, so only what held in both seeds (MAPPO's fewest steps and fewest extra tries, shared PPO's
 shortest games on level 2) should be read as a finding, and even that needs more seeds.
@@ -698,7 +693,7 @@ i7-3770K and 24 GB of memory.
 
 | Result | Command | Time |
 |---|---|---|
-| E1 | `python tools/course.py --algo <method> --seed <1 or 2>` | 1–2 days each |
+| E1 | `python tools/course.py --algo <method> --seed <1 or 2>` | 14–35 hours each |
 | E2 | `python experiments/run.py e2`, then `e2_final` | 19 h + 7 h |
 | E3 | `python experiments/run.py e3` | 8 h |
 | E4 | `python -u tools/physics_queue.py --workers 3`, then `tools/physics_lesson_tests.py` and `tools/physics_extra_queue.py` | 2.5 days |
@@ -712,6 +707,8 @@ and `python tests/test_world.py` check the rules of both versions (25 and 10 tes
 
 <!-- Owner: Boshra. Moved here from the end of related_work_draft.md on 24 Dec, so that the references come
      last. Check every reference against the original paper before the final version. -->
+
+<div style="page-break-before: always"></div>
 
 ## References
 
