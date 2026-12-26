@@ -92,7 +92,7 @@ its log, and every experiment reads its settings from `experiments/configs/<name
 
 | Result | Command | Time on our GPU |
 |---|---|---|
-| E1: the full training course, one method | `python -u tools/course.py --algo shared` (or `ippo`, `mappo`) | about 1–1.5 days each |
+| E1: the full training course, one method | `python -u tools/course.py --algo shared` (or `ippo`, `mappo`) | 14–35 hours each |
 | E1: final test of a trained network | `python train.py --test checkpoints/FINAL_c_mappo/latest.pt --level-file 01.txt --eval-games 256` (and `02.txt`) | 1 minute |
 | E1: the figures | `python plot.py --e1` | 1 minute |
 | E1: steps spent on each lesson (Figure 1) and its table | `python tools/e1_steps_per_lesson.py` | seconds |
