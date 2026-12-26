@@ -67,21 +67,23 @@ def figure():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.76), sharey=True)  # 2.75:1, text about 7.5 pt in print
     for ax, (v, vname) in zip(axes, VARIANTS):
         for a, aname in ALGOS:
             for sd in SEEDS:
                 steps, curriculum, _ = logs[(v, a, sd)]
                 ax.plot([s / 1e6 for s in steps], [c * 100 for c in curriculum], color=COLOURS[a],
                         linestyle=STYLES[sd], label=f"{aname}, seed {sd}")
-        ax.set_title(vname)
-        ax.set_xlabel("training steps (millions)")
+        ax.set_title(vname, fontsize=10)
+        ax.set_xlabel("training steps (millions)", fontsize=9)
+        ax.tick_params(labelsize=8.5)
         ax.grid(alpha=0.3)
-    axes[0].set_ylabel("reverse curriculum reached (%)")
-    axes[0].legend()
-    fig.suptitle("E6: how far each method moves the start back from the door (100% = real start)")
-    fig.tight_layout()
-    fig.savefig(FIGURE, dpi=150)
+    axes[0].set_ylabel("curriculum reached (%)", fontsize=9)
+    h, labels = axes[0].get_legend_handles_labels()
+    axes[1].legend(h, labels, fontsize=7.5, frameon=False, loc="lower right", ncol=2)  # the solo panel is empty there
+    fig.suptitle("E6: how far the start moves back from the door (100% = real start)", fontsize=10)
+    fig.tight_layout(pad=0.4, w_pad=0.6)
+    fig.savefig(FIGURE, dpi=240)
     print("wrote", FIGURE.relative_to(ROOT))
 
 

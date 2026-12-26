@@ -130,8 +130,9 @@ FINAL_GAMES = 256
 
 # ------------------------------------------------------------------------------------------- the runner
 class Course:
-    def __init__(self, algo: str, tag: str, view: bool, scale: float, n_lessons: int, trial: bool, seed: int = 1):
-        self.algo, self.view, self.scale, self.trial, self.seed = algo, view, scale, trial, seed
+    def __init__(self, algo: str, tag: str, view: bool, scale: float, n_lessons: int, trial: bool, seed: int = 1,
+                 lr: float | None = None):
+        self.algo, self.view, self.scale, self.trial, self.seed, self.lr = algo, view, scale, trial, seed, lr
         self.prefix = f"c{tag}_{algo}" if tag else f"c_{algo}"
         name = f"course{tag}_{algo}" if tag else f"course_{algo}"
         self.log_path = PROJECT / "runs" / f"{name}.log"
@@ -179,7 +180,7 @@ class Course:
         self.log(f"rules: max tries {MAX_TRIES} (x1.5 steps each, ent >= {RETRY_ENT}), recheck {CHECK_GAMES} games "
                  f">= {PASS:.0%} sampled and greedy, repair {REPAIR_ROUNDS} rounds ({REPAIR_STEPS:,} steps per "
                  f"refresh), consolidation {CONSOLIDATE_STEPS:,} steps: {' '.join(CONSOLIDATE)}, "
-                 f"step scale {self.scale}, trial {self.trial}")
+                 f"step scale {self.scale}, trial {self.trial}, lesson lr {self.lr or 'as train.py'}")
         for i, (f, steps, flags) in enumerate(self.course, 1):
             self.log(f"lesson {i:2d} {f} {int(steps * self.scale):,} steps: {' '.join(flags)}")
 
@@ -195,6 +196,8 @@ class Course:
         cmd = [PY, "-u", "train.py", "--algo", self.algo, "--level-file", file, "--run-name", run,
                "--total-steps", str(max(1, int(steps * self.scale))),
                "--rehearse", ",".join(f for f in rehearse if f != file)] + flags + (extra or [])
+        if self.lr is not None and flags is not CONSOLIDATE:
+            cmd += ["--lr", str(self.lr)]  # follow-up to E2: one learning rate for every lesson (not consolidation)
         if self.seed != 1:
             cmd += ["--seed", str(self.seed)]  # seed 1 is train.py's default: the E1 courses ran with it
         if not self.view:
@@ -379,15 +382,18 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=1,
                    help="training seed for every run of the course (default 1, as in E1). Another seed needs its "
                         "own --tag; without one, the tag becomes s<seed> (runs c_s2_<algo>_*, log course_s2_<algo>.log)")
+    p.add_argument("--lr", type=float, default=None,
+                   help="learning rate for every lesson run (consolidation keeps its own); default: train.py's. "
+                        "Needs its own --tag (E2 follow-up: --seed 2 --lr 6e-4 --tag _s2_lr6e4)")
     p.add_argument("--no-view", action="store_true", help="no live window")
     p.add_argument("--trial", action="store_true",
                    help="short check: the first 2 lessons at 2%% of their steps, one try, one recheck")
     a = p.parse_args()
     if a.trial:
-        Course(a.algo, a.tag or "trial", not a.no_view, 0.02, 2, True, a.seed).run()
+        Course(a.algo, a.tag or "trial", not a.no_view, 0.02, 2, True, a.seed, a.lr).run()
     else:
         tag = a.tag or (f"_s{a.seed}" if a.seed != 1 else "")
-        Course(a.algo, tag, not a.no_view, 1.0, 0, False, a.seed).run()
+        Course(a.algo, tag, not a.no_view, 1.0, 0, False, a.seed, a.lr).run()
 
 
 if __name__ == "__main__":

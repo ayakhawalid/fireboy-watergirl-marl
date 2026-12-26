@@ -13,8 +13,10 @@ Ask your agent "what needs human input?" to get this list.
   `results/data/t15/gems.txt`). New on 25 Dec: the slides, the redrawn figures with the scripts that make
   them (`plot.py`, `tools/e4_report.py`, `tools/t15_heatmaps.py` and the new `tools/e1_steps_per_lesson.py`),
   the README and `requirements.txt`.
-- **Put the physics networks in the GitHub release** (`checkpoints/` and `runs/` are not in git): the
-  laptop's `checkpoints/phys_*` and `runs/phys_*`, also in `physics_results_for_training_PC.zip` on its Desktop.
+  Also new on 24 Dec: the `--lr` option in `tools/course.py`, for the E2 follow-up run (shared PPO, seed 2,
+  learning rate 6e-4, whole course). DONE 25 Dec 05:20: 124.5M steps (seed 2 with the course settings: 164.3M),
+  all 51 lessons, final test level 1 98.4% / level 2 100% sampled. Its files: `results/data/course_s2_lr6e4_shared_*.csv`.
+  Add 1-2 sentences at the end of E2 (Aya must cut a line to make room).
 - **Review the E4 section** (Mohamed): `report/sections/E4_draft.md`, its table and figure, and the E4
   sentences an agent put into the overview, problem formulation, discussion and limitations on 24 Dec. It
   uses the laptop's extra runs (plan row 2b: the lesson tests and the runs on piece 1 of level 1 and the
@@ -29,6 +31,10 @@ Ask your agent "what needs human input?" to get this list.
   on 25 Dec Aya put them in the report's order, added the demo clips and the redrawn E3 and E4 figures. Two
   points are open, at the end of `slides/slide_changes_24_dec.md`: a sentence on slide 10 (E2), and the time
   (17 slides in 15 minutes) at the rehearsal. Only one person edits and pushes the .pptx at a time.
-- **Make the GitHub release** with `runs.zip` and the checkpoints; the README points to it.
+- **Fact-check (T33), two wording points** (Aya's sections; numbers otherwise all match):
+  `limitations_draft.md` says "about 1–1.5 days of GPU per course", and Table 12 says "1–2 days each"; the six
+  courses took 14–35 h (shared PPO seed 2: 13.9 h; IPPO seed 2: 35.3 h).
+- **Run the two README commands that need the networks** (final test, demo video) once the GPU is free: on
+  26 Dec the final test's solver step took over 30 minutes while a training run shared the GPU.
 - **Turn sleep back on** on JCS's PC after the last GPU run:
   `powercfg /change standby-timeout-ac 30` and `powercfg /change hibernate-timeout-ac 30`.

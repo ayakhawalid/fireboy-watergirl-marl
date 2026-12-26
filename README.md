@@ -82,7 +82,9 @@ one tile in the physics version (1/8 s). The rules are listed at the top of
 All results use the grid version on one GPU (we used a GTX 1660, 6 GB), with Python 3.12.10 and
 the exact package versions in `requirements-exact.txt` (PyTorch 2.14.1 with CUDA 12.6). The trained networks are not in git: get the
 `checkpoints/FINAL_c_<algo>/` folders (and, for E2, E3 and E6, the lesson networks they start from)
-from the GitHub release and put them under `checkpoints/`. The training logs (`runs/<run>/log.csv`) are not
+from the GitHub release (https://github.com/ayakhawalid/fireboy-watergirl-marl/releases/tag/v1.0) and put them
+under `checkpoints/`. The physics networks and logs (from the laptop runs) are in `physics_results_for_training_PC.zip`
+in the same release. The training logs (`runs/<run>/log.csv`) are not
 in git either: the figures need them, so get `runs.zip` from the same release and unzip it in the
 project folder. Without them, the commands that only test or list still work, and the figure scripts
 skip the learning curves. Every run writes its settings at the top of

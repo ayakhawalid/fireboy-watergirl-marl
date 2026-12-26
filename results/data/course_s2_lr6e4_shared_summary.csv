@@ -1,0 +1,58 @@
+lesson,file,passed,steps_lesson,steps_with_repairs,total_steps
+1,tut0a_doors_middle.txt,True,851968,851968,851968
+2,tut0b_two_floors.txt,True,917504,917504,1769472
+3,tut1_walk.txt,True,229376,229376,1998848
+4,tut2_jumps.txt,True,262144,3276800,5275648
+5,tut3_fires.txt,True,917504,917504,6193152
+6,tut4_button.txt,True,4456448,4456448,10649600
+7,tut5_lever.txt,True,425984,425984,11075584
+8,tut6a0_walk_on.txt,True,2621440,2621440,13697024
+9,tut6a_board.txt,True,1343488,1343488,15040512
+10,tut6b_hold.txt,True,3211264,3211264,18251776
+11,tut6_elevator.txt,True,1736704,1736704,19988480
+12,tutg1_gems_path.txt,True,262144,262144,20250624
+13,tutg2_gems_jump.txt,True,262144,262144,20512768
+14,tutg3a_gem_one_back.txt,True,425984,10354688,30867456
+15,tutg3b_gem_three_back.txt,True,393216,393216,31260672
+16,tutg3_gems_behind.txt,True,589824,5865472,37126144
+17,tutg4_gems_fire.txt,True,262144,262144,37388288
+18,tutz1_two_floors_zigzag.txt,True,786432,6782976,44171264
+19,tutf2_zigzag_left.txt,True,1277952,1277952,45449216
+20,tutz2_three_floors_zigzag.txt,True,1081344,3833856,49283072
+21,tutd2_down.txt,True,622592,6094848,55377920
+22,tutd2_down_left.txt,True,327680,327680,55705600
+23,tutd3_down.txt,True,425984,425984,56131584
+24,tutf3_same_side.txt,True,884736,5996544,62128128
+25,tutf3_same_side_left.txt,True,622592,622592,62750720
+26,tutf3_zigzag_left.txt,True,1114112,1638400,64389120
+27,tutd3_down_left.txt,True,589824,589824,64978944
+28,tutf4_mixed.txt,True,1376256,1376256,66355200
+29,tutf4_mixed_left.txt,True,1867776,1867776,68222976
+30,tutz_zigzag_tower.txt,True,557056,557056,68780032
+31,tutf4_zigzag_left.txt,True,950272,950272,69730304
+32,tutb0_push_tunnel.txt,True,688128,688128,70418432
+33,tutb1_box_step.txt,True,884736,884736,71303168
+34,tutb2_box_drop.txt,True,1081344,1081344,72384512
+35,tuth00_on_the_step.txt,True,950272,2129920,74514432
+36,tuth0_hole_drill.txt,True,262144,2785280,77299712
+37,tuth1_hole_climb.txt,True,262144,262144,77561856
+38,tutl1a_bottom.txt,True,851968,851968,78413824
+39,tutl1b_lever.txt,True,983040,983040,79396864
+40,tutl1c_platforms.txt,True,7569408,7569408,86966272
+41,tuth2_hole_right.txt,True,1376256,4816896,91783168
+42,tuth2_hole_middle.txt,True,425984,1310720,93093888
+43,tuth2_hole_low.txt,True,557056,557056,93650944
+44,tuth2_hole_low_right.txt,True,425984,4063232,97714176
+45,tutb3_box_to_hole.txt,True,2916352,5931008,103645184
+46,01.txt,True,2850816,2850816,106496000
+47,tutl2a_right.txt,True,917504,2293760,108789760
+48,tutl2b_gate.txt,True,2359296,3538944,112328704
+49,tutl2c_block.txt,True,1507328,5799936,118128640
+50,tutl2d_stairs.txt,True,1572864,1572864,119701504
+51,02.txt,True,3047424,4784128,124485632
+
+final test,level,mode,win_rate,steps_per_won_game,death_rate,total_steps_until_passed
+final test,01.txt,sampled,0.9844,189.2,0.0039,106496000
+final test,01.txt,greedy,1.0,226.0,0.0,106496000
+final test,02.txt,sampled,1.0,139.9,0.0,124485632
+final test,02.txt,greedy,1.0,138.0,0.0,124485632

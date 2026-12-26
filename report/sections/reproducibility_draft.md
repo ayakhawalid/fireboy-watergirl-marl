@@ -4,8 +4,8 @@
 
 ## 10. Reproducibility
 
-All code, levels, settings and results are in our repository [link]; the trained networks and training logs
-are attached to a GitHub release [link]. We used Python 3.12, PyTorch 2.14 (CUDA 12.6), NumPy 2.4 and pygame
+All code, levels, settings and results are in our repository (https://github.com/ayakhawalid/fireboy-watergirl-marl); the trained networks and training logs
+are attached to a GitHub release (https://github.com/ayakhawalid/fireboy-watergirl-marl/releases/tag/v1.0). We used Python 3.12, PyTorch 2.14 (CUDA 12.6), NumPy 2.4 and pygame
 2.6 (exact versions in `requirements-exact.txt`) on one NVIDIA GeForce GTX 1660 (6 GB), with an Intel Core
 i7-3770K and 24 GB of memory.
 

@@ -137,7 +137,7 @@ def mean_curve(names: list[str]) -> tuple[np.ndarray, np.ndarray, np.ndarray] | 
 
 
 def curves(prefix: str, variants: list[str], seeds: list[int], out: str, title: str) -> bool:
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.6), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.28), sharey=True)  # 3.33:1, text about 7.5 pt in print
     styles = ["-", "--", ":"]
     drawn = 0
     for ax, a in zip(axes, METHODS):
@@ -149,19 +149,24 @@ def curves(prefix: str, variants: list[str], seeds: list[int], out: str, title: 
             x, m, sd = got
             ax.plot(x / 1e6, 100 * m, ls, color=COLORS[a], label=LABEL.get(v, v))
             ax.fill_between(x / 1e6, 100 * (m - sd), 100 * (m + sd), color=COLORS[a], alpha=0.12)
-        ax.set_title(METHODS[a])
-        ax.set_xlabel("environment steps (millions)")
+        ax.set_title(METHODS[a], fontsize=10)
+        ax.set_xlabel("steps (millions)", fontsize=9)
         ax.set_ylim(-5, 105)
         ax.grid(alpha=0.3)
-        ax.legend(loc="upper left", frameon=False, fontsize=8)
+        ax.tick_params(labelsize=8.5)
     if not drawn:  # the training logs (runs/, not in git) are missing: keep any figure that exists
         plt.close(fig)
         print(f"skipped report/figures/{out}.png: no runs/{prefix}_*/log.csv (training logs are not in git)")
         return False
-    axes[0].set_ylabel("win rate from the real start (%)")
-    fig.suptitle(title)
-    fig.tight_layout()
-    fig.savefig(FIGURES / f"{out}.png", dpi=150)
+    axes[0].set_ylabel("wins from real start (%)", fontsize=9)
+    fig.suptitle(title, fontsize=10)
+    # one legend under the panels (the line style is the setting; the colour is already the panel's method)
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], color="0.25", linestyle=ls, label=LABEL.get(v, v)) for v, ls in zip(variants, styles)]
+    fig.legend(handles=handles, loc="lower center", ncol=len(handles), fontsize=8.5, frameon=False,
+               bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(pad=0.4, w_pad=0.6, rect=(0, 0.09, 1, 1))
+    fig.savefig(FIGURES / f"{out}.png", dpi=240)
     plt.close(fig)
     return True
 
