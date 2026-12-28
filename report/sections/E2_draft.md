@@ -56,3 +56,7 @@ between seeds (Table 7, Figure 4).
 | MAPPO | 100% / 100% | 4.09M ± 1.13M | 36 |
 
 <figure><img src="../figures/e2_final.png"><figcaption>Figure 4. E2 final runs: win rate from the real start (mean ± std of 3 seeds).</figcaption></figure>
+
+**The whole course with this learning rate** (seed 2, one run per method): shared PPO needed 124.5M steps
+instead of 164.3M and IPPO 253.1M instead of 298.6M, but MAPPO 191.5M instead of 146.6M; all three still won
+both levels. With one seed each, this is a hint, not a result.

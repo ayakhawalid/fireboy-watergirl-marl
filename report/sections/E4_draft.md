@@ -2,7 +2,7 @@
      Numbers from results/data/physics_results.csv, physics_lesson_tests.csv and physics_curves/; table and
      figure from `python tools/e4_report.py`. HUMAN REVIEW: agent-written; owner Mohamed.
      The lesson tests and the runs on "piece 1" and the elevator (plan row 2b) were added by the agent to
-     use the laptop's spare time: the team decides whether they stay (HUMAN_INPUT.md).
+     use the laptop's spare time: the team decides whether they stay (docs/HUMAN_INPUT.md).
      24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
 
 ### 7.4 E4: the physics version vs the grid version

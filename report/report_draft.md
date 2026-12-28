@@ -76,7 +76,7 @@ the goal and move back to the real start, is close to reverse curriculum generat
 and learning from a single demonstration (Salimans and Chen, 2018); our solution comes from our own solver,
 not a human.
 
-<!-- About 2 pages. Cut on 20 Dec (agent); the longer version is in git history. Sources: PROJECT_PLAN.md
+<!-- About 2 pages. Cut on 20 Dec (agent); the longer version is in git history. Sources: docs/PROJECT_PLAN.md
      section 3, fbwg/grid.py, marl/ppo.py (reward values), fbwg/physenv.py, results/RESULTS.md section 1.
      24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
 
@@ -408,6 +408,10 @@ between seeds (Table 7, Figure 4).
 
 <figure><img src="figures/e2_final.png"><figcaption>Figure 4. E2 final runs: win rate from the real start (mean ± std of 3 seeds).</figcaption></figure>
 
+**The whole course with this learning rate** (seed 2, one run per method): shared PPO needed 124.5M steps
+instead of 164.3M and IPPO 253.1M instead of 298.6M, but MAPPO 191.5M instead of 146.6M; all three still won
+both levels. With one seed each, this is a hint, not a result.
+
 <!-- About 0.75 page. Cut on 20 Dec (agent); the longer version is in git history. Figure: report/figures/e3.png.
      All numbers: results/RESULTS.md section 7 and results/data/e3_results.csv.
      24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
@@ -445,7 +449,7 @@ would probably be larger.
      Numbers from results/data/physics_results.csv, physics_lesson_tests.csv and physics_curves/; table and
      figure from `python tools/e4_report.py`. HUMAN REVIEW: agent-written; owner Mohamed.
      The lesson tests and the runs on "piece 1" and the elevator (plan row 2b) were added by the agent to
-     use the laptop's spare time: the team decides whether they stay (HUMAN_INPUT.md).
+     use the laptop's spare time: the team decides whether they stay (docs/HUMAN_INPUT.md).
      24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
 
 ### 7.4 E4: the physics version vs the grid version
@@ -582,10 +586,10 @@ level 2, every death happens in the two green pools in the middle of the level (
 These counts show what the agents do, not why: from positions alone we cannot tell whether a hero waits on a
 button because it expects its partner to pass, or because standing there was part of a route that worked.
 
-<figure class="w80"><img src="figures/t15_01.png"><figcaption>Figure 8. Level 1: share of all steps each hero
+<figure class="w70"><img src="figures/t15_01.png"><figcaption>Figure 8. Level 1: share of all steps each hero
 spends on each tile (256 sampled games per method).</figcaption></figure>
 
-<figure class="w80"><img src="figures/t15_02.png"><figcaption>Figure 9. Level 2: as Figure 8; crosses mark
+<figure class="w70"><img src="figures/t15_02.png"><figcaption>Figure 9. Level 2: as Figure 8; crosses mark
 deaths.</figcaption></figure>
 
 <!-- About 1 page. Owner: Aya. First draft by an AI agent on 20 Dec, cut the same day; NEEDS HUMAN REVIEW.
@@ -621,8 +625,8 @@ that lie away from their route, since a gem is worth less than the time it costs
 found on their own that two of level 2's buttons are not needed (Section 7.6).
 
 E2 suggests that the course settings were too cautious: with a learning rate of 6·10⁻⁴ the test lesson was
-learned in every run, against 2 of 6. The course was trained before E2, so a higher learning rate might have
-shortened it for all methods and changed the ranking in E1.
+learned in every run, against 2 of 6. On the whole course (Section 7.2) it helped shared PPO and IPPO but
+not MAPPO, so the E1 ranking also depends on the settings.
 
 **Grid and physics.** E4 shows what the grid version leaves out: precise skills (holes, elevators) do not
 carry over to the physics version, and level 1 is not learned there without the course's tools. So the grid
@@ -646,8 +650,8 @@ The course rules (extra tries, repairs) were the same for all methods but were d
 ran, not fixed in advance.
 
 **Settings tuned on one lesson.** E2 changed one setting at a time, with 2 seeds per setting, on one short
-lesson, and the course was not retrained with the better learning rate, so E1 does not show the methods at
-their best.
+lesson, and the course was retrained with the better learning rate only once per method, so E1 may not show
+the methods at their best.
 
 **Two levels and a simple world.** Results on other levels may differ, and level 2 can be solved without two
 of its buttons, so it tests cooperation less than its layout suggests. The grid version has discrete moves,
@@ -661,7 +665,7 @@ behaviour analysis shows what the agents do, not why.
 
 ### 8.4 What we would do next
 
-More seeds for E1 and E6; retraining the course with the E2 settings; training with less help, to see which
+More seeds for E1 and E6; more seeds of the course with the E2 settings; training with less help, to see which
 method needs the least; levels where no part of the cooperation can be skipped; and the training course on the
 physics version, with its own reverse curriculum (E4).
 
@@ -693,7 +697,7 @@ i7-3770K and 24 GB of memory.
 
 | Result | Command | Time |
 |---|---|---|
-| E1 | `python tools/course.py --algo <method> --seed <1 or 2>` | 14–35 hours each |
+| E1 | `python tools/course.py --algo <method> --seed <1 or 2>` | 14–35 h |
 | E2 | `python experiments/run.py e2`, then `e2_final` | 19 h + 7 h |
 | E3 | `python experiments/run.py e3` | 8 h |
 | E4 | `python -u tools/physics_queue.py --workers 3`, then `tools/physics_lesson_tests.py` and `tools/physics_extra_queue.py` | 2.5 days |

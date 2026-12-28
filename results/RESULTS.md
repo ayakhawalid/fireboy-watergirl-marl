@@ -30,7 +30,7 @@ To watch an agent live: `python tools/showcase.py checkpoints/FINAL_c_mappo/late
 - **Script:** `tools/course.py --algo <shared|ippo|mappo>`, from an untrained network. Same code for
   all three (`course.py` id `5f3bb2d5a4`, same `marl/model.py`); only `--algo` differs.
   - The logged diff id differs per course (`f2d9785e3d`, `4e89b46f47`, `d94da73314`) only because
-    `PLAN_3_WEEKS.md` was edited between courses (noted in the shared log).
+    `docs/PLAN_3_WEEKS.md` was edited between courses (noted in the shared log).
 - **Course:** 51 lessons in a fixed order (tutorials, then level 1 = lesson 46, then level 2 pieces
   and level 2 = lesson 51). Level 1 and 2 use the reverse curriculum (games start at points along the
   solver's route); **every test starts from the real start**.
@@ -289,3 +289,21 @@ the table and plot for the report are still to do.
   the speed differences would become differences in win rate.
 - **Possible follow-up** (not planned; it competes with E2 for the GPU): the same 4 variants on level 1
   from the lesson 45 network, 12 runs × 20M steps, about 15 h.
+
+## 8. E2 follow-up: the whole course with learning rate 6e-4 (seed 2, 25–28 Dec)
+
+`python tools/course.py --algo <method> --seed 2 --lr 6e-4 --tag _s2_lr6e4`: the same course as E1, with the
+best E2 learning rate in every lesson (not in consolidation). One run per method. Files:
+`results/data/course_s2_lr6e4_<method>_{runs,summary}.csv`.
+
+| Method | Steps, course settings (seed 2) | Steps, lr 6e-4 | Lessons passed | Level 1 sampled / greedy | Level 2 sampled / greedy |
+|---|---|---|---|---|---|
+| Shared PPO | 164.3M | **124.5M** (−24%) | 51 / 51 | 98.4% / 100% | 100% / 100% |
+| IPPO | 298.6M | **253.1M** (−15%) | 49 / 51 | 98.4% / 100% | 97.7% / 100% |
+| MAPPO | **146.6M** | 191.5M (+31%) | 51 / 51 | 98.0% / 100% | 100% / 100% |
+
+- The higher learning rate helped shared PPO and IPPO but slowed MAPPO down, so the method ranking in E1
+  depends on the settings. With one seed each this is a hint, not a result.
+- IPPO failed `tutl2d_stairs` again (also with the course settings) and `tut6b_hold`; it passed level 2 on its
+  first try (52.7M steps and 3 tries with the course settings).
+- In the report: the last paragraph of E2, and one sentence each in the discussion, limitations and conclusion.

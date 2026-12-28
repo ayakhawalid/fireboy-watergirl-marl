@@ -3,7 +3,7 @@
 
 ### 8.4 What we would do next
 
-More seeds for E1 and E6; retraining the course with the E2 settings; training with less help, to see which
+More seeds for E1 and E6; more seeds of the course with the E2 settings; training with less help, to see which
 method needs the least; levels where no part of the cooperation can be skipped; and the training course on the
 physics version, with its own reverse curriculum (E4).
 

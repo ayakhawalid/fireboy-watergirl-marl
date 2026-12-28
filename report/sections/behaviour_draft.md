@@ -51,8 +51,8 @@ level 2, every death happens in the two green pools in the middle of the level (
 These counts show what the agents do, not why: from positions alone we cannot tell whether a hero waits on a
 button because it expects its partner to pass, or because standing there was part of a route that worked.
 
-<figure class="w80"><img src="../figures/t15_01.png"><figcaption>Figure 8. Level 1: share of all steps each hero
+<figure class="w70"><img src="../figures/t15_01.png"><figcaption>Figure 8. Level 1: share of all steps each hero
 spends on each tile (256 sampled games per method).</figcaption></figure>
 
-<figure class="w80"><img src="../figures/t15_02.png"><figcaption>Figure 9. Level 2: as Figure 8; crosses mark
+<figure class="w70"><img src="../figures/t15_02.png"><figcaption>Figure 9. Level 2: as Figure 8; crosses mark
 deaths.</figcaption></figure>

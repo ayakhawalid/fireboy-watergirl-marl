@@ -37,7 +37,7 @@ python -u tools/physics_queue.py --workers 3
   between rollouts.
 - Afterwards: `powercfg /change standby-timeout-ac 30` and `powercfg /change hibernate-timeout-ac 30`.
 
-**Unattended instead (used on 21–24 Dec):** `tools/laptop_autopilot.ps1` does steps 3 to 5 by itself:
+**Unattended instead (used on 21–24 Dec):** `tools/old/laptop_autopilot.ps1` does steps 3 to 5 by itself:
 it keeps the laptop awake on mains power (also the screen, so Modern Standby cannot pause the training),
 restarts the queue after a crash, then runs the E4 extras (`tools/physics_lesson_tests.py`,
 `tools/physics_extra_queue.py`), copies the results to `Desktop\physics_results_for_training_PC\` every
@@ -45,7 +45,7 @@ restarts the queue after a crash, then runs the E4 extras (`tools/physics_lesson
 logon with a scheduled task (the script removes the task when it is done):
 
 ```powershell
-$a = New-ScheduledTaskAction -Execute powershell.exe -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PWD\tools\laptop_autopilot.ps1`""
+$a = New-ScheduledTaskAction -Execute powershell.exe -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PWD\tools\old\laptop_autopilot.ps1`""
 $s = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 Register-ScheduledTask -TaskName 'fbwg physics training' -Action $a -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $s
 Start-ScheduledTask -TaskName 'fbwg physics training'

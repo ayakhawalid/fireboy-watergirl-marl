@@ -15,8 +15,8 @@ The course rules (extra tries, repairs) were the same for all methods but were d
 ran, not fixed in advance.
 
 **Settings tuned on one lesson.** E2 changed one setting at a time, with 2 seeds per setting, on one short
-lesson, and the course was not retrained with the better learning rate, so E1 does not show the methods at
-their best.
+lesson, and the course was retrained with the better learning rate only once per method, so E1 may not show
+the methods at their best.
 
 **Two levels and a simple world.** Results on other levels may differ, and level 2 can be solved without two
 of its buttons, so it tests cooperation less than its layout suggests. The grid version has discrete moves,

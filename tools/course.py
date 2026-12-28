@@ -6,8 +6,8 @@
 
 Every method (shared / ippo / mappo) goes through exactly the same course: the same lessons in the same
 order, the same step limits, rehearsal, rechecks and repairs, and the same reward settings. Only --algo
-differs. The course is the one shared PPO went through in the end (tools/autopilot_backup/autopilot.py,
-tools/autopilot2.py, tools/autopilot3.py), written down once, with fixed rules:
+differs. The course is the one shared PPO went through in the end (tools/old/autopilot_backup/autopilot.py,
+tools/old/autopilot2.py, tools/old/autopilot3.py), written down once, with fixed rules:
 
   * Each lesson trains until a test of 256 games from the real start wins 90% (train.py --stop-at-win).
     The training games also replay every earlier lesson (half of the games).

@@ -16,11 +16,11 @@ These rules apply to every agent and every team member's session.
 - Never send an email or message to the lecturer or anyone else, with any tool. The team
   does not email the lecturer about tasks, so do not write email drafts either.
 
-## 3. After finishing a task from `PLAN_3_WEEKS.md`
+## 3. After finishing a task from `docs/PLAN_3_WEEKS.md`
 
-1. Mark it ✅ done in `PLAN_3_WEEKS.md`.
+1. Mark it ✅ done in `docs/PLAN_3_WEEKS.md`.
 2. If anything about it still needs a person (a review, a decision, an upload, a commit),
-   add it to `HUMAN_INPUT.md`, not to the plan. Remove items from `HUMAN_INPUT.md` once a
+   add it to `docs/HUMAN_INPUT.md`, not to the plan. Remove items from `docs/HUMAN_INPUT.md` once a
    person has done them. The plan is for the team's own work.
 
 ## Project facts

@@ -1,4 +1,4 @@
-<!-- About 2 pages. Cut on 20 Dec (agent); the longer version is in git history. Sources: PROJECT_PLAN.md
+<!-- About 2 pages. Cut on 20 Dec (agent); the longer version is in git history. Sources: docs/PROJECT_PLAN.md
      section 3, fbwg/grid.py, marl/ppo.py (reward values), fbwg/physenv.py, results/RESULTS.md section 1.
      24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
 

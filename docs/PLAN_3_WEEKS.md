@@ -37,7 +37,7 @@ Thu 24 Dec**: a run that cannot finish by then is not started, and what is missi
 |---|---|---|---|---|
 | 1 | **E6 seed 2** (6 runs × 20M steps): `python experiments/run.py e6` | GPU + 1 CPU core | Sun 20, 12:52 – Sun 20, evening | ✅ done |
 | 2 | **Physics training + E4** (T10, T16), on the **laptop** (CPU): zero-shot test of the 3 grid networks, `tut1_walk` from scratch, then each grid network trained further on physics level 1. `python -u tools/physics_queue.py --workers 3`; setup: `PHYSICS_LAPTOP.md` | laptop CPU | Mon 21 Dec 18:24 – Wed 23 Dec 13:38 (2 h 40 min lost to standby) | ✅ done. 128 test games each: zero-shot 0% wins for all 3 methods (sampled: 98–100% die); `tut1_walk` from scratch 100% in 2M steps; level 1 after 10M physics steps 0% wins and 0% deaths for all 3 (they collect 2 gems, then wait). Results: `results/data/physics_results.csv` |
-| 2b | **E4 extra on the laptop** (after #2; `tools/laptop_autopilot.ps1` runs it): the 3 grid networks on 12 lessons, grid vs physics, no training (`tools/physics_lesson_tests.py`); then E3's grid setup ("shaped, no curriculum", `tutl1a_bottom`) repeated on physics for all 3 methods, 3.5M steps each, then shared PPO on physics `tut6_elevator`, 3M steps (`tools/physics_extra_queue.py`; skips any run that cannot end by Thu 11:00) | laptop CPU | Wed 23 Dec 13:39 – Thu 24 Dec 06:46 | ✅ done. Lesson tests (`results/data/physics_lesson_tests.csv`): walk, jumps, gems carry over 100%; elevator 0% on physics for all 3 (100% on the grid); hole climb, fires, button only partly. Training (`results/data/physics_results.csv`, 128 test games): `tutl1a_bottom` 100% wins (sampled and greedy) for all 3 methods, 90% after 25k–29k steps; `tut6_elevator` (shared) 100% after 45k steps. Not the same as E3's 2.2M: these networks already knew the lessons on the grid, so this measures how fast grid skills adapt to physics |
+| 2b | **E4 extra on the laptop** (after #2; `tools/old/laptop_autopilot.ps1` runs it): the 3 grid networks on 12 lessons, grid vs physics, no training (`tools/physics_lesson_tests.py`); then E3's grid setup ("shaped, no curriculum", `tutl1a_bottom`) repeated on physics for all 3 methods, 3.5M steps each, then shared PPO on physics `tut6_elevator`, 3M steps (`tools/physics_extra_queue.py`; skips any run that cannot end by Thu 11:00) | laptop CPU | Wed 23 Dec 13:39 – Thu 24 Dec 06:46 | ✅ done. Lesson tests (`results/data/physics_lesson_tests.csv`): walk, jumps, gems carry over 100%; elevator 0% on physics for all 3 (100% on the grid); hole climb, fires, button only partly. Training (`results/data/physics_results.csv`, 128 test games): `tutl1a_bottom` 100% wins (sampled and greedy) for all 3 methods, 90% after 25k–29k steps; `tut6_elevator` (shared) 100% after 45k steps. Not the same as E3's 2.2M: these networks already knew the lessons on the grid, so this measures how fast grid skills adapt to physics |
 | 3 | **Second E1 seed** for all 3 methods (T30): `python -u tools/course.py --algo <method> --seed 2 --no-view` (the `--seed` option is ready). | GPU | about 3.4 days (82 h in E1: shared 26 h, MAPPO 25 h, IPPO 31.5 h), started Sun 20 Dec 23:35, order shared → MAPPO → IPPO; paused 00:17–01:57 Mon 21; ended Wed 23 Dec 22:39. Whole course: shared 164.3M, MAPPO 146.6M, IPPO 298.6M steps (IPPO skipped tutl2d_stairs, passed level 2 on try 3). Logs: `runs/course_s2_<method>.log` | ✅ done |
 
 ---
@@ -101,7 +101,10 @@ How to check:
 
 ---
 
-## Last task: sort and clean the repository (T32)
+## ✅ Last task: sort and clean the repository (T32)
+
+**Done Mon 28 Dec:** the planning files are in `docs/`, the old autopilot scripts and their logs in `tools/old/`
+(with a README); every path that pointed to them is updated, and the tests and the report build were run again.
 
 The repository has many files and folders scattered around. Do this before the final check (T22), because moving
 files can break the README commands, the tests and the report build. Who does it: to decide.
@@ -112,7 +115,7 @@ files can break the README commands, the tests and the report build. Who does it
   `PLAN_3_WEEKS.md`, `HANDOFF.md`, `HUMAN_INPUT.md`, `PHYSICS_LAPTOP.md`, `December_Plan.pdf`, `final_project.pdf`)
   into one folder, for example `docs/`.
 - **`tools/`** has 31 files. Keep the tools the README and the report use; delete one-off scripts and logs that
-  nobody needs (for example `tools/autopilot2.log`), or move them to `tools/old/`.
+  nobody needs (for example `tools/old/autopilot2.log`), or move them to `tools/old/`.
 - **Before moving or deleting a file**, search for its name (`git grep -n <name>`) and update every place that
   uses it: the README, `CLAUDE.md`, `.claude/` (settings and hook), `tools/build_report.py`, the report sections.
 - **Use `git mv`** to move files, so git keeps their history.

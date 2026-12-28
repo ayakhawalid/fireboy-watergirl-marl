@@ -31,8 +31,8 @@ that lie away from their route, since a gem is worth less than the time it costs
 found on their own that two of level 2's buttons are not needed (Section 7.6).
 
 E2 suggests that the course settings were too cautious: with a learning rate of 6·10⁻⁴ the test lesson was
-learned in every run, against 2 of 6. The course was trained before E2, so a higher learning rate might have
-shortened it for all methods and changed the ranking in E1.
+learned in every run, against 2 of 6. On the whole course (Section 7.2) it helped shared PPO and IPPO but
+not MAPPO, so the E1 ranking also depends on the settings.
 
 **Grid and physics.** E4 shows what the grid version leaves out: precise skills (holes, elevators) do not
 carry over to the physics version, and level 1 is not learned there without the course's tools. So the grid

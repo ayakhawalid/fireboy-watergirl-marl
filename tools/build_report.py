@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "report"
 
-# (file in report/sections/, owner from PLAN_3_WEEKS.md)
+# (file in report/sections/, owner from docs/PLAN_3_WEEKS.md)
 SECTIONS = [
     ("overview_draft.md", "Aya + Mohamed"),
     ("related_work_draft.md", "Boshra"),

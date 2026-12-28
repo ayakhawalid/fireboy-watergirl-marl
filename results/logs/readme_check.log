@@ -1,0 +1,20 @@
+[2026-12-28 20:53] runs finished, README checks start
+== final test level 01
+[W1228 20:55:28.000000000 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1598029824 bytes (free: 0, total: 6441992192).
+[W1228 20:56:33.000000000 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3229614080 bytes (free: 0, total: 6441992192).
+checkpoints/FINAL_c_mappo/latest.pt: 01, shortest solution 248 steps, 256 games from the real start
+  sampled: win 98%, won games take 195 steps, died 1%
+  greedy : win 100%, won games take 302 steps, died 0%
+exit 0
+== final test level 02
+checkpoints/FINAL_c_mappo/latest.pt: 02, shortest solution 111 steps, 256 games from the real start
+  sampled: win 94%, won games take 188 steps, died 6%
+  greedy : win 100%, won games take 161 steps, died 0%
+exit 0
+== demo video
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+01: WON in 302 steps (greedy) -> videos\FINAL_c_mappo\01.mp4
+02: WON in 161 steps (greedy) -> videos\FINAL_c_mappo\02.mp4
+exit 0
+[2026-12-28 21:01] sleep turned back on (exit 0)

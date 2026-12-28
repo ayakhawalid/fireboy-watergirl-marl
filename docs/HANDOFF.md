@@ -21,10 +21,10 @@ game). The method is to build up through small lessons (`levels/tut*.txt`, made 
 Start the queue detached, from the project folder (PowerShell), so it survives the session:
 
 ```powershell
-Start-Process -FilePath python -ArgumentList "-u","tools/autopilot2.py" -WorkingDirectory (Get-Location) -WindowStyle Hidden -RedirectStandardError "tools\autopilot2.err"
+Start-Process -FilePath python -ArgumentList "-u","tools/old/autopilot2.py" -WorkingDirectory (Get-Location) -WindowStyle Hidden -RedirectStandardError "tools\autopilot2.err"
 ```
 
-- `tools/autopilot2.py` reads its own log, `tools/autopilot2.log`. It skips lessons that already passed
+- `tools/old/autopilot2.py` reads its own log, `tools/old/autopilot2.log`. It skips lessons that already passed
   and repairs that already finished, so starting it again continues where it stopped.
 - Do not delete or edit old lines of that log: the skipping depends on them.
 - On restart it will:
@@ -35,12 +35,12 @@ Start-Process -FilePath python -ArgumentList "-u","tools/autopilot2.py" -Working
      killed 8 minutes in.
 - Each training run opens a live window (swarm view: every dot is one hero in one of the 1,024 training
   games). The user likes to watch it. Close windows that are no longer used.
-- Check that it is running: look at `tools/autopilot2.log` (lines `it ...`, `PASSED`, `REPAIR`,
-  `RECHECK[...]`) and `tools/autopilot2.err`.
+- Check that it is running: look at `tools/old/autopilot2.log` (lines `it ...`, `PASSED`, `REPAIR`,
+  `RECHECK[...]`) and `tools/old/autopilot2.err`.
 - To pause again: stop the `python.exe` processes whose command line contains `autopilot2`, `train.py` or
   `spawn_main` (PowerShell `Get-CimInstance Win32_Process`). Add a line to the log saying where it stopped.
 
-## What autopilot2 does (PLAN in `tools/autopilot2.py`)
+## What autopilot2 does (PLAN in `tools/old/autopilot2.py`)
 
 The start brain is `checkpoints/ap_h1_hole_climb_v3`. Status of each step:
 
@@ -95,7 +95,7 @@ If you see that line, tell the user and build an easier step.
 - Key brains:
   - `checkpoints/BEST_all_27_lessons`: 100% on 27 lessons, from before the 4-floor lessons.
   - `checkpoints/ap2_l1a_bottom_try2`: latest; passed L1a.
-- History: `tools/autopilot_backup/autopilot.log` (the 16-hour run), `tools/autopilot2.log` (this run).
+- History: `tools/old/autopilot_backup/autopilot.log` (the 16-hour run), `tools/old/autopilot2.log` (this run).
 
 ## Rules from the user (also in CLAUDE.md and memory)
 

@@ -53,6 +53,7 @@ code { font-family: Arial, sans-serif; font-size: 12pt; }
 figure { margin: 0.6em 0; page-break-inside: avoid; text-align: center; }
 figure img { width: 100%; }
 figure.w60 img { width: 55%; }
+figure.w70 img { width: 66%; }
 figure.w80 img { width: 75%; }
 figure.w85 img { width: 85%; }
 figcaption { font-size: 12pt; color: #444; text-align: left; }

@@ -13,7 +13,7 @@ i7-3770K and 24 GB of memory.
 
 | Result | Command | Time |
 |---|---|---|
-| E1 | `python tools/course.py --algo <method> --seed <1 or 2>` | 14–35 hours each |
+| E1 | `python tools/course.py --algo <method> --seed <1 or 2>` | 14–35 h |
 | E2 | `python experiments/run.py e2`, then `e2_final` | 19 h + 7 h |
 | E3 | `python experiments/run.py e3` | 8 h |
 | E4 | `python -u tools/physics_queue.py --workers 3`, then `tools/physics_lesson_tests.py` and `tools/physics_extra_queue.py` | 2.5 days |
