@@ -1,4 +1,4 @@
-# E6: is a level that needs teamwork harder to learn than one each hero can finish alone? (plan task T12)
+# E6: is a level that needs teamwork harder to learn than one each hero can finish alone?
 #   python experiments/run.py e6 --list
 #   python experiments/run.py e6 --only coop     the cooperative runs first (level 1 exists already)
 #   python experiments/run.py e6 --only solo     when Boshra's level, levels/level1_solo.txt, is on main

@@ -20,8 +20,7 @@ These rules apply to every agent and every team member's session.
 
 1. Mark it ✅ done in `docs/PLAN_3_WEEKS.md`.
 2. If anything about it still needs a person (a review, a decision, an upload, a commit),
-   add it to `docs/HUMAN_INPUT.md`, not to the plan. Remove items from `docs/HUMAN_INPUT.md` once a
-   person has done them. The plan is for the team's own work.
+   tell the user directly, and do not put it in the plan. The plan is for the team's own work.
 
 ## Project facts
 

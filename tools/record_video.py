@@ -1,6 +1,6 @@
-"""Demo videos (plan task T14): a trained network plays levels, saved as MP4 (and GIF for the slides).
+"""Demo videos: a trained network plays levels, saved as MP4 (and GIF for the slides).
 
-    python tools/record_video.py checkpoints/BEST_level2/latest.pt
+    python tools/record_video.py checkpoints/FINAL_c_mappo/latest.pt
     python tools/record_video.py CHECKPOINT --levels 01,02 --gif      only these levels, with GIFs
     python tools/record_video.py CHECKPOINT --montage                  every lesson in one video
 

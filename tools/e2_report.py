@@ -1,4 +1,4 @@
-"""E2 table and figures (plan task T17), from results/data/e2_results.csv and the run logs.
+"""E2 table and figures, from results/data/e2_results.csv and the run logs.
 
     python tools/e2_report.py
 

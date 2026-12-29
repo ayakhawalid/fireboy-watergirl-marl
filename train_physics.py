@@ -1,4 +1,4 @@
-"""Train agents on the PHYSICS version (plan task T10), with the same PPO code as the grid version.
+"""Train agents on the PHYSICS version, with the same PPO code as the grid version.
 
   python train_physics.py --level-file tut1_walk.txt                      an easy level, from scratch
   python train_physics.py --level-file 01.txt --init-from checkpoints/FINAL_c_shared/latest.pt

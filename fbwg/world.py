@@ -285,7 +285,7 @@ class Box(Entity):
     def intersect(self, player) -> bool:
         hb = player.hitbox
         # Only a box that rests on something can be pushed. _supports() has no side effects and is the
-        # slow part, so it is checked last (same result as checking it first; T05 speed-up).
+        # slow part, so it is checked last (same result as checking it first).
         if not self.tip_dir:
             if player.action == A_RUN_LEFT:
                 if self.hitbox.intersects(hb.x + player.x_speed, hb.y, 1, 1) and self._supports():

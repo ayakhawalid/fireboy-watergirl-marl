@@ -1,4 +1,4 @@
-# E2 final runs: the best setting of the E2 search, with more seeds and steps (plan task T17)
+# E2 final runs: the best setting of the E2 search, with more seeds and steps
 #   python experiments/run.py e2_final --list
 #
 # Chosen by the rule fixed in e2.yaml (highest mean sampled win of the 2 seeds, then fewest steps to 90%):

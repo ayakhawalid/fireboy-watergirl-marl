@@ -1,6 +1,6 @@
-"""Put the report sections together into one file, in report order (plan task T20).
+"""Put the report sections together into one file, in report order.
 
-    python tools/build_report.py          -> report/report_draft.md
+    python tools/build_report.py          -> report/report.md
 
 Sections are read from report/sections/ in the order of SECTIONS below; tables named in TABLES are
 put after the section they belong to. A section that does not exist yet becomes a "[missing]" line, so
@@ -15,23 +15,23 @@ REPORT = ROOT / "report"
 
 # (file in report/sections/, owner from docs/PLAN_3_WEEKS.md)
 SECTIONS = [
-    ("overview_draft.md", "Aya + Mohamed"),
-    ("related_work_draft.md", "Boshra"),
-    ("problem_formulation_draft.md", "Mohamed"),
-    ("methods_draft.md", "Boshra"),
-    ("training_course_draft.md", "Mohamed"),
+    ("overview.md", "Aya + Mohamed"),
+    ("related_work.md", "Boshra"),
+    ("problem_formulation.md", "Mohamed"),
+    ("methods.md", "Boshra"),
+    ("training_course.md", "Mohamed"),
     ("setup", "Firas"),  # report/tables/setup_table.md
-    ("E1_draft.md", "Aya"),
-    ("E2_draft.md", "Aya"),
-    ("E3_draft.md", "Mohamed"),
-    ("E4_draft.md", "Mohamed"),
-    ("E6_draft.md", "Aya"),
-    ("behaviour_draft.md", "Aya"),
-    ("discussion_draft.md", "Aya"),
-    ("limitations_draft.md", "Boshra"),
-    ("conclusion_draft.md", "Aya"),  # next steps and the conclusion
-    ("reproducibility_draft.md", "Mohamed"),
-    ("references_draft.md", "Boshra"),
+    ("E1.md", "Aya"),
+    ("E2.md", "Aya"),
+    ("E3.md", "Mohamed"),
+    ("E4.md", "Mohamed"),
+    ("E6.md", "Aya"),
+    ("behaviour.md", "Aya"),
+    ("discussion.md", "Aya"),
+    ("limitations.md", "Boshra"),
+    ("conclusion.md", "Aya"),  # next steps and the conclusion
+    ("reproducibility.md", "Mohamed"),
+    ("references.md", "Boshra"),
 ]
 # Since 24 Dec the E1, E4 and E6 tables are inside their sections (short versions); report/tables/ keeps the
 # full versions for reference, so only the setup section comes from a table file.
@@ -54,9 +54,9 @@ def main() -> None:
             if name in TABLES and name != "setup":
                 parts += [(REPORT / "tables" / TABLES[name]).read_text(encoding="utf-8").strip(), ""]
         else:
-            parts += [f"## [missing: {name.removesuffix('_draft.md')}, owner {owner}]", ""]
+            parts += [f"## [missing: {name.removesuffix('.md')}, owner {owner}]", ""]
             missing.append(f"{name} ({owner})")
-    out = REPORT / "report_draft.md"
+    out = REPORT / "report.md"
     out.write_text("\n".join(parts), encoding="utf-8")
     words = sum(len(p.split()) for p in parts)
     print(f"wrote {out.relative_to(ROOT)}: about {words:,} words (~{words / 500:.0f} pages of text, without figures)")

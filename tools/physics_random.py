@@ -1,4 +1,4 @@
-"""T05 check: a random agent plays many episodes of the physics environment (fbwg/physenv.py).
+"""Check: a random agent plays many episodes of the physics environment (fbwg/physenv.py).
 
     python tools/physics_random.py                         # 1,000 episodes of level 1, 4 worker processes
     python tools/physics_random.py --episodes 50 --workers 0 --level 02.txt

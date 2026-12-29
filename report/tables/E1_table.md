@@ -1,7 +1,6 @@
 # Table 1. E1: shared PPO vs IPPO vs MAPPO (grid version, full 51-lesson course, two seeds)
 
-<!-- Made 24 Dec from both seeds' result files; replaces the one-seed table. The report uses the short
-     Table 5 in sections/E1_draft.md; this is the full version. -->
+
 
 | | MAPPO seed 1 | MAPPO seed 2 | IPPO seed 1 | IPPO seed 2 | Shared PPO seed 1 | Shared PPO seed 2 |
 |---|---|---|---|---|---|---|

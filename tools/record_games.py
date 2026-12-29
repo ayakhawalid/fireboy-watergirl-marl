@@ -1,4 +1,4 @@
-"""T15: play many games with each final network and record what happens, for heatmaps and the
+"""Play many games with each final network and record what happens, for heatmaps and the
 behaviour analysis (who presses which button, for how long, where the heroes die).
 
     python tools/record_games.py                       # 3 final networks x level 1 and 2, 256 games each
@@ -6,7 +6,7 @@ behaviour analysis (who presses which button, for how long, where the heroes die
     python tools/record_games.py --nets checkpoints/FINAL_c_mappo/latest.pt --levels 02.txt
 
 Games start from the real start and use sampled actions (like the final tests); --greedy uses the
-most likely action instead (then all games are the same). Output in results/data/t15/ (or --out):
+most likely action instead (then all games are the same). Output in results/data/behaviour/ (or --out):
 
 - <algo>_<level>.npz, one file per network and level:
     pos      (T+1, games, 2, 2) int16   row and column of Pink (hero 0) and Dude (hero 1) at each step
@@ -105,13 +105,13 @@ def event_rows(algo: str, level_name: str, rec: dict) -> list[dict]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Record games of the final networks (plan task T15)")
+    ap = argparse.ArgumentParser(description="Record games of the final networks")
     ap.add_argument("--nets", default=",".join(DEFAULT_NETS), help="checkpoints, comma-separated")
     ap.add_argument("--levels", default="01.txt,02.txt", help="level files, comma-separated")
     ap.add_argument("--games", type=int, default=256)
     ap.add_argument("--greedy", action="store_true")
     ap.add_argument("--device", default="auto")
-    ap.add_argument("--out", default=str(ROOT / "results" / "data" / "t15"))
+    ap.add_argument("--out", default=str(ROOT / "results" / "data" / "behaviour"))
     args = ap.parse_args()
 
     out = Path(args.out)

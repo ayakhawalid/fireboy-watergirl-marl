@@ -1,6 +1,6 @@
 """Count the gems the final networks collect on levels 1 and 2 (the "Gems" part of the behaviour section).
 
-    python tools/count_gems.py          -> results/data/t15/gems.txt
+    python tools/count_gems.py          -> results/data/behaviour/gems.txt
 
 Plays 256 games with sampled actions per final network of E1 seed 1 (checkpoints/FINAL_c_<method>/latest.pt)
 and level, on the CPU, and writes for the won games how many gems were collected, and how often each gem
@@ -19,7 +19,7 @@ from fbwg.grid import GridGame  # noqa: E402
 from marl.ppo import load_policy  # noqa: E402
 
 GAMES = 256
-OUT = ROOT / "results" / "data" / "t15" / "gems.txt"
+OUT = ROOT / "results" / "data" / "behaviour" / "gems.txt"
 
 
 def main() -> None:

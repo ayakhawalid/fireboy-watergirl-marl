@@ -1,4 +1,4 @@
-"""Run one experiment: train every variant with every seed, test each network, write one results CSV (task T07).
+"""Run one experiment: train every variant with every seed, test each network, write one results CSV.
 
     python experiments/run.py e3 --list       show the runs and a time estimate, start nothing
     python experiments/run.py e3 --trial      a few updates of every variant, to check that everything starts

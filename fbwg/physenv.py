@@ -1,4 +1,4 @@
-"""RL environment for the physics version (plan task T05).
+"""RL environment for the physics version.
 
 ``PhysicsGame`` runs many copies of ``fbwg.world.World`` (the physics version, 200 ticks per second)
 and has the same interface as ``fbwg.grid.GridGame``: the same 6 actions per hero, ``step(actions)``

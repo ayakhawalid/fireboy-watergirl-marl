@@ -9,6 +9,17 @@ The port keeps the original levels, graphics, sounds, physics and objects
 The game logic (`fbwg/world.py`) does not depend on pygame, so it can run
 headless and much faster than real time for training.
 
+## Where to find things
+
+| | |
+|---|---|
+| **Report** | [report/report.pdf](report/report.pdf) |
+| **Presentation** | [slides/presentation.pptx](slides/presentation.pptx) |
+| **Demo videos** of the trained agents | [videos/](videos/) (`FINAL_c_<method>/01.mp4` is level 1, `02.mp4` level 2) |
+| **All results in detail** | [results/RESULTS.md](results/RESULTS.md) |
+| **Trained networks and training logs** | [GitHub release v1.0](https://github.com/ayakhawalid/fireboy-watergirl-marl/releases/tag/v1.0) |
+| **How to run the code** | [the game](#run-the-game), [training](#grid-version-level-editor-and-training), [every result of the report](#reproduce-the-results) |
+
 ## Run the game
 
 Python 3.10 or newer.
@@ -101,14 +112,17 @@ its log, and every experiment reads its settings from `experiments/configs/<name
 | E2: table and figures | `python tools/e2_report.py` | 1 minute |
 | E3: shaping and curriculum ablation | `python experiments/run.py e3` | about 6.5 h |
 | E3: the figure | `python plot.py "results/data/e3_curves/*.csv" --out e3 --title "E3: shared PPO, first piece of level 1" --label "e3_shaped_curriculum_shared=Shaping + curriculum" --label "e3_shaped_no_curriculum_shared=Shaping only" --label "e3_sparse_curriculum_shared=Curriculum only" --label "e3_sparse_no_curriculum_shared=Neither"` (the copies of the logs in git; `"runs/e3_*"` reads the run folders instead) | 1 minute |
+| E4: grid networks on the physics version, and training there | `python -u tools/physics_queue.py`, then `python -u tools/physics_lesson_tests.py` and `python -u tools/physics_extra_queue.py` | about 2.5 days (laptop CPU) |
+| E4: tables and figure | `python tools/e4_report.py` | 1 minute |
 | E6: solo vs cooperative level | `python experiments/run.py e6` | about 12 h |
-| Level 2 without its last 2 buttons (T29) | `python tools/check_level2_buttons.py` | about 20 minutes |
-| Recordings for heatmaps and behaviour (T15) | `python tools/record_games.py` | a few minutes |
-| Heatmaps and behaviour table | `python tools/t15_heatmaps.py` | 1 minute |
+| E6: table and figure | `python tools/e6_report.py` | 1 minute |
+| Level 2 without its last 2 buttons | `python tools/check_level2_buttons.py` | about 20 minutes |
+| Recordings for heatmaps and behaviour | `python tools/record_games.py` | a few minutes |
+| Heatmaps and behaviour table | `python tools/heatmaps.py` | 1 minute |
 | Gem counts for the behaviour section | `python tools/count_gems.py` | about 7 minutes (CPU) |
 | The whole report in one file | `python tools/build_report.py` | seconds |
-| The report as a PDF in Teddy's format (after the line above; needs Edge or Chrome) | `python tools/report_pdf.py` | seconds |
-| Physics RL environment check (T05): a random agent plays 1,000 episodes | `python tools/physics_random.py` | about 15 minutes (CPU) |
+| The report as a PDF in the course's format (after the line above; needs Edge or Chrome) | `python tools/report_pdf.py` | seconds |
+| Physics RL environment check: a random agent plays 1,000 episodes | `python tools/physics_random.py` | about 15 minutes (CPU) |
 | Demo videos | `python tools/record_video.py checkpoints/FINAL_c_mappo/latest.pt --levels 01,02 --gif` | a few minutes |
 
 `python experiments/run.py <name> --list` shows the runs of an experiment and which are done; a stopped
@@ -135,11 +149,14 @@ experiments/   run.py and one settings file per experiment (configs/*.yaml)
 levels/        01.txt, 02.txt (from the original game) and your own levels
 res/           graphics, font and sounds (from the original game)
 tests/         headless tests: python tests/test_world.py, python tests/test_grid.py
-tools/         course.py (the training course), record_games.py, record_video.py, check_level2_buttons.py
+tools/         course.py (the training course) and the scripts behind the report's tables, figures and videos
+train.py       training and testing on the grid version; train_physics.py: on the physics version
 plot.py        learning curves from runs/*/log.csv
 results/       RESULTS.md, result tables (data/) and logs (logs/)
-report/        report sections, tables and figures
-slides/        the presentation (slides_draft.pptx) and what changed in it
+report/        the report (report.pdf, built from sections/), its tables and figures
+slides/        the presentation (presentation.pptx)
+videos/        the trained agents playing levels 1 and 2
+docs/          the assignment and the team's planning notes
 ```
 
 ### Using the game logic directly

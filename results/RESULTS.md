@@ -1,11 +1,11 @@
 # Results: shared PPO vs IPPO vs MAPPO (grid version, full training course)
 
 Written 12 Dec 2026, after the third method finished. This file sums up the method comparison
-(plan tasks T23–T26) so that anyone on the team can pick it up later for the report or slides.
+behind the report and the slides.
 
 `runs/` is not in git (see `.gitignore`), so the data and logs are copied into this folder. The
-networks are **not** in git either: `.gitignore` also skips `results/checkpoints/`, so share them by
-zip or GitHub release (plan task T27).
+networks are **not** in git either: `.gitignore` also skips `results/checkpoints/`, so get them from
+the [GitHub release](https://github.com/ayakhawalid/fireboy-watergirl-marl/releases/tag/v1.0).
 
 | Path | What |
 |---|---|
@@ -160,7 +160,7 @@ Each repair run is named `fix_<new lesson>_<broken old lesson>` in `course_<algo
 ## 4. Behaviour seen by watching the agents (by eye, not measured)
 
 These come from watching the final networks play (`tools/showcase.py`, sampled moves). They are not
-counted over many games yet; a heatmap or event count (plan task T15) could measure them.
+counted over many games yet; a heatmap or event count could measure them.
 
 **Level 2, the last 2 buttons:**
 - **MAPPO and shared PPO skip the last 2 buttons entirely.** The heroes never stand on them and still
@@ -169,7 +169,7 @@ counted over many games yet; a heatmap or event count (plan task T15) could meas
 - This may explain part of why shared PPO's level 2 games are the shortest (145 / 141 steps).
 - Worth checking with the solver whether the level can be finished without those buttons. If yes,
   that is a level design gap, not an agent mistake.
-- **Checked 18 Dec (plan task T29): yes, the last 2 buttons are not needed.** `python tools/check_level2_buttons.py`
+- **Checked 18 Dec: yes, the last 2 buttons are not needed.** `python tools/check_level2_buttons.py`
   solves level 2 (both heroes acting at once) three times:
   - all 4 buttons: solvable in 111 steps;
   - without the last 2 buttons (row 3, they move the horizontal platform near the doors): solvable,
@@ -235,8 +235,7 @@ These are logged as `NOTE (host)` lines. None of them changed code or rules.
 ## 7. E3: reward shaping and reverse curriculum (ablation)
 
 Run 14 Dec 2026, 18:16 to 00:43 (6.5 h, about 31 min per run including the test), with
-`python experiments/run.py e3` (settings: `experiments/configs/e3.yaml`, code `4131fd4`). Plan task T13;
-the table and plot for the report are still to do.
+`python experiments/run.py e3` (settings: `experiments/configs/e3.yaml`, code `4131fd4`).
 
 ### Setup
 

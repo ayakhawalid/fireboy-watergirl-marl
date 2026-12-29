@@ -1,4 +1,4 @@
-"""E6 (plan task T12): solo level vs cooperative level 1, 3 methods, 2 seeds.
+"""E6: solo level vs cooperative level 1, 3 methods, 2 seeds.
 
     python tools/e6_report.py
 

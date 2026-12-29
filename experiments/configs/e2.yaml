@@ -1,4 +1,4 @@
-# E2 search: which training settings work best for each method? (plan task T17)
+# E2 search: which training settings work best for each method?
 #   python experiments/run.py e2 --list
 #
 # 8 settings x 3 methods x 2 seeds = 48 runs of 4M steps, on the button lesson (lesson 6 of the course).

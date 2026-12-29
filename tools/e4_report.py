@@ -1,4 +1,4 @@
-"""E4 (plan tasks T10, T16): the physics version vs the grid version.
+"""E4: the physics version vs the grid version.
 
     python tools/e4_report.py
 

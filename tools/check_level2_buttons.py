@@ -1,4 +1,4 @@
-"""T29: can level 2 be finished without some of its buttons?
+"""Can level 2 be finished without some of its buttons?
 
 MAPPO and shared PPO never stand on the last 2 buttons of level 2 (the pair on row 3, next to the doors,
 which moves the horizontal platform) and still win. This solves the level with the full set of buttons

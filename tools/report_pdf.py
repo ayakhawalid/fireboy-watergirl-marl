@@ -1,12 +1,12 @@
-"""Make a PDF of the report in Teddy's format: A4, 1-inch margins, Arial 12, line spacing 1.5.
+"""Make a PDF of the report in the course's format: A4, 1-inch margins, Arial 12, line spacing 1.5.
 
-    python tools/build_report.py                 first: sections -> report/report_draft.md
-    python tools/report_pdf.py                   report/report_draft.md -> report/report_draft.pdf
+    python tools/build_report.py                 first: sections -> report/report.md
+    python tools/report_pdf.py                   report/report.md -> report/report.pdf
     python tools/report_pdf.py --md X --out Y    another markdown file
 
 Needs the `markdown` package (`pip install markdown`) and Microsoft Edge or Google Chrome, which prints the
 page to PDF. Notes (<!-- ... -->) are left out. The page count it prints includes the references, which do
-not count towards Teddy's 20-page limit. The HTML in the sections (figure widths w60/w80/w85, tables kept
+not count towards the course's 20-page limit. The HTML in the sections (figure widths w60/w80/w85, tables kept
 on one page with class "keep", captions with class "cap") only has its effect here.
 """
 from __future__ import annotations
@@ -78,7 +78,7 @@ def page_count(pdf: Path) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--md", type=Path, default=REPORT / "report_draft.md", help="markdown file")
+    ap.add_argument("--md", type=Path, default=REPORT / "report.md", help="markdown file")
     ap.add_argument("--out", type=Path, help="PDF file (default: the markdown file's name with .pdf)")
     ap.add_argument("--browser", help="path to msedge.exe or chrome.exe")
     args = ap.parse_args()

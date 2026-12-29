@@ -1,7 +1,3 @@
-<!-- Sources: results/RESULTS.md, experiments/configs/e2.yaml, e3.yaml, e6.yaml, marl/ppo.py (PPOConfig).
-     Cut on 20 Dec (agent): the E2/E3 details are in their sections.
-     24 Dec: text replaced by Aya's 20-page version (both E1 seeds and E4), which fits Teddy's 20 pages in `python tools/report_pdf.py`; the earlier text is in git history. -->
-
 ## 6. Experimental setup
 
 All experiments use the grid version on one GPU (hardware and software in Section 10). Table 3 lists the

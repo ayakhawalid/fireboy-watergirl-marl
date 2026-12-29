@@ -1,13 +1,12 @@
-"""The whole training course, from an untrained network to level 2, for one method (plan task T23).
+"""The whole training course, from an untrained network to level 2, for one method.
 
     python -u tools/course.py --algo ippo            the full course (about 2 days)
     python -u tools/course.py --algo ippo --trial    a short check that everything starts (a few minutes)
-    python -u tools/course.py --algo ippo --seed 2   the same course with another seed (plan task T30)
+    python -u tools/course.py --algo ippo --seed 2   the same course with another seed
 
 Every method (shared / ippo / mappo) goes through exactly the same course: the same lessons in the same
 order, the same step limits, rehearsal, rechecks and repairs, and the same reward settings. Only --algo
-differs. The course is the one shared PPO went through in the end (tools/old/autopilot_backup/autopilot.py,
-tools/old/autopilot2.py, tools/old/autopilot3.py), written down once, with fixed rules:
+differs. The course is the one shared PPO went through in the end, written down once, with fixed rules:
 
   * Each lesson trains until a test of 256 games from the real start wins 90% (train.py --stop-at-win).
     The training games also replay every earlier lesson (half of the games).

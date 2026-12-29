@@ -1,4 +1,4 @@
-"""Physics training queue for a CPU-only machine (plan tasks T10 and E4 / T16).
+"""Physics training queue for a CPU-only machine.
 
     python -u tools/physics_queue.py              run everything below, in order
     python -u tools/physics_queue.py --list       show the runs and which are done
